@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_hut.html" import bewonersdialoog with context %}
+{% from "_onderdelen.html" import taken_melding with context %}
+{% block titel %}{% endblock %}
+{% block pagina_klasse %}pagina--boom{% endblock %}
+{% block inhoud %}
+<div class="boom__meldingen">{{ taken_melding() }}</div>
+{#- De boom (schets "Boomhut schets"): op de telefoon de smalle, vanaf 760 px de brede. Een script schaalt het
+    plaatje naar de breedte van het scherm (data-boom). -#}
+<div class="boom boom--smal boom--{{ seizoen }}" data-boom="390">
+  <div class="boom__doek">{% include "_boom_smal_" ~ seizoen ~ ".html" %}</div>
+</div>
+<div class="boom boom--breed boom--{{ seizoen }}" data-boom="1100">
+  <div class="boom__doek">{% include "_boom_breed_" ~ seizoen ~ ".html" %}</div>
+</div>
+{{ bewonersdialoog(bewoners) }}
+{% endblock %}
+{% block uitleg %}
+<p>Dit is de boomhut. Tik op een plek in de boom: de hut is het prikbord, de brievenbus is voor gesprekjes, de schommel is om te spelen en bij het vogelhuisje staat de opdracht van de week. Tik op de uil om te zien wie er in de boomhut wonen.</p>
+<p>De boom verandert met de seizoenen mee.</p>
+{% endblock %}

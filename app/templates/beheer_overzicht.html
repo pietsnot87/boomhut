@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import icoon, paginakop, taak_regel with context %}
+{% block titel %}Beheer{% endblock %}
+{% block inhoud %}
+{{ paginakop('Beheer', 'Alleen voor beheerders') }}
+<div class="kaart"><ul class="lijst">
+  {% if not VINKJES.gedeelde_login %}<li><a class="regel regel--link" href="{{ url_for('beheer.gebruikers_lijst') }}">{{ icoon('persoon') }}<span class="regel__hoofd"><span class="regel__titel">Gebruikers</span><span class="regel__meta">Uitnodigen, rollen, blokkeren</span></span>{{ icoon('verder') }}</a></li>{% endif %}
+  <li><a class="regel regel--link" href="{{ url_for('beheer.activiteitenlog') }}">{{ icoon('lijst') }}<span class="regel__hoofd"><span class="regel__titel">Activiteitenlog</span><span class="regel__meta">Wie deed wat en wanneer</span></span>{{ icoon('verder') }}</a></li>
+  <li><a class="regel regel--link" href="{{ url_for('beheer.prullenbak_lijst') }}">{{ icoon('weg') }}<span class="regel__hoofd"><span class="regel__titel">Prullenbak</span><span class="regel__meta">{{ n_prullenbak }} {{ 'ding' if n_prullenbak == 1 else 'dingen' }} om terug te zetten</span></span>{{ icoon('verder') }}</a></li>
+  <li><a class="regel regel--link" href="{{ url_for('beheer.stijlgids') }}">{{ icoon('tandwiel') }}<span class="regel__hoofd"><span class="regel__titel">Stijlgids</span><span class="regel__meta">Alle onderdelen op één pagina</span></span>{{ icoon('verder') }}</a></li>
+</ul></div>
+{% if taken %}
+<section class="sectie" id="taken" aria-labelledby="kop-taken">
+  <h2 class="sectie__titel" id="kop-taken">Taken</h2>
+  <div class="kaart"><ul class="lijst">{% for t in taken %}{{ taak_regel(t) }}{% endfor %}</ul></div>
+</section>
+{% endif %}
+{% endblock %}
+{% block uitleg %}
+<p><strong>Taken</strong> zijn de vaste klussen die vanzelf moeten gebeuren, zoals de dagkopie van de database. Staat er een te laat of fout, dan zien beheerders dat ook bovenaan de startpagina.</p>
+{% endblock %}

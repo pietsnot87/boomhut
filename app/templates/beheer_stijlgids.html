@@ -1,0 +1,490 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import icoon, paginakop, veld, tekstvak, keuze, schakelaar, melding, chip, leeg, volgorde_knoppen, terug, filterbalk, kiezer, keuzeknoppen, zoekbalk, staaf, sorteerkop, sorteerkeuze, segment, wierij, periodekeuze, periodebalk, periodeveld, veld_uit, weergavebalk, statkaart, detailkop, grafiek, bladeren, schakelaar_direct, taak_regel, staaf_delen, wiekaart, meerkeuze, bewerkveld, tabblokken with context %}
+{% block titel %}Stijlgids{% endblock %}
+{% block kopzoeken %}{{ zoekbalk(url_for('beheer.stijlgids') ~ '#zoeken', bron=url_for('beheer.stijlgids_zoek', voor='kop'), naam='plaats', label='Zoek een plaats', plaatshouder='Zoek een plaats', waarde=request.args.get('plaats', '')) }}{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('beheer.overzicht'), 'Beheer') }}
+{{ paginakop('Stijlgids', 'Alle onderdelen van de app op één pagina') }}
+<nav class="subnav" aria-label="Onderdelen">
+  <a href="#kleuren">Kleuren</a><a href="#letters">Letters</a><a href="#knoppen">Knoppen</a><a href="#lijsten">Kaart en lijst</a>
+  <a href="#chips">Chips</a><a href="#meldingen">Meldingen</a><a href="#formulier">Formulier</a><a href="#filters">Filters</a><a href="#volgorde">Volgorde</a><a href="#zoeken">Zoeken</a><a href="#ranglijst">Ranglijst</a><a href="#periode">Periode</a><a href="#statistiek">Statistiek</a><a href="#grafiek">Grafiek</a><a href="#detailkop">Detailkop</a><a href="#uitklap">Uitklappen</a><a href="#meerkeuze">Meerkeuze</a><a href="#bewerkveld">Bewerkveld</a><a href="#tabblokken">Tabblokken</a><a href="#leeg">Leeg</a>
+  <a href="#hoe-werkt-dit">Hoe werkt dit?</a><a href="#taken">Taken</a><a href="#wierij">Wie</a><a href="#periodebalk">Periodebalk</a><a href="#verversen">Verversen</a><a href="#tabel">Tabel</a><a href="#iconen">Iconen</a>
+</nav>
+
+<section class="sectie" id="kleuren">
+  <h2 class="sectie__titel">Kleuren</h2>
+  <div class="stalen">
+    {% for naam in ['achtergrond', 'vlak', 'vlak-zacht', 'lijn', 'rand-veld', 'tekst', 'tekst-gedempt', 'tekst-zacht', 'balk', 'accent', 'accent-zacht', 'let-op', 'gevaar', 'info'] %}
+    <div class="staal"><span class="staal__kleur staal__kleur--{{ naam }}"></span><code>--{{ naam }}</code></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="sectie" id="letters">
+  <h2 class="sectie__titel">Letters</h2>
+  <div class="kaart"><div class="kaart__inhoud tekst">
+    <h1>Kop 1 in de kopletter</h1>
+    <h2>Kop 2</h2>
+    <h3>Kop 3</h3>
+    <p>Lopende tekst in de bedieningsletter. Zo ziet een gewone alinea eruit, met een <a href="#letters">link</a> en <strong>vet</strong>.</p>
+    <p class="gedempt klein">Kleine, gedempte tekst voor bijzaken.</p>
+    <p class="gedempt klein">0.21.0: lopende tekst 16 px met regelhoogte 1,45, bijtekst 14 px. Grote getallen (statistiekkaart) in de bedieningsletter, tabulair; de kopletter alleen voor koppen.</p>
+  </div></div>
+</section>
+
+<section class="sectie" id="knoppen">
+  <h2 class="sectie__titel">Knoppen</h2>
+  <div class="rij">
+    <button class="knop knop--hoofd" type="button">Hoofdknop</button>
+    <button class="knop" type="button">Gewone knop</button>
+    <button class="knop knop--stil" type="button">Stille knop</button>
+    <button class="knop knop--gevaar" type="button">Verwijderen</button>
+    <button class="knop knop--klein" type="button">Klein</button>
+    <button class="knop knop--icoon" type="button" aria-label="Bewerken">{{ icoon('pen') }}</button>
+    <button class="knop" type="button" disabled>Uitgeschakeld</button>
+  </div>
+  <p class="gedempt klein">Eén hoofdknop per pagina. Een knop doet iets; aan/uit is een schakelaar.</p>
+</section>
+
+<section class="sectie" id="lijsten">
+  <h2 class="sectie__titel">Kaart en lijst</h2>
+  <div class="kaart"><ul class="lijst">
+    <li class="regel__groep">Groepskop</li>
+    <li><a class="regel regel--link" href="#lijsten"><span class="regel__hoofd"><span class="regel__titel">Regel met link</span><span class="regel__meta">Bijzaak · 4 november 2026</span></span>{{ icoon('verder') }}</a></li>
+    <li class="regel"><div class="regel__hoofd"><p class="regel__titel">Regel met knoppen</p><p class="regel__meta">{{ chip('nieuw', 'info') }}</p></div><form class="regel__acties">{{ volgorde_knoppen(eerste=True) }}<button class="knop knop--stil knop--icoon knop--klein knop--gevaar" type="button" aria-label="Verwijderen">{{ icoon('weg') }}</button></form></li>
+    <li class="regel regel--gedempt"><div class="regel__hoofd"><p class="regel__titel">Gedempte regel</p></div></li>
+  </ul></div>
+</section>
+
+<section class="sectie" id="chips">
+  <h2 class="sectie__titel">Chips</h2>
+  <div class="rij">{{ chip('gewoon') }} {{ chip('gelukt', 'gelukt') }} {{ chip('let op', 'let-op') }} {{ chip('gevaar', 'gevaar') }} {{ chip('info', 'info') }} <span class="teller">3</span></div>
+</section>
+
+<section class="sectie" id="meldingen">
+  <h2 class="sectie__titel">Meldingen</h2>
+  <div class="stapel">
+    {{ melding('Vaste melding bij een fout. Blijft staan tot je verder gaat.', 'fout') }}
+    {{ melding('Let op: dit is een waarschuwing.', 'let-op') }}
+    {{ melding('Ter informatie.', 'info') }}
+    <div><button class="knop" type="button" data-toon-toast="Opgeslagen.">Laat een toast zien</button></div>
+  </div>
+  <p class="gedempt klein">Gelukt = toast die vanzelf verdwijnt. Fout = vaste melding bovenaan.</p>
+</section>
+
+<section class="sectie" id="hoe-werkt-dit">
+  <h2 class="sectie__titel">Hoe werkt dit?</h2>
+  <p>Zie de <a href="#uitleg">?</a> naast de titel van deze pagina: hij klapt de uitleg direct onder de kop open en
+    dicht (Esc sluit). Zonder script springt hij naar het blok.</p>
+  <p class="gedempt klein">Schrijf de uitleg in <code>{{ '{% block uitleg %}' }}</code>; <code>paginakop()</code> en
+    <code>detailkop()</code> zetten de knop en het blok zelf neer (alleen de eerste kop op een pagina). Een pagina zonder
+    kop krijgt de uitleg inklapbaar bovenaan (<code>.uitleg--los</code>). Python: <code>app/uitleg.py</code>.</p>
+</section>
+
+<section class="sectie" id="taken">
+  <h2 class="sectie__titel">Taken</h2>
+  <div class="stapel">
+    <p class="melding melding--let-op" role="status">Nachtjob: loopt niet zoals verwacht. <a href="#taken">Bekijk in Beheer</a></p>
+    <div class="kaart"><ul class="lijst">
+      {{ taak_regel({'naam': 'Dagkopie', 'status': 'goed', 'tekst': 'Laatst vandaag 07:12', 'uitleg': 'Kopie van de database, elke dag bij het eerste bezoek'}) }}
+      {{ taak_regel({'naam': 'Nachtjob', 'status': 'te-laat', 'tekst': 'Te laat: laatst 3 dagen geleden', 'uitleg': 'Elke nacht om 05:00'}) }}
+      {{ taak_regel({'naam': 'Ophalen', 'status': 'fout', 'tekst': 'Server gaf geen antwoord', 'uitleg': ''}) }}
+    </ul></div>
+  </div>
+  <p class="gedempt klein">Vaste klussen van de app (blok Taken in Beheer). Python: <code>taken.registreer(app, sleutel, naam, rood_na_uur, laatst, uitleg, fout)</code>. Bovenaan de startpagina: <code>{{ '{{ taken_melding() }}' }}</code>, alleen voor beheerders en alleen als er iets rood staat.</p>
+</section>
+
+<section class="sectie" id="formulier">
+  <h2 class="sectie__titel">Formulier</h2>
+  <form class="formulier kaart kaart__inhoud" action="#formulier">
+    {{ veld('sg-naam', 'Naam', hint='Een hint onder het veld.') }}
+    <div class="formulier__rij">
+      {{ veld('sg-datum', 'Datum', type='date') }}
+      {{ keuze('sg-soort', 'Soort', [('a', 'Eerste'), ('b', 'Tweede')], 'a') }}
+    </div>
+    {{ tekstvak('sg-notitie', 'Notitie', rijen=3) }}
+    <div class="veld"><label class="veld__label" for="v-sg-fout">Veld met een fout</label>
+      <input class="invoer" id="v-sg-fout" value="te kort" aria-invalid="true" aria-describedby="v-sg-fout-hint">
+      <p class="veld__hint" id="v-sg-fout-hint">Zet aria-invalid="true" op het veld en koppel de uitleg met aria-describedby.</p></div>
+    {{ schakelaar('sg-aan', 'Meldingen aan', aan=True) }}
+    <div class="formulier__acties"><button class="knop knop--hoofd" type="button">Opslaan</button><button class="knop knop--stil" type="button">Annuleren</button></div>
+  </form>
+  {{ schakelaar_direct(url_for('beheer.stijlgids') ~ '#formulieren', 'sg_direct', 'Meteen opslaan', aan=sg_direct, methode='get', verborgen={'sg_direct_veld': '1'}) }}
+  <p class="gedempt klein"><strong>Schakelaar die meteen opslaat</strong> (<code>schakelaar_direct</code>, 0.12.1): een
+    eigen klein formulier; omzetten verstuurt het (POST met csrf, daarna een redirect terug). Voor één instelling op een
+    pagina, zonder Opslaan-knop. Uit = het veld ontbreekt. Zonder JavaScript verschijnt een knop.</p>
+</section>
+
+<section class="sectie" id="filters">
+  <h2 class="sectie__titel">Filters</h2>
+  {% set sg_kleuren = request.args.getlist('sg-kleur') | reject('equalto', '') | list %}
+  {% set sg_woorden = request.args.getlist('sg-woord') | reject('equalto', '') | list %}
+  {% call filterbalk(url_for('beheer.stijlgids') ~ '#filters', actief=(sg_kleuren | length) + (sg_woorden | length),
+                     wis_url=url_for('beheer.stijlgids') ~ '#filters') %}
+    {% call kiezer('sg-kleur', 'Kleuren', [('rood', 'Rood'), ('groen', 'Groen'), ('blauw', 'Blauw'), ('geel', 'Geel'), ('paars', 'Paars')], sg_kleuren) %}
+      {{ keuzeknoppen('sg-kleur-hoe', 'Combinatie', [('een', 'Minstens één'), ('alle', 'Allemaal')], request.args.get('sg-kleur-hoe')) }}
+    {% endcall %}
+    {{ kiezer('sg-woord', 'Woorden (vrij)', gekozen=sg_woorden, vrij=True, plaatshouder='Typ en druk op Enter') }}
+    {{ keuze('sg-sorteer', 'Sorteren', [('nieuw', 'Nieuwste eerst'), ('oud', 'Oudste eerst')], request.args.get('sg-sorteer')) }}
+    <div class="filterbalk__rij">
+      {{ veld('sg-min-a', 'Min. stuks', type='number', waarde=request.args.get('sg-min-a', '')) }}
+      {{ veld('sg-min-b', 'Min. mensen', type='number', waarde=request.args.get('sg-min-b', '')) }}
+      {{ veld('sg-min-c', 'Min. dagen', type='number', waarde=request.args.get('sg-min-c', '')) }}
+    </div>
+  {% endcall %}
+  <p class="gedempt klein">Gekozen: {{ (sg_kleuren + sg_woorden) | join(', ') or 'niets' }}. Filters gaan als <code>?naam=a&amp;naam=b</code> in de url.
+    Kiezer: ↓/↑ door de lijst, Enter kiest, Backspace haalt de laatste chip weg, Esc sluit. Zonder script: vinkjes.
+    De filterbalk is altijd ingeklapt tot "Filters · 2 actief" (0.14.0); uitgeklapt een rooster van 1, 2 of 4
+    kolommen met de knop rechtsonder. <code>sortering=…</code> zet op de telefoon de sorteerkeuze in het paneel
+    (breed sorteer je met de kolomkoppen); <code>extra=…</code> zet iets met een eigen formulier onder het paneel.</p>
+  <p class="gedempt klein"><strong>Compact</strong> (0.27.0): in het paneel staan labels klein en dicht op het veld en zijn
+    velden 40 px hoog (44 px op een aanraakscherm). Kleine velden naast elkaar: <code>&lt;div class="filterbalk__rij"&gt;</code>.
+    De lijst van een kiezer blijft open tot Esc, <strong>Klaar</strong> of een tik ernaast, zodat je er meer achter elkaar kiest.</p>
+</section>
+
+<section class="sectie" id="volgorde">
+  <h2 class="sectie__titel">Volgorde bovenaan een pagina</h2>
+  <p class="gedempt klein">Besluit 28 (0.37.0, was besluit 23). Op elke lijstpagina dezelfde drie balken op dezelfde
+    plek; wisselen van pagina neemt wie, periode en filters mee. Wat een pagina niet heeft, valt weg zonder dat de rest
+    verschuift.</p>
+  <ol class="paginavolgorde">
+    <li class="paginavolgorde__stap"><span><strong>Paginakop</strong> met ⓘ (<code>paginakop</code>, <code>detailkop</code>)</span></li>
+    <li class="paginavolgorde__stap"><span><strong>Wie-rij</strong> (<code>wierij</code>)</span></li>
+    <li class="paginavolgorde__stap"><span><strong>Periodebalk</strong> Dag · Week · Maand · Jaar · Alles met ← november → (<code>periodebalk</code>)</span></li>
+    <li class="paginavolgorde__stap"><span><strong>Filters</strong> (<code>filterbalk</code>), met het veld Periode vooraan (<code>periodeveld</code>)</span></li>
+    <li class="paginavolgorde__stap"><span><strong>Keuzes van de pagina</strong>: soort, weergave (<code>segment</code>)</span></li>
+    <li class="paginavolgorde__stap"><span><strong>Telregel</strong>: "24 artiesten · 6.282 scrobbles"</span></li>
+    <li class="paginavolgorde__stap"><span><strong>Inhoud</strong></span></li>
+  </ol>
+</section>
+
+<section class="sectie" id="periodebalk">
+  <h2 class="sectie__titel">Periodebalk en veld Periode</h2>
+  {%- set p = sg_balk %}
+  {{ periodebalk(p) }}
+  {% call filterbalk(url_for('beheer.stijlgids') ~ '#periodebalk', actief=1 if request.args.get('sg_pb_zoek') else 0, periode=p) %}
+    {{ periodeveld(p, id='sg-pv') }}
+    {{ veld('sg_pb_zoek', 'Zoeken', waarde=request.args.get('sg_pb_zoek', '')) }}
+    {% call veld_uit(['sg_pb_soort']) %}{{ keuzeknoppen('sg_pb_soort', 'Soort', [('a', 'Brood'), ('b', 'Gebak')], request.args.get('sg_pb_soort')) }}{% endcall %}
+    {% call veld_uit(['sg_pb_klant']) %}{{ veld('sg_pb_klant', 'Klant', waarde=request.args.get('sg_pb_klant', ''), hint=none) }}{% endcall %}
+  {% endcall %}
+  {{ weergavebalk([('brood', 'Brood', url_met(sg_weergave='brood') ~ '#periodebalk'), ('gebak', 'Gebak', url_met(sg_weergave='gebak') ~ '#periodebalk'), ('klanten', 'Klanten', url_met(sg_weergave='klanten') ~ '#periodebalk'), ('wanneer', 'Wanneer', url_met(sg_weergave='wanneer') ~ '#periodebalk')], request.args.get('sg_weergave', 'brood')) }}
+  <p class="gedempt klein" role="status">Gekozen: <strong>{{ p.omschrijving }}</strong> · <code>?periode={{ p.sleutel }}</code></p>
+  <p class="gedempt klein"><strong>Periodebalk</strong> (0.37.0, besluit 28): Dag · Week · Maand · Jaar · Alles, met
+    daaronder ← naam → en de weg terug naar nu (Vandaag, Deze week, …). Wisselen van soort blijft bij de dag waar je
+    was. In de url de kalendersleutels (<code>2026-11</code>, <code>2026-W48</code>, <code>2026-11-30</code>,
+    <code>2026</code>). Python: <code>periode_uit(request.args, VAST, "maand", eerste_jaar=2005)</code>; de standaard
+    mag een kalendersoort zijn ("maand" = deze maand). <code>p.kalender</code> is dan de kalenderperiode,
+    <code>p.url()</code> neemt hem mee naar een andere pagina.</p>
+  <p class="gedempt klein"><strong>Veld Periode</strong> in het filterpaneel (vooraan): de vaste stukken
+    ("Laatste 30 dagen"), <strong>Eigen bereik</strong> van–tot en <strong>Ga naar jaar of maand</strong>. Staat er een
+    vast stuk of eigen bereik aan, dan is in de balk niets gekozen en staan de pijlen uit. De regel met de naam staat er
+    altijd, ook bij Alles (0.38.0), zodat de balk op elke pagina even hoog is.</p>
+  <p class="gedempt klein"><strong>Weergavebalk</strong> (0.38.0, besluit 28 stap 3): onder de drie balken de weergaven
+    van één geheel als tabbladen, met rechts de ?-knop. De pagina heeft dan geen paginakop (wel een onzichtbare
+    <code>h1</code>); het blok erboven is op elke weergave gelijk, alleen wat eronder staat wisselt.</p>
+  <p class="gedempt klein"><strong>Veld uit</strong> (<code>{% raw %}{% call veld_uit(['naam']) %}…{% endcall %}{% endraw %}</code>):
+    een veld dat op deze pagina niets doet, staat grijs en is niet te bedienen, zodat het paneel op elke pagina gelijk
+    is. Geen uitleg op het scherm; een schermlezer hoort "Geldt hier niet". De waarde blijft in de url.</p>
+</section>
+
+<section class="sectie" id="zoeken">
+  <h2 class="sectie__titel">Zoeken</h2>
+  {% set sg_provincies = request.args.getlist('provincie') | reject('equalto', '') | list %}
+  {% set sg_plaatsen = request.args.getlist('plaats') | reject('equalto', '') | list %}
+  {% call filterbalk(url_for('beheer.stijlgids') ~ '#zoeken', actief=(sg_provincies | length) + (sg_plaatsen | length),
+                     wis_url=url_for('beheer.stijlgids') ~ '#zoeken') %}
+    {{ kiezer('provincie', 'Provincies', [('Groningen', 'Groningen'), ('Friesland', 'Friesland'), ('Drenthe', 'Drenthe'), ('Utrecht', 'Utrecht'), ('Zeeland', 'Zeeland')], sg_provincies) }}
+    {{ kiezer('plaats', 'Plaatsen (zoekbron)', gekozen=sg_plaatsen, zoekbron=url_for('beheer.stijlgids_zoek'), zoek_met=['provincie'], plaatshouder='Typ een plaats') }}
+  {% endcall %}
+  <p class="gedempt klein">Gekozen: {{ (sg_provincies + sg_plaatsen) | join(', ') or 'niets' }}.
+    <strong>Kiezer met zoekbron</strong>: voor lange lijsten. De suggesties komen bij het typen van de server (<code>?q=…</code>)
+    en houden rekening met de velden in <code>zoek_met</code>: kies eerst een provincie, dan zie je alleen plaatsen daaruit.</p>
+  <p class="gedempt klein"><strong>Zoekbalk</strong>: rechtsboven in de kop van deze pagina. Op de telefoon een loepknop die het veld
+    onder de kop opent. ↓/↑ door de suggesties, Enter opent de gekozen (zonder keuze: gewoon zoeken), Esc sluit.
+    Suggesties met een andere soort krijgen een kopje. Zonder script: een gewoon formulier, op de telefoon een link.</p>
+</section>
+
+<section class="sectie" id="ranglijst">
+  <h2 class="sectie__titel">Ranglijst</h2>
+  {% set s = sg_sortering %}
+  <div class="kaart ranglijst">
+    {{ sorteerkeuze(s) }}
+    <div class="ranglijst__kop"><span>#</span><span>{{ sorteerkop('naam', s) }}</span><span>{{ sorteerkop('provincie', s) }}</span><span></span><span>{{ sorteerkop('inwoners', s) }}</span></div>
+    <ol class="ranglijst__lijst">
+      {% for r in sg_rijen %}
+      <li class="ranglijst__rij">
+        <span class="ranglijst__rang">{{ r.rang }}</span>
+        <span class="ranglijst__naam"><span class="ranglijst__titel">{{ r.naam }}</span><span class="ranglijst__sub ranglijst__sub-extra">{{ r.provincie }}</span></span>
+        <span class="ranglijst__extra">{{ r.provincie }}</span>
+        <span class="ranglijst__staaf">{{ staaf(r.staaf) }}</span>
+        <span class="ranglijst__getal">{{ '{:,}'.format(r.inwoners).replace(',', '.') }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <p class="gedempt klein">Tabel op breed, lijst op de telefoon (één markup). Sorteren via de url: <code>?sorteer=naam&amp;richting=neer</code>,
+    gelezen met <code>sortering_uit</code> (<code>app/sortering.py</code>); alleen toegestane kolommen. Getallen beginnen met de meeste,
+    namen met A–Z; nog een keer op dezelfde kolom draait de richting om. Het nummer blijft de plaats op inwoners.
+    Op de telefoon: "Sorteren" (Esc klapt dicht).</p>
+  {% set sg_delen = [{'breedte': 45, 'klasse': 'staaf-delen__deel--accent', 'naam': 'Anna 540'}, {'breedte': 25, 'klasse': 'staaf-delen__deel--zacht', 'naam': 'Bram 300'}, {'breedte': 10, 'klasse': '', 'naam': 'anderen 120'}] %}
+  {% set sg_wie = [{'naam': 'Anna', 'aantal': '540', 'url': '#ranglijst', 'klasse': 'staaf-delen__deel--accent'}, {'naam': 'Bram', 'aantal': '300', 'url': '#ranglijst', 'klasse': 'staaf-delen__deel--zacht'}, {'naam': 'anderen', 'aantal': '120', 'url': none, 'klasse': ''}] %}
+  <div class="kaart"><div class="kaart__inhoud">
+    {% call wiekaart('sg-wiekaart', 'Wie bestelde hoeveel', sg_wie, label='Wie bestelde hoeveel: Anna 540, Bram 300, anderen 120') %}{{ staaf_delen(sg_delen) }}{% endcall %}
+  </div></div>
+  <p class="gedempt klein"><strong>Staaf in delen</strong> en <strong>wiekaart</strong> (0.26.0): <code>staaf_delen(delen)</code> toont
+    wie hoeveel bijdroeg (lengte = totaal, elk deel een eigen kleur via een klasse; zonder klasse grijs). <code>wiekaart(id,
+    titel, rijen)</code> maakt van de inhoud (hier de staaf) een knop met een kaartje: per persoon het aantal, de grootste
+    eerst, de naam als link. Tikken, Enter of spatie opent, Esc sluit; met een muis ook bij hover.</p>
+  <p class="gedempt klein"><strong>Getal als link</strong> (0.25.0, <code>.getal-link</code>): een getal dat iets telt, linkt naar
+    de lijst van precies die dingen (met de filters van de plek waar het staat); een berekening (%, gemiddelde) niet.
+    Gestippeld onderstreept, ook op de telefoon; ligt boven de link van de rij en heeft een tikvlak van 44 px. Een
+    statkaart met <code>url</code> krijgt dezelfde stippellijn onder de waarde.</p>
+  <div class="kaart ranglijst ranglijst--zonder-rang">
+    <div class="ranglijst__kop"><span></span><span>Maand</span><span>Klanten</span><span></span><span>Bestellingen</span></div>
+    <ol class="ranglijst__lijst">
+      <li class="ranglijst__rij"><span class="ranglijst__rang"></span><span class="ranglijst__naam"><span class="ranglijst__titel"><a href="#ranglijst">november 2026</a></span><span class="ranglijst__sub">loopt nog</span></span><span class="ranglijst__extra">9</span><span class="ranglijst__staaf">{{ staaf(60) }}</span><span class="ranglijst__getal"><a class="getal-link" href="#ranglijst">1.284<span class="onzichtbaar"> bestellingen in november 2026</span></a></span></li>
+      <li class="ranglijst__rij"><span class="ranglijst__rang"></span><span class="ranglijst__naam"><span class="ranglijst__titel"><a href="#ranglijst">oktober 2026</a></span><span class="ranglijst__sub">afgerond</span></span><span class="ranglijst__extra">11</span><span class="ranglijst__staaf">{{ staaf(100) }}</span><span class="ranglijst__getal"><a class="getal-link" href="#ranglijst">2.031<span class="onzichtbaar"> bestellingen in oktober 2026</span></a></span></li>
+    </ol>
+  </div>
+  <p class="gedempt klein"><code>ranglijst--zonder-rang</code>: zonder rangnummer, voor een lijst op een andere volgorde
+    dan de grootte (zoals periodes, nieuwste eerst). De rangkolom en de eerste kop vallen weg.</p>
+</section>
+
+<section class="sectie" id="periode">
+  <h2 class="sectie__titel">Periode</h2>
+  {% set p = sg_periode %}
+  {{ periodekeuze(p) }}
+  <p class="gedempt klein" role="status">Gekozen: <strong>{{ p.label }}</strong> · van {{ p.begin.strftime('%Y-%m-%d %H:%M') if p.begin else 'het begin' }} tot {{ p.eind.strftime('%Y-%m-%d %H:%M') if p.eind else 'nu' }}{% if p.eind %} (niet meer meegeteld){% endif %}</p>
+  <p class="gedempt klein"><strong>Periodekeuze</strong>: vaste periodes als segment (op de telefoon met een kort label),
+    plus <strong>Anders…</strong> als laatste vakje (op smal alleen het kalendertje, 0.14.0) met een kalenderjaar of een eigen bereik van–tot; de tot-datum telt mee. Alles staat in
+    de url (<code>?periode=2024</code>, <code>?periode=eigen&amp;van=…&amp;tot=…</code>), andere parameters blijven
+    staan. Een onmogelijk bereik geeft een melding en de standaard. Esc sluit het paneel. Python:
+    <code>periode_uit(request.args, VAST, "30", eerste_jaar=2005)</code> → <code>begin_ts</code> / <code>eind_ts</code>.</p>
+  {{ segment('Voorbeeld segment', 'sg_segment', [('a', 'Dag'), ('b', 'Week'), ('c', 'Maand')], request.args.get('sg_segment', 'a')) }}
+  <p class="gedempt klein"><strong>Segment</strong>: een paar vaste keuzes als links; de gekozen licht op.</p>
+  <div class="stapel" id="keuzebalk">
+    {{ segment('Voorbeeld soort', 'sg_soort', [('a', 'Artiesten'), ('b', 'Tracks'), ('c', 'Albums')], request.args.get('sg_soort', 'a')) }}
+    {{ keuzeknoppen('sg-balk', 'Gedraaid door', [('een', 'Minstens één'), ('alle', 'Allemaal'), ('alleen', 'Alleen deze')], request.args.get('sg-balk')) }}
+    {{ segment('Voorbeeld veel', 'sg_veel', [('1', 'jan'), ('2', 'feb'), ('3', 'mrt'), ('4', 'apr'), ('5', 'mei'), ('6', 'jun'), ('7', 'jul'), ('8', 'aug'), ('9', 'sep')], request.args.get('sg_veel', '8')) }}
+  </div>
+  <p class="gedempt klein"><strong>Keuzebalk</strong> (0.21.0): segment, periodekeuze en keuzeknoppen zijn één onderdeel:
+    even hoog (36 px, met aanraken 44 px) en dezelfde letter, ook in een filterpaneel. Op de telefoon volle breedte met
+    even brede vakjes; meer dan vijf vakjes schuift, met het gekozen vakje in beeld.</p>
+  <p class="gedempt klein"><strong>Blijf op je plek</strong> (0.12.2, <code>app.js</code>): kies je hierboven een andere
+    periode of een ander segment, dan blijft de pagina op deze hoogte. Dat geldt voor elke link en elk formulier dat op
+    dezelfde pagina terugkomt; een andere pagina of een #anker begint bovenaan.</p>
+</section>
+
+<section class="sectie" id="wierij">
+  <h2 class="sectie__titel">Wie-rij</h2>
+  {% set sg_wie = request.args.getlist('sg_wie') %}
+  {{ wierij('sg_wie', [{'waarde': 'anna', 'naam': 'Anna'}, {'waarde': 'bram', 'naam': 'Bram'}, {'waarde': 'cas', 'naam': 'Cas'},
+      {'waarde': 'dewi', 'naam': 'Dewi'}, {'waarde': 'eef', 'naam': 'Eef', 'stil': 'Al een jaar niet actief'}], sg_wie, ik='bram') }}
+  <p class="gedempt klein" role="status">Gekozen: {{ 'niemand' if '-' in sg_wie else (sg_wie | join(', ') or 'iedereen') }}.</p>
+  <p class="gedempt klein">Met foto's (0.23.0): niet gekozen alleen de foto, gekozen foto en naam.</p>
+  {{ wierij('sg_wie', [{'waarde': 'anna', 'naam': 'Anna', 'foto': 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27hsl(20,45%25,62%25)%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%277%27 fill=%27hsl(20,40%25,92%25)%27/%3E%3Cellipse cx=%2720%27 cy=%2736%27 rx=%2713%27 ry=%2710%27 fill=%27hsl(20,40%25,92%25)%27/%3E%3C/svg%3E'}, {'waarde': 'bram', 'naam': 'Bram', 'foto': 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27hsl(210,45%25,62%25)%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%277%27 fill=%27hsl(210,40%25,92%25)%27/%3E%3Cellipse cx=%2720%27 cy=%2736%27 rx=%2713%27 ry=%2710%27 fill=%27hsl(210,40%25,92%25)%27/%3E%3C/svg%3E'},
+      {'waarde': 'cas', 'naam': 'Cas', 'foto': 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27hsl(130,45%25,62%25)%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%277%27 fill=%27hsl(130,40%25,92%25)%27/%3E%3Cellipse cx=%2720%27 cy=%2736%27 rx=%2713%27 ry=%2710%27 fill=%27hsl(130,40%25,92%25)%27/%3E%3C/svg%3E'}, {'waarde': 'dewi', 'naam': 'Dewi', 'foto': 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27hsl(290,45%25,62%25)%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%277%27 fill=%27hsl(290,40%25,92%25)%27/%3E%3Cellipse cx=%2720%27 cy=%2736%27 rx=%2713%27 ry=%2710%27 fill=%27hsl(290,40%25,92%25)%27/%3E%3C/svg%3E'}, {'waarde': 'fien', 'naam': 'Fien'},
+      {'waarde': 'eef', 'naam': 'Eef', 'stil': 'Al een jaar niet actief', 'foto': 'data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 fill=%27hsl(50,45%25,62%25)%27/%3E%3Ccircle cx=%2720%27 cy=%2716%27 r=%277%27 fill=%27hsl(50,40%25,92%25)%27/%3E%3Cellipse cx=%2720%27 cy=%2736%27 rx=%2713%27 ry=%2710%27 fill=%27hsl(50,40%25,92%25)%27/%3E%3C/svg%3E'}], sg_wie, ik='bram', label='Voor wie, met foto') }}
+  <p class="gedempt klein"><strong>Wie-rij</strong> (0.22.0, gedrag 0.36.0): kies voor wie de pagina is. Zonder keuze
+    staat iedereen aan; een tik zet die ene persoon uit, nog een tik weer aan. <strong>Iedereen</strong> wisselt tussen
+    iedereen en alleen jij (zonder jou: niemand, <code>?naam=-</code>). Jij staat vooraan; gekozen mensen blijven op hun
+    plek en worden groter; stillen staan gedempt achteraan. In de url als <code>?naam=a&amp;naam=b</code>, zonder script.
+    Python: <code>wie_keuze(naam, alle)</code> geeft None (iedereen), [] (niemand) of de lijst.
+    Komt op een pagina na de keuzebalken en vóór de filters.</p>
+</section>
+
+<section class="sectie" id="bekijk-ook">
+  <h2 class="sectie__titel">Bekijk ook</h2>
+  {% from "_onderdelen.html" import bekijk_ook with context %}
+  {{ bekijk_ook([('Scrobbles', url_for('beheer.stijlgids') ~ '#lijsten'), ('Wanneer', url_for('beheer.stijlgids') ~ '#periode'), ('Derde', '#')]) }}
+  <p class="gedempt klein"><strong>Bekijk ook</strong> (0.16.0): onderaan een blok hooguit twee verwijzingen naar elders,
+    in plaats van een zin met drie of vier losse links (kleine tikdoelen, rommelig). Een derde link wordt niet getoond.
+    Elke link heeft een tikvlak van 44 px.</p>
+</section>
+
+<section class="sectie" id="tweekolom">
+  <h2 class="sectie__titel">Twee kolommen</h2>
+  <div class="tweekolom">
+    <div class="stapel"><div class="kaart"><div class="kaart__inhoud"><strong>Links (3 delen)</strong><p class="gedempt">Het belangrijkste: grafieken, de hoofdlijst.</p></div></div></div>
+    <div class="stapel"><div class="kaart"><div class="kaart__inhoud"><strong>Rechts (2 delen)</strong><p class="gedempt">De rest: kortere lijsten.</p></div></div></div>
+  </div>
+  <p class="gedempt klein"><strong>Twee kolommen</strong> (0.28.0): een lange pagina vanaf 900 px in twee kolommen, zodat hij
+    niet eindeloos doorloopt. Op de telefoon staat alles onder elkaar, in de volgorde van de html: zet dus het
+    belangrijkste links. <code>tweekolom--gelijk</code> maakt de kolommen even breed. Elke kolom is een <code>stapel</code>.</p>
+</section>
+
+<section class="sectie" id="tabbladen">
+  <h2 class="sectie__titel">Tabbladen</h2>
+  {% from "_onderdelen.html" import tabbladen with context %}
+  {% set sg_deel = request.args.get('sg-deel') if request.args.get('sg-deel') in ('ritme', 'genres', 'mijlpalen') else 'overzicht' %}
+  {{ tabbladen('Delen van de voorbeeldpagina', 'sg-deel', [('overzicht', 'Overzicht'), ('ritme', 'Ritme'), ('genres', 'Genres'), ('mijlpalen', 'Mijlpalen')], sg_deel, standaard='overzicht') }}
+  <p class="gedempt klein">Nu: <strong>{{ sg_deel }}</strong>. <strong>Tabbladen</strong> (0.15.0): een lange pagina in
+    delen, elk deel een eigen url (<code>?sg-deel=ritme</code>; het standaarddeel zonder parameter). Gewoon links, dus
+    zonder script, te delen en met Terug te volgen; de pagina blijft op haar plek (Blijf op je plek). Het gekozen
+    tabblad heeft <code>aria-current="page"</code> en een streep in de accentkleur. Op de telefoon scrollt de rij opzij.
+    Verschil met een segment: een segment kiest een filter, een tabblad een deel van de pagina.</p>
+</section>
+
+<section class="sectie" id="bladeren">
+  <h2 class="sectie__titel">Bladeren</h2>
+  {%- set k = sg_kal %}
+  {{ segment('Voorbeeld kalender', 'sg_kalender', k.keuzes, k.p.sleutel) }}
+  {{ bladeren(k.p.naam, k.p.bereik ~ (' · loopt nog' if k.p.lopend() else ''),
+      vorige=(url_met(sg_kalender=k.vorige.sleutel) ~ '#bladeren', k.vorige.naam) if k.vorige else none,
+      volgende=(url_met(sg_kalender=k.volgende.sleutel) ~ '#bladeren', k.volgende.naam) if k.volgende else none,
+      nu=(url_met(sg_kalender=k.nu[0].sleutel) ~ '#bladeren', k.nu[1]) if k.nu else none, niveau=3) }}
+  <p class="gedempt klein"><strong>Bladeren</strong>: vorige en volgende periode (of ander ding met een volgorde) als
+    links met pijlen, de naam in het midden, eronder een regel en eventueel een link terug naar nu ("Vandaag"). Geen
+    volgende (de toekomst)? Dan een uitgeschakelde pijl. Schermlezers horen "Vorige: februari 2024".</p>
+  <p class="gedempt klein"><strong>Kalender</strong> (0.12.0, <code>app/kalender.py</code>): dag, week (ISO, maandag
+    t/m zondag), maand, seizoen (meteorologisch) en jaar als ding met een sleutel in de url
+    (<code>2024-03-12</code>, <code>2024-W11</code>, <code>2024-03</code>, <code>2024-lente</code>, <code>2024</code>).
+    Hierboven echt: kies een soort en blader. <code>kalender.uit_sleutel(…)</code>, <code>.vorige()</code>,
+    <code>.volgende()</code>, <code>.begin_ts</code>/<code>.eind_ts</code>, <code>kalender.rond("week", tijd.nu())</code>.</p>
+</section>
+
+<section class="sectie" id="statistiek">
+  <h2 class="sectie__titel">Statistiekkaarten</h2>
+  <div class="statkaarten">
+    {{ statkaart('Deze maand', '1.284', 'bestellingen · 9 klanten', verschil=12, ten_opzichte='1–17 oktober', vs='vorige maand', url='#statistiek', doel='nog 217 · 17 per dag', doel_uitleg='doel: meer dan vorige maand (1.500)') }}
+    {{ statkaart('Drukste klant', 'Bakkerij De Korenaar', '312 bestellingen', verschil=-4, ten_opzichte='1–17 oktober') }}
+    {{ statkaart('Nieuwe klanten', '20', 'dit jaar', verschil=1900, ten_opzichte='2025 (1)', vs='vorig jaar', doel='gemiddeld 2 per week', doel_gehaald=True, doel_uitleg='doel: meer dan vorig jaar (1)') }}
+    {{ statkaart('Totaal', '48.120', 'bestellingen sinds 2015', url='#statistiek', breed=True) }}
+  </div>
+  <p class="gedempt klein"><strong>Statistiekkaart</strong>: label, groot getal, een regel toelichting en eventueel een
+    verschil met een eerdere periode (▲/▼, neutraal van kleur; schermlezers horen "12 % meer dan …") en een link (de
+    hele kaart). In <code>div.statkaarten</code>: op breed naast elkaar, op de telefoon twee per rij;
+    <code>breed=True</code> vult daar de hele rij. De waarde geef je al opgemaakt mee.
+    <strong>Doelregel</strong> (0.33.0): <code>doel='nog 217 · 17 per dag'</code> zet een regel onder het verschil,
+    <code>doel_gehaald=True</code> een ✓ ervoor (schermlezers horen "doel gehaald"), <code>doel_uitleg</code> komt in de
+    title. Neutraal van kleur, hooguit twee regels (0.33.1).</p>
+</section>
+
+<section class="sectie" id="datums">
+  <h2 class="sectie__titel">Datums in lijsten</h2>
+  <div class="kaart"><ul class="lijst">
+    <li class="regel"><span class="regel__hoofd"><span class="regel__titel">Vandaag</span><span class="regel__meta">laatst gezien {{ sg_momenten[0] | moment }}</span></span></li>
+    <li class="regel"><span class="regel__hoofd"><span class="regel__titel">Gisteren</span><span class="regel__meta">laatst gezien {{ sg_momenten[1] | moment }}</span></span></li>
+    <li class="regel"><span class="regel__hoofd"><span class="regel__titel">Eerder</span><span class="regel__meta">laatst gezien {{ sg_momenten[2] | moment }} · zonder tijd: {{ sg_momenten[2] | moment(False) }}</span></span></li>
+  </ul></div>
+  <p class="gedempt klein"><strong>Datums in lijsten</strong> (besluit 20): <code>{{ '{{ x | moment }}' }}</code> geeft
+    "vandaag 10:15", "gisteren 22:10" of anders JJJJ-MM-DD met tijd; <code>moment(False)</code> zonder tijd. Het staat in
+    <code>span.datum</code> en breekt nooit af. Voor een datum met een getal ("beste dag 2026-11-18 · 21") zet je zelf
+    <code>span.datum</code> om het geheel. Elders (formulieren, url's, de database) blijft het JJJJ-MM-DD.</p>
+</section>
+
+<section class="sectie" id="grafiek">
+  <h2 class="sectie__titel">Grafiek</h2>
+  <div class="stapel">
+    <div class="kaart"><div class="kaart__inhoud">{{ grafiek(sg_staven) }}</div></div>
+    <div class="kaart"><div class="kaart__inhoud">{{ grafiek(sg_lijnen) }}</div></div>
+  </div>
+  <p class="gedempt klein"><strong>Grafiek</strong>: staven (<code>grafiek.staven</code>) of lijnen
+    (<code>grafiek.lijnen</code>) uit <code>app/grafiek.py</code>, getekend met de macro <code>grafiek(g)</code>. SVG
+    zonder JavaScript: het vlak rekt mee, de assen zijn gewone tekst. De y-as loopt in mooie stappen (1, 2 of 5 ×
+    10ⁿ); bij veel waarden krijgt alleen elke zoveelste een label, op de telefoon nog minder. Muis op een staaf of
+    punt: de waarde. <strong>Als tabel</strong> geeft dezelfde cijfers voor toetsenbord en schermlezer.
+    <strong>Klikbaar</strong> (0.31.0): <code>urls=[…]</code>, per staaf of vak een link of <code>None</code>, bijvoorbeeld
+    naar die maand; de muis klikt het hele vak, het toetsenbord gaat via de labels in Als tabel (de staven hierboven). Kleur per reeks
+    via <code>--grafiek-kleur</code>; een app kan die zetten met een eigen klasse.</p>
+</section>
+
+<section class="sectie" id="detailkop">
+  <h2 class="sectie__titel">Detailkop</h2>
+  <div class="kaart"><div class="kaart__inhoud">
+  {{ detailkop('Bakkerij De Korenaar', sub='Klant sinds 2015 · Groningen', initialen='BK',
+               chips=[('brood', '#detailkop'), ('banket', '#detailkop'), 'groothandel'],
+               link='https://example.org', link_tekst='Website',
+               tekst=['Familiebedrijf in de binnenstad, vooral volkoren en zuurdesem.',
+                      'Opgericht in 1932 door de grootvader van de huidige eigenaar. Sinds 2015 klant; levert elke dinsdag en vrijdag.',
+                      'Voorkeur voor levering vóór 7:00 via de achteringang.']) }}
+  </div></div>
+  <p class="gedempt klein"><strong>Detailkop</strong>: kop van een detailpagina. Beeld (extern laadt lui en zonder
+    referrer) of initialen, titel, ondertitel, chips (tekst of link), een externe link, eventuele knoppen
+    (<code>{% raw %}{% call detailkop(...) %}{% endraw %}</code>) en een tekst waarvan de eerste alinea zichtbaar is; de rest
+    klapt uit met <strong>Meer lezen</strong>. Op de telefoon een kleiner beeld.</p>
+</section>
+
+<section class="sectie" id="uitklap">
+  <h2 class="sectie__titel">Uitklappen</h2>
+  <details class="uitklap kaart"><summary class="uitklap__kop">Klik om uit te klappen</summary><div class="kaart__inhoud"><p class="gedempt">Voor extra opties of eerdere versies.</p></div></details>
+</section>
+
+<section class="sectie" id="meerkeuze">
+  <h2 class="sectie__titel">Meerkeuze (dropdown met vinkjes)</h2>
+  <p class="gedempt klein">Meer waarden kiezen in weinig ruimte. Dicht één regel met de keuzes; open een zoekveld, de gekozen opties bovenaan, kopjes per groep en een kleine tekst achter een optie. Een stip = markering (hier: door jou uitgevinkt). Met <code>vrij</code> kun je iets nieuws toevoegen. Toetsen: Enter of spatie opent, ↓/↑ door de lijst, spatie vinkt, typen zoekt, Esc sluit. Wanneer welke: <strong>kiezer</strong> (chips) voor filters en korte lijsten die je wilt zien; <strong>meerkeuze</strong> voor lange lijsten in een formulier of bewerkveld.</p>
+  <form class="kaart formulier" method="get" action="{{ url_for('beheer.stijlgids') }}#meerkeuze">
+    <div class="kaart__inhoud stapel">
+      {{ meerkeuze('genre', 'Genres (met groepen en vrij)', [('Genre: Drama', 'Drama', '', 'TMDb', 'Genre'), ('Genre: Romantiek', 'Romantiek', '', '', 'Genre'), ('Genre: Thriller', 'Thriller', '', '', 'Genre'), ('Thema: Rouw', 'Rouw', '', 'trefwoord grief', 'Thema'), ('Thema: Familierelaties', 'Familierelaties', 'markering', 'door jou uitgevinkt', 'Thema'), ('Bron: Ware feiten', 'Ware feiten', '', '', 'Bron')], sg_meer.genres or ['Genre: Drama', 'Thema: Rouw', 'Bron: Ware feiten'], vrij=True, hint='Kopjes per groep; de stip is een markering.') }}
+      {{ meerkeuze('land', 'Landen', [('NL', 'Nederland'), ('BE', 'België'), ('GB', 'Verenigd Koninkrijk'), ('US', 'Verenigde Staten'), ('FR', 'Frankrijk'), ('DE', 'Duitsland')], sg_meer.landen, plaatshouder='Kies landen…') }}
+      <div class="formulier__acties"><button class="knop" type="submit">Versturen</button>{% if sg_meer.landen or sg_meer.genres %}<span class="gedempt klein">Verstuurd: {{ (sg_meer.genres + sg_meer.landen) | join(', ') }}</span>{% endif %}</div>
+    </div>
+  </form>
+</section>
+
+<section class="sectie" id="bewerkveld">
+  <h2 class="sectie__titel">Bewerkveld (veld met potlood)</h2>
+  <p class="gedempt klein">Drie standen: rust, bewerken (potlood), aangepast (stip en "Terug naar voorstel"). Opslaan met Enter (tekstvak: Ctrl+Enter) zonder de pagina te herladen; Esc annuleert. Een fout blijft in het veld staan (probeer een lege titel of een datum als 27-11-2025). De regel hieronder verandert mee (<code>bijwerken</code>). Wordt bewaard in je sessie.</p>
+  {%- set w = sg_velden %}
+  <p class="gedempt" id="sg-bewerk-kop">Nu: <strong>{{ w.titel.waarde }}</strong> ({{ dict(w.soort.opties)[w.soort.waarde] }}), {{ w.duur.waarde }} min</p>
+  <div class="kaart"><div class="kaart__inhoud">
+    {{ bewerkveld(**w.titel) }}
+    {{ bewerkveld(**w.plot) }}
+    {{ bewerkveld(**w.duur) }}
+    {{ bewerkveld(**w.premiere) }}
+    {{ bewerkveld(**w.soort) }}
+    {{ bewerkveld(**w.genres) }}
+  </div></div>
+</section>
+
+<section class="sectie" id="tabblokken">
+  <h2 class="sectie__titel">Tabblokken</h2>
+  <p class="gedempt klein">Delen van één pagina. Breder dan 720 px een tabbalk (←/→, Home/End; de tab staat in de url, bijv. <code>#sg-tb-mensen</code>); smaller uitklapblokken met een samenvatting. Naast <strong>tabbladen</strong>: die zijn links en laden een ander deel; tabblokken wisselen zonder herladen.</p>
+  {% call(blok) tabblokken('Filmgegevens', [('sg-tb-algemeen', 'Algemeen', None, 'Hamnet · 2025 · 125 min'), ('sg-tb-genres', 'Genres & tags', 3, 'Drama, Rouw, Ware feiten'), ('sg-tb-mensen', 'Mensen', None, 'Chloé Zhao · Jessie Buckley, Paul Mescal'), ('sg-tb-technisch', 'Technisch')]) %}
+    {%- if blok == 'sg-tb-algemeen' %}<p>Titel, jaar, plot en collectie. <a href="#sg-tb-mensen">Naar Mensen</a> (een link binnen de pagina kiest de tab).</p>
+    {%- elif blok == 'sg-tb-genres' %}<p>Genre: Drama · Thema: Rouw · Bron: Ware feiten</p>
+    {%- elif blok == 'sg-tb-mensen' %}<p>Regie: Chloé Zhao. Met Jessie Buckley en Paul Mescal.</p>
+    {%- else %}<p class="gedempt">watched, playcount, status en de NFO als XML.</p>{% endif %}
+  {%- endcall %}
+</section>
+
+<section class="sectie" id="leeg">
+  <h2 class="sectie__titel">Lege staat</h2>
+  <div class="kaart">{% call leeg('Nog niets hier', 'Leg uit wat hier komt en hoe je begint.') %}<button class="knop knop--hoofd" type="button">Eerste toevoegen</button>{% endcall %}</div>
+  <p class="gedempt klein"><strong>Foutpagina</strong> (0.32.0): een adres dat niet bestaat, of een pagina zonder rechten,
+    geeft <code>systeem_fout.html</code> met status 404; een fout in de app hetzelfde met 500. Gewone kop en stijl, ook
+    zonder inloggen. <a href="/stijlgids-voorbeeld-bestaat-niet">Bekijk de 404-pagina</a>.</p>
+</section>
+
+{% from "_sg_vers.html" import sg_meetregels %}
+<section class="sectie" id="verversen">
+  <h2 class="sectie__titel">Verversen</h2>
+  <div class="kaart"><ul class="lijst" data-vers="{{ url_for('beheer.stijlgids_vers') }}" data-vers-modus="aanvul" data-vers-elke="15">{{ sg_meetregels(sg_metingen) }}</ul></div>
+  <p class="gedempt klein"><strong>Verversen</strong> (0.30.0): een lijst die vanzelf bijwerkt. Hier komt er elke 15 seconden
+    een meting bij die even oplicht; normaal is het elke minuut (<code>data-vers-elke</code> weglaten). Het element krijgt
+    <code>data-vers="url"</code>, met <code>data-vers-modus="aanvul"</code> (nieuwe regels bovenaan, het script stuurt
+    <code>?na=</code> mee) of <code>"vervang"</code> (het hele blok opnieuw). Elke regel heeft <code>data-sleutel</code>,
+    bij aanvullen ook <code>data-ts</code>. De route eindigt op <code>/vers</code> en geeft <code>vers.fragment(html)</code>
+    terug (<code>app/vers.py</code>). Verborgen tabblad: geen verzoeken. Geen aria-live; gescrold blijft wat je leest
+    staan. Eigen manier van aanvullen: <code>HenkVers.modus("naam", fn)</code>.</p>
+</section>
+
+<section class="sectie" id="tabel">
+  <h2 class="sectie__titel">Tabel</h2>
+  <div class="kaart tabel-wrap"><table class="tabel">
+    <thead><tr><th>Wat</th><th>Wanneer</th><th class="getal">Bedrag</th></tr></thead>
+    <tbody><tr><td>Eerste regel</td><td>4 november 2026</td><td class="getal">€ 12,50</td></tr><tr><td>Tweede regel</td><td>3 november 2026</td><td class="getal">€ 7,00</td></tr></tbody>
+  </table></div>
+</section>
+
+<section class="sectie" id="iconen">
+  <h2 class="sectie__titel">Iconen</h2>
+  <div class="iconen">
+    {% for n in ['huis','lijst','meer','plus','min','info','tandwiel','persoon','uit','terug','verder','zoeken','kruis','vink','pen','kalender','thema','weergave','sleutel','volgorde','op','neer','weg','download','upload','vraag','kopie','link'] %}
+    <span class="iconen__een">{{ icoon(n) }}<code>{{ n }}</code></span>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block uitleg %}<p>Elk nieuw onderdeel krijgt hier een voorbeeld. Zo zie je na een wijziging in één keer of alles nog klopt, in licht en donker.</p>{% endblock %}

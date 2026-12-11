@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import paginakop, terug with context %}
+{% block titel %}Over{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('main.start'), 'Start') }}
+{{ paginakop('Over ' ~ APP_NAAM, 'versie ' ~ VERSIE ~ ('' if APP_NAAM == 'Henk Basis' else ' · gebouwd op Henk Basis ' ~ BASIS_VERSIE)) }}
+<div class="tekst">
+  <p>{{ APP_NAAM }} is een app van Henk. Hier staat in een paar zinnen waarvoor de app is en voor wie.</p>
+  <p>Vragen of iets kapot? Laat het Henk weten.</p>
+</div>
+{% endblock %}

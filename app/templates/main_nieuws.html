@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop, veld, tekstvak, leeg, terug with context %}
+{% block titel %}Wat is er nieuw{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('main.start'), 'Start') }}
+{{ paginakop('Wat is er nieuw') }}
+{% if heeft_rol(ik, 'beheerder') %}
+<details class="uitklap kaart">
+  <summary class="uitklap__kop">Nieuw bericht schrijven</summary>
+  <form class="formulier kaart__inhoud" method="post">
+    {{ csrf() }}
+    {{ veld('titel', 'Titel', hint='Kort: wat is er veranderd?') }}
+    {{ tekstvak('tekst', 'Uitleg', hint='In gewone taal, voor iedereen die de app gebruikt.', rijen=3) }}
+    <div class="formulier__acties"><button class="knop knop--hoofd" type="submit">Plaatsen</button></div>
+  </form>
+</details>
+{% endif %}
+{% if berichten %}
+<div class="kaart"><ul class="lijst">
+  {% for b in berichten %}
+  <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{{ b.titel }}</p><p class="regel__meta">{{ b.datum | mooi }}</p>{% for alinea in (b.tekst or '').split('\n\n') if alinea %}<p class="regel__tekst">{{ alinea }}</p>{% endfor %}</div></li>
+  {% endfor %}
+</ul></div>
+{% else %}{{ leeg('Nog geen nieuws') }}{% endif %}
+{% endblock %}
+{% block uitleg %}<p>Hier zie je wat er in de app veranderd is. Bij nieuws staat een stipje bij het ⓘ-icoon rechtsboven. Komt er een nieuwe versie van de app, dan staat het bericht daarover hier vanzelf.</p>{% if heeft_rol(ik, 'beheerder') %}<p>Je kunt ook zelf een bericht schrijven, bijvoorbeeld over een afspraak of iets buiten de app.</p>{% endif %}{% endblock %}

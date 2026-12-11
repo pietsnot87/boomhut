@@ -1,0 +1,10 @@
+{#- Foutpagina (0.32.0): 404 (bestaat niet, of geen rechten: die zijn bewust gelijk) en 500 (er ging iets mis).
+    Eigen template met de gewone kop en stijl, ook als je niet ingelogd bent. -#}
+{% extends "base.html" %}
+{% block titel %}{{ titel }}{% endblock %}
+{% block pagina_klasse %}pagina--smal{% endblock %}
+{% block inhoud %}
+<h1>{{ titel }}</h1>
+<p>{{ tekst }}</p>
+<p><a class="knop knop--hoofd" href="/">Naar de start</a></p>
+{% endblock %}

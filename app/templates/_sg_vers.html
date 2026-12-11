@@ -1,0 +1,5 @@
+{#- Stijlgids, Verversen (0.30.0): de regels van het voorbeeld; ook het fragment van beheer.stijlgids_vers. -#}
+{% macro sg_meetregels(metingen) -%}
+{% for m in metingen %}<li class="regel" data-sleutel="m{{ m.ts }}" data-ts="{{ m.ts }}"><div class="regel__hoofd"><p class="regel__titel">{{ m.waarde }} °C</p><p class="regel__meta">om {{ m.tijd }}</p></div></li>{% endfor %}
+{%- endmacro %}
+<ul class="lijst">{{ sg_meetregels(metingen) }}</ul>

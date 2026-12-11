@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop, veld, keuze, terug with context %}
+{% block titel %}Nieuw account{% endblock %}
+{% block inhoud %}
+{% set inv = invoer() %}
+{{ terug(url_for('beheer.gebruikers_lijst'), 'Gebruikers') }}
+{{ paginakop('Nieuw account') }}
+<form class="formulier" method="post">
+  {{ csrf() }}
+  <div class="veld"><label class="veld__label" for="v-naam">Naam</label>
+    <input class="invoer" id="v-naam" name="naam" value="{{ inv.get('naam', '') }}" required data-voorstel="{{ url_for('beheer.inlognaam_voorstel') }}"></div>
+  <div class="veld"><label class="veld__label" for="v-inlognaam">Inlognaam</label>
+    <input class="invoer" id="v-inlognaam" name="inlognaam" value="{{ inv.get('inlognaam', '') }}" autocapitalize="none" spellcheck="false" required>
+    <p class="veld__hint">Kleine letters, bijvoorbeeld voornaam.achternaam. Wordt voorgesteld als je de naam invult.</p></div>
+  {{ keuze('rol', 'Rol', rolkeuzes, inv.get('rol', 'lid'), hint='Een ouder kan accounts maken en ziet het beheer. Een kind kan niet in het beheer.') }}
+  <div class="formulier__acties"><button class="knop knop--hoofd" type="submit">Account maken</button>
+    <a class="knop knop--stil" href="{{ url_for('beheer.gebruikers_lijst') }}">Annuleren</a></div>
+</form>
+{% endblock %}
+{% block uitleg %}<p>Na "Account maken" krijg je een link die je zelf naar de persoon stuurt. Met die link kiest diegene een wachtwoord.</p>{% endblock %}

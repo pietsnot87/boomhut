@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import paginakop, terug with context %}
+{% block titel %}Op je beginscherm{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('main.start'), 'Start') }}
+{{ paginakop('Op je beginscherm', 'Dan open je ' ~ KORTE_NAAM ~ ' als een gewone app') }}
+<div class="kaart"><div class="kaart__inhoud tekst">
+  <h2>iPhone en iPad</h2>
+  <ol><li>Open de app in Safari.</li><li>Tik op het deelknopje (vierkantje met pijl omhoog).</li><li>Kies <strong>Zet op beginscherm</strong> en tik op <strong>Voeg toe</strong>.</li></ol>
+  <h2>Android</h2>
+  <ol><li>Open de app in Chrome.</li><li>Tik op de drie puntjes rechtsboven.</li><li>Kies <strong>Toevoegen aan startscherm</strong>.</li></ol>
+</div></div>
+{% endblock %}

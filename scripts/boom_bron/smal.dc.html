@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Boomhut telefoon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&amp;family=Nunito:wght@400;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3b2a1a;text-decoration:none}a:hover{color:#6e2f12}
+.schors{background-image:url(/_blob/c3e56e1b178dd8d8a996426b95062305);background-size:150px 150px;background-repeat:repeat;background-color:#7d5a44}
+.blad{background-image:url(/_blob/4fe68aa60bcae3fdbc1a3beb92150e13);background-size:180px 180px;background-repeat:repeat;background-blend-mode:soft-light}
+.blad-zomer{background-image:url(/_blob/21a16bddba9a104ea0bbee2e12f8c577);background-size:160px 160px;background-repeat:repeat;background-blend-mode:soft-light}
+.blad-lente{background-image:radial-gradient(circle,#f7d3df 0 3.5px,transparent 4.5px),radial-gradient(circle,#fffaf2 0 2.5px,transparent 3.5px),radial-gradient(circle,#f2b8ca 0 2px,transparent 3px),url(/_blob/21a16bddba9a104ea0bbee2e12f8c577);background-size:53px 47px,37px 41px,29px 61px,160px 160px;background-position:0 0,19px 13px,7px 29px,0 0;background-repeat:repeat;background-blend-mode:normal,normal,normal,soft-light}
+.blad-winter{display:none}
+.grond-winter{background-image:url(/_blob/8907b29ebcf0f690213ed22323ff5342)!important;background-size:360px 180px!important;background-repeat:repeat!important}
+.grond-herfst{background-image:url(/_blob/4fe68aa60bcae3fdbc1a3beb92150e13)!important;background-size:180px 180px!important;background-repeat:repeat!important;background-blend-mode:soft-light!important}
+@keyframes val{from{transform:translate(0,0)}50%{transform:translate(8px,700px)}to{transform:translate(-4px,1400px)}}
+.vlok{animation:val 16s linear infinite}
+.vlok:nth-child(5n+1){animation-duration:13s}.vlok:nth-child(5n+2){animation-duration:16s}.vlok:nth-child(5n+3){animation-duration:19s}.vlok:nth-child(5n+4){animation-duration:14.5s}.vlok:nth-child(5n){animation-duration:17.5s}
+.vlok:nth-child(7n+1){animation-delay:-1s}.vlok:nth-child(7n+2){animation-delay:-3.5s}.vlok:nth-child(7n+3){animation-delay:-6s}.vlok:nth-child(7n+4){animation-delay:-8.5s}.vlok:nth-child(7n+5){animation-delay:-11s}.vlok:nth-child(7n+6){animation-delay:-13.5s}.vlok:nth-child(7n){animation-delay:-16s}
+@keyframes zwaai{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.schommel-stil{transform-origin:52px 12px}
+.schommel{transform-origin:52px 12px;animation:zwaai 4s ease-in-out infinite}
+.hut{transition:transform .25s ease}.hut:hover{transform:scale(1.03)}.hut:active{transform:scale(.96)}
+nav a{transition:transform .1s}nav a:active{transform:translateY(3px)}
+@keyframes rook{0%{transform:translate(0,0) scale(.5);opacity:0}12%{opacity:.85}50%{transform:translate(-8px,-38px) scale(1.7);opacity:.6}100%{transform:translate(-30px,-76px) scale(2.6);opacity:0}}
+.rook{transform-box:fill-box;transform-origin:center;animation:rook 5.4s ease-out infinite}
+.rook:nth-child(2){animation-delay:-.9s}.rook:nth-child(3){animation-delay:-1.8s}.rook:nth-child(4){animation-delay:-2.7s}.rook:nth-child(5){animation-delay:-3.6s}.rook:nth-child(6){animation-delay:-4.5s}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-7px)}86%{transform:translateY(0)}92%{transform:translateY(-3px)}}
+.vogel{transform-box:fill-box;transform-origin:center bottom;animation:hop 2.6s ease-in-out infinite}
+.huisje{transform-origin:35px 0;animation:zwaai 6s ease-in-out infinite}
+@keyframes dwarrel{from{opacity:0;transform:translateY(-46px) rotate(-35deg)}to{opacity:1;transform:none}}
+.dwarrel{animation:dwarrel .8s ease-out both}
+@keyframes knipper{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.1)}}
+.oog{transform-box:fill-box;transform-origin:center;animation:knipper 4.5s infinite}
+.uilkop{transition:transform .25s ease}.uil:hover .uilkop,.uil:focus-visible .uilkop{transform:translateY(-6px)}
+.uil:active{transform:scale(.96)}
+@keyframes vlam{0%,100%{transform:scaleY(1) skewX(0)}50%{transform:scaleY(1.18) skewX(-5deg)}}
+.vlam{transform-box:fill-box;transform-origin:center bottom;animation:vlam .9s ease-in-out infinite}.vlam2{animation-duration:1.25s}
+.plek{transition:filter .2s ease}.plek:hover,.plek:focus-visible,.hut:hover,.uil:hover{filter:brightness(1.08) drop-shadow(0 4px 8px rgba(60,35,10,.45))}
+@keyframes vliegerzwaai{0%,100%{transform:rotate(-6deg) translate(0,0)}50%{transform:rotate(5deg) translate(4px,-6px)}}
+.vlieger{transform-origin:28px 42px;animation:vliegerzwaai 3.6s ease-in-out infinite}
+@keyframes dobber{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2px) rotate(4deg)}}
+.eend{transform-box:fill-box;transform-origin:center bottom;animation:dobber 2.2s ease-in-out infinite}
+@keyframes spat{0%,78%{opacity:0;transform:translateY(0)}84%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
+.spat{transform-box:fill-box;animation:spat 4.2s ease-out infinite}
+@keyframes wieg{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(2px) rotate(.8deg)}}
+.hangmat{transform-box:fill-box;transform-origin:50% 0;animation:wieg 5s ease-in-out infinite}
+svg [fill][stroke]:not([fill="none"]):not([fill^="url"]):not([fill="#f7fafc"]):not([fill="#e3f0f8"]):not([vector-effect]){stroke-width:2px;vector-effect:non-scaling-stroke}
+.ver [stroke]{stroke-width:1px!important;stroke:#9a968e}
+.icoon [fill][stroke]{stroke-width:1.3px!important}
+@keyframes draai{to{transform:rotate(360deg)}}
+.stralen{transform-box:fill-box;transform-origin:center;animation:draai 40s linear infinite}
+@keyframes drijf{0%,100%{transform:translateX(0)}50%{transform:translateX(-14px)}}
+.wolk{animation:drijf 18s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 1170px; overflow: hidden; background: {{lucht}}; font-family: Nunito, system-ui, sans-serif; color: #3b2a1a">
+  <h1 style="position: absolute; left: 20px; top: 14px; z-index: 6; margin: 0; font-family: 'Gochi Hand', cursive; font-size: 34px; font-weight: 400; line-height: 1">Boomhut</h1>
+  <sc-if value="{{zonTel}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 296px; top: 6px; overflow: visible" width="70" height="70" viewBox="0 0 100 100" aria-hidden="true"><g class="stralen" fill="none" stroke="#f2b632" stroke-width="4" stroke-linecap="round"><path d="M50 8 V20 M50 80 V92 M8 50 H20 M80 50 H92 M20 20 L28 28 M72 72 L80 80 M80 20 L72 28 M28 72 L20 80"/></g><circle cx="50" cy="50" r="22" fill="#f8cf4f"/></svg>
+  </sc-if>
+  <sc-if value="{{wolk2}}" hint-placeholder-val="{{false}}">
+    <svg class="wolk" style="position: absolute; left: 290px; top: 8px; overflow: visible" width="80" height="32" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 50 Q4 50 6 38 Q8 26 24 28 Q28 10 50 12 Q66 2 82 14 Q102 8 110 26 Q132 24 138 40 Q142 52 126 52 Z" fill="{{wolkKleur}}" stroke="#c9cfd6" stroke-width="1.5"/></svg>
+  </sc-if>
+  <sc-if value="{{wolk}}" hint-placeholder-val="{{false}}">
+    <svg class="wolk" style="position: absolute; left: 200px; top: 40px; overflow: visible" width="104" height="42" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 50 Q4 50 6 38 Q8 26 24 28 Q28 10 50 12 Q66 2 82 14 Q102 8 110 26 Q132 24 138 40 Q142 52 126 52 Z" fill="{{wolkKleur}}" stroke="#c9cfd6" stroke-width="1.5"/></svg>
+  </sc-if>
+  <sc-if value="{{lente}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 0; top: 0; pointer-events: none" width="390" height="880" viewBox="0 0 390 880" aria-hidden="true"><path d="M346 52 Q400 600 300 1018" stroke="#5a4a3a" stroke-width="1.2" fill="none"/></svg>
+  </sc-if>
+  <div class="{{bladKlasse}}" style="position: absolute; left: -40px; top: 90px; width: 470px; height: 300px; border-radius: 50%; background-color: {{k1}}"></div>
+  <div class="{{bladKlasse}}" style="position: absolute; left: -60px; top: 330px; width: 300px; height: 280px; border-radius: 50%; background-color: {{k2}}"></div>
+  <div class="{{bladKlasse}}" style="position: absolute; left: 170px; top: 360px; width: 280px; height: 270px; border-radius: 50%; background-color: {{k3}}"></div>
+  <div class="{{bladKlasse}}" style="position: absolute; left: 60px; top: 60px; width: 270px; height: 150px; border-radius: 50%; background-color: {{k4}}"></div>
+  <svg class="ver" style="opacity: .9; filter: saturate(.7) brightness(1.05); position: absolute; left: 312px; top: 844px; overflow: visible" width="72" height="33" viewBox="0 0 220 100" aria-hidden="true">
+    <ellipse cx="110" cy="95" rx="106" ry="6" fill="rgba(0,0,0,.18)"/>
+    <rect x="40" y="46" width="150" height="46" fill="#2e2b27"/>
+    <path d="M10 93 Q5 66 22 52 Q40 46 50 56 Q57 74 52 93 Z" fill="#8a877e" stroke="#55524b" stroke-width="2"/>
+    <path d="M58 93 Q53 62 70 52 Q88 48 94 60 Q98 78 94 93 Z" fill="#9a968c" stroke="#55524b" stroke-width="2"/>
+    <path d="M118 94 Q114 64 132 56 Q150 52 156 62 Q160 80 156 94 Z" fill="#a19d93" stroke="#55524b" stroke-width="2"/>
+    <path d="M164 93 Q160 66 175 56 Q193 50 201 62 Q213 78 209 93 Z" fill="#8a877e" stroke="#55524b" stroke-width="2"/>
+    <ellipse cx="34" cy="80" rx="7" ry="5" fill="#6f8a4a" opacity=".8"/>
+    <ellipse cx="192" cy="84" rx="8" ry="5" fill="#6f8a4a" opacity=".8"/>
+    <path d="M28 54 Q24 34 52 28 Q86 23 98 36 Q103 50 84 56 Q56 61 28 54 Z" fill="#9a968c" stroke="#55524b" stroke-width="2"/>
+    <path d="M92 52 Q86 30 108 22 Q140 17 151 32 Q157 48 136 54 Q112 58 92 52 Z" fill="#a8a49a" stroke="#55524b" stroke-width="2"/>
+    <path d="M148 56 Q138 30 159 15 Q182 6 197 26 Q207 46 190 56 Q170 62 148 56 Z" fill="#8f8b82" stroke="#55524b" stroke-width="2"/>
+    <path d="M40 36 Q60 29 84 31 M106 28 Q124 23 142 28 M162 20 Q176 14 188 24" stroke="#c4c0b6" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+  <sc-if value="{{winter}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 312px; top: 844px; pointer-events: none; overflow: visible" width="72" height="33" viewBox="0 0 220 100" aria-hidden="true"><path d="M30 40 Q34 24 60 22 Q86 22 97 34 Q90 38 80 35 Q66 40 52 36 Q40 42 30 40 Z" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.5"/><path d="M92 36 Q98 20 122 17 Q142 16 150 30 Q142 34 132 31 Q116 36 104 32 Q98 38 92 36 Z" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.5"/><path d="M150 38 Q152 18 168 11 Q186 6 196 24 Q188 30 178 27 Q166 33 158 30 Q154 38 150 38 Z" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.5"/><path d="M8 66 Q14 52 26 52 Q20 58 8 66 Z M200 64 Q204 58 210 70 Q204 66 200 64 Z" fill="#f7fafc"/></svg>
+  </sc-if>
+  <div class="schors" style="position: absolute; left: 130px; top: 290px; width: 130px; height: 590px; clip-path: polygon(23% 0, 77% 0, 74% 88%, 100% 100%, 0 100%, 26% 88%)"></div>
+  <div class="schors" style="position: absolute; left: 30px; top: 660px; width: 140px; height: 18px; border-radius: 9px; transform: rotate(6deg); transform-origin: right center"></div>
+  <div class="schors" style="position: absolute; left: 225px; top: 640px; width: 120px; height: 16px; border-radius: 8px; transform: rotate(-14deg); transform-origin: left center"></div>
+  <svg style="position: absolute; left: 168px; top: 318px; pointer-events: none" width="54" height="560" viewBox="0 0 54 560" aria-hidden="true"><g fill="#a7834b" stroke="#6e4824" stroke-width="2"><rect x="2" y="40" width="50" height="11" rx="2"/><rect x="2" y="110" width="50" height="11" rx="2"/><rect x="2" y="180" width="50" height="11" rx="2"/><rect x="2" y="250" width="50" height="11" rx="2"/><rect x="2" y="320" width="50" height="11" rx="2"/><rect x="2" y="390" width="50" height="11" rx="2"/><rect x="2" y="460" width="50" height="11" rx="2"/><rect x="2" y="530" width="50" height="11" rx="2"/></g></svg>
+  <svg style="position: absolute; left: 0; top: 296px; pointer-events: none; overflow: visible" width="390" height="90" viewBox="0 0 390 90" aria-hidden="true"><path d="M44 18 L166 76 M346 18 L226 76" stroke="#5e4231" stroke-width="8" stroke-linecap="round"/><path d="M44 16 L166 74 M346 16 L226 74" stroke="#9c6a39" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <div style="position: absolute; left: 18px; top: 302px; width: 354px; height: 14px; background: repeating-linear-gradient(90deg, #7a5129 0 2px, #9c6a39 2px 36px); border-radius: 3px; box-shadow: 0 3px 0 rgba(0,0,0,.15)"></div>
+  <svg style="position: absolute; left: 18px; top: 272px; pointer-events: none; overflow: visible" width="354" height="44" viewBox="0 0 410 52" aria-hidden="true"><g fill="#9c6a39" stroke="#5a3a1c" stroke-width="1.5"><rect x="3" y="6" width="7" height="31" rx="1.5"/><rect x="30" y="6" width="7" height="31" rx="1.5"/><rect x="373" y="6" width="7" height="31" rx="1.5"/><rect x="400" y="6" width="7" height="31" rx="1.5"/><rect x="0" y="4" width="40" height="6" rx="2"/><rect x="370" y="4" width="40" height="6" rx="2"/><rect x="0" y="19" width="40" height="4" rx="1.5"/><rect x="370" y="19" width="40" height="4" rx="1.5"/></g><rect x="178" y="36" width="54" height="6" rx="1" fill="#2e1f14"/></svg>
+  <sc-if value="{{winter}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible" width="390" height="660" viewBox="0 0 390 660" aria-hidden="true"><g fill="none" stroke="#4a3322" stroke-linecap="round"><path d="M182 300 C150 250 100 205 40 160" stroke-width="13"/><path d="M210 300 C250 245 310 195 362 150" stroke-width="13"/><path d="M190 600 C150 570 90 560 30 520" stroke-width="10"/><path d="M200 520 C250 490 310 480 372 440" stroke-width="10"/><path d="M185 440 C140 420 90 405 36 385" stroke-width="9"/><path d="M40 160 C30 140 28 120 34 100" stroke-width="4"/><path d="M40 160 C22 158 12 150 4 138" stroke-width="3"/><path d="M100 205 C90 180 92 160 100 140" stroke-width="4"/><path d="M362 150 C372 132 374 114 368 96" stroke-width="4"/><path d="M362 150 C378 150 386 142 390 130" stroke-width="3"/><path d="M300 200 C312 178 314 160 308 142" stroke-width="4"/><path d="M30 520 C18 505 14 490 16 474" stroke-width="3.5"/><path d="M30 520 C14 524 6 520 0 512" stroke-width="3"/><path d="M90 560 C80 585 82 600 90 615" stroke-width="3.5"/><path d="M372 440 C382 424 386 410 384 394" stroke-width="3.5"/><path d="M310 480 C320 500 334 510 350 514" stroke-width="3.5"/><path d="M36 385 C26 372 24 360 28 346" stroke-width="3"/><path d="M90 405 C84 425 86 440 96 452" stroke-width="3"/></g><g><path d="M119 218 105 205 90 193 75 180 59 168 L61 166 76 179 91 191 106 204 120 217 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M285 210 300 197 315 184 329 171 344 158 L343 157 328 170 314 183 299 196 284 209 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M192 597 181 589 168 582 155 575 141 569 126 563 111 557 96 550 80 543 64 536 48 527 L49 525 66 533 81 541 98 547 113 553 128 560 142 566 156 572 169 580 182 587 194 595 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M198 517 212 509 227 502 241 495 257 489 272 483 288 477 304 470 320 463 337 456 353 447 L352 445 335 453 319 461 303 467 287 473 271 480 256 486 240 492 225 499 211 506 197 515 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M186 437 174 431 161 426 148 421 135 416 122 412 108 407 94 402 80 397 66 392 52 387 L53 384 67 389 82 394 96 399 109 404 123 408 137 413 150 418 163 423 175 429 188 434 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M40 160 35 159 31 158 27 157 23 155 20 153 L21 152 24 154 28 155 32 156 36 156 40 156 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M362 150 366 149 370 149 373 148 376 147 L376 145 373 146 369 147 366 146 362 145 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M30 520 26 520 22 521 19 521 15 521 13 520 10 520 8 519 L9 517 11 518 13 518 16 517 19 517 22 517 25 517 29 517 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/><path d="M338 509 342 511 346 512 L347 510 343 509 339 507 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1" stroke-linejoin="round"/></g></svg>
+  </sc-if>
+  <a href="#prikbord" class="hut" aria-label="Naar het prikbord in de hut, 3 nieuw" style="position: absolute; left: 40px; top: 62px; width: 310px; height: 246px; display: block">
+    <span style="position: absolute; left: 186px; top: 108px; z-index: 2; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: #d6332a; border: 2px solid #fffdf7; box-shadow: 0 1px 3px rgba(0,0,0,.3); color: #fff; font: 800 13px/20px Nunito, system-ui, sans-serif; text-align: center">3</span>
+    <svg style="position: absolute; left: 0px; top: 0px; overflow: visible" width="310" height="246" viewBox="0 0 330 262" aria-hidden="true">
+      <defs>
+        <pattern id="dakpan" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#5e4f43"/><path d="M0 14 Q5.5 3 11 14 Q16.5 3 22 14" fill="#77655a" stroke="#43372e" stroke-width="1.5"/></pattern>
+        <pattern id="kurk" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#c69a62"/><circle cx="2" cy="3" r="1" fill="#a97f4b"/><circle cx="6.5" cy="7" r=".8" fill="#b38955"/></pattern>
+      </defs>
+      <rect x="230" y="26" width="26" height="56" fill="#9b4a32" stroke="#6b2f1e" stroke-width="2"/>
+      <rect x="225" y="20" width="36" height="9" fill="#7d3a26"/>
+      <defs><filter id="rookwaas" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>
+      <g display="{{rookToon}}" filter="url(#rookwaas)"><circle class="rook" cx="243" cy="14" r="6" fill="#d9d3c9" fill-opacity=".9"/><circle class="rook" cx="239" cy="1" r="8" fill="#cfc8bd" fill-opacity=".75"/><circle class="rook" cx="233" cy="-13" r="10" fill="#e6e1d8" fill-opacity=".6"/><circle class="rook" cx="226" cy="-28" r="12" fill="#d9d3c9" fill-opacity=".45"/><circle class="rook" cx="218" cy="-44" r="14" fill="#cfc8bd" fill-opacity=".3"/><circle class="rook" cx="209" cy="-61" r="15" fill="#e6e1d8" fill-opacity=".18"/></g>
+      <rect x="30" y="110" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="117.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="117.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="126" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="133.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="133.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="142" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="149.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="149.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="158" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="165.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="165.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="174" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="181.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="181.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="190" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="197.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="197.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="206" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="213.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="213.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="222" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="229.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="229.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="238" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="245.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="245.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="254" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="261.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="261.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/>
+      <path d="M4 120 L165 12 L326 120 L314 128 L165 28 L16 128 Z" fill="#c98a4b" stroke="#6e4824" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 116 L165 22 L308 116 Z" fill="url(#dakpan)" stroke="#43372e" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="165" cy="78" r="14" fill="#f3d58c" stroke="#6e4824" stroke-width="4"/>
+      <path d="M165 64 V92 M151 78 H179" stroke="#6e4824" stroke-width="3"/>
+      <rect x="52" y="130" width="160" height="104" fill="url(#kurk)" stroke="#6e4824" stroke-width="7"/>
+      <g transform="rotate(-5 84 166)"><rect x="64" y="144" width="44" height="40" fill="#fffdf7"/><path d="M70 172 L80 160 L88 168 L94 162 L102 172 Z" fill="#8a9a3b"/><circle cx="96" cy="152" r="4" fill="#e0a82e"/></g>
+      <g transform="rotate(4 140 176)"><rect x="118" y="156" width="46" height="42" fill="#fff3c4"/><path d="M124 168 H156 M124 176 H150 M124 184 H154" stroke="#a7834b" stroke-width="2"/></g>
+      <g transform="rotate(-3 188 160)"><rect x="172" y="140" width="32" height="44" fill="#e9f1e4"/><circle cx="188" cy="158" r="8" fill="#c9643a"/></g>
+      <rect x="74" y="140" width="22" height="7" fill="#f1e6c2" opacity=".9" transform="rotate(-12 85 143)"/>
+      <circle cx="141" cy="158" r="3.5" fill="#b8462e"/>
+      <circle cx="188" cy="143" r="3.5" fill="#3e5562"/>
+      <rect x="48" y="236" width="168" height="12" rx="2" fill="#8a5a2e" stroke="#5a3a1c" stroke-width="1.5"/>
+      <circle cx="66" cy="232" r="5" fill="#b8462e"/><circle cx="90" cy="230" r="5" fill="#e0a82e"/><circle cx="114" cy="232" r="5" fill="#d9772b"/><circle cx="140" cy="230" r="5" fill="#b8462e"/><circle cx="166" cy="232" r="5" fill="#e0a82e"/><circle cx="192" cy="230" r="5" fill="#d9772b"/>
+      <rect x="230" y="146" width="54" height="116" rx="3" fill="#d9b77c" stroke="#6e4824" stroke-width="3"/>
+      <path d="M243 149 V260 M257 149 V260 M271 149 V260" stroke="#b8935a" stroke-width="2"/>
+      <rect x="243" y="160" width="28" height="22" fill="#f6e9c6" stroke="#6e4824" stroke-width="2.5"/>
+      <circle cx="276" cy="210" r="3.5" fill="#6e4824"/>
+    </svg>
+  </a>
+  <sc-if value="{{winter}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 40px; top: 62px; pointer-events: none; overflow: visible" width="310" height="246" viewBox="0 0 330 262" aria-hidden="true">
+      <defs><pattern id="sneeuwpan" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#eef3f7"/><path d="M0 14 Q5.5 3 11 14 Q16.5 3 22 14" fill="none" stroke="#8f9aa3" stroke-width="1.3" opacity=".75"/><path d="M3 12 Q5.5 7 8 12" fill="none" stroke="#6b5a4c" stroke-width="1.2" opacity=".35"/></pattern></defs>
+      <path d="M22 116 L165 22 L308 116 Z" fill="url(#sneeuwpan)"/>
+      <path d="M4.8 124.0 L11.9 124.0 L8.8 137.8 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M21.4 124.0 L27.7 124.0 L25.0 136.2 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M31.9 124.0 L36.8 124.0 L33.6 138.1 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M43.7 124.0 L48.9 124.0 L46.7 145.0 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M50.6 124.0 L57.4 124.0 L53.7 140.8 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M273.3 124.0 L279.1 124.0 L275.4 135.6 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M281.2 124.0 L288.1 124.0 L284.1 136.0 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M295.1 124.0 L302.3 124.0 L298.1 133.2 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M301.7 124.0 L308.7 124.0 L305.4 135.0 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M318.8 124.0 L323.5 124.0 L320.9 139.0 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M10.6 273.0 L15.5 273.0 L12.6 292.9 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M43.4 273.0 L50.5 273.0 L46.6 280.6 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M66.4 273.0 L73.3 273.0 L69.2 288.2 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M98.8 273.0 L105.2 273.0 L101.2 281.5 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M125.7 273.0 L130.6 273.0 L127.4 281.5 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M144.8 273.0 L151.9 273.0 L148.5 283.6 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M174.1 273.0 L179.0 273.0 L176.1 292.9 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M210.6 273.0 L216.9 273.0 L214.5 292.3 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M223.3 273.0 L229.6 273.0 L226.7 291.6 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M264.4 273.0 L269.4 273.0 L266.3 280.5 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M285.4 273.0 L291.4 273.0 L288.2 286.6 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><path d="M317.0 273.0 L323.5 273.0 L319.5 290.7 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".8"/><circle cx="3.2" cy="119.8" r="6.4" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="8.9" cy="115.6" r="6.4" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="17.2" cy="113.7" r="7.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="21.1" cy="108.8" r="6.0" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="26.9" cy="103.4" r="5.8" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="35.1" cy="101.4" r="7.8" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="40.7" cy="95.4" r="6.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="46.1" cy="92.9" r="8.0" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="52.8" cy="86.9" r="7.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="58.2" cy="84.0" r="5.6" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="63.6" cy="78.7" r="8.3" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="70.7" cy="75.9" r="6.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="76.8" cy="71.9" r="8.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="82.6" cy="67.6" r="6.4" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="87.8" cy="63.2" r="5.6" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="92.9" cy="60.3" r="5.2" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="98.0" cy="55.6" r="6.0" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="105.5" cy="51.0" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="112.8" cy="46.1" r="6.4" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="116.4" cy="43.3" r="6.0" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="122.8" cy="39.5" r="6.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="129.4" cy="35.9" r="5.4" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="133.9" cy="29.7" r="7.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="141.5" cy="25.7" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="146.1" cy="22.2" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="153.7" cy="19.4" r="8.3" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="159.7" cy="15.5" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="164.4" cy="11.4" r="7.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="164.7" cy="11.3" r="7.2" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="171.9" cy="13.5" r="5.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="176.8" cy="17.1" r="6.3" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="184.3" cy="21.8" r="5.0" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="187.5" cy="25.5" r="7.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="194.4" cy="29.9" r="5.3" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="202.2" cy="34.4" r="5.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="205.4" cy="37.4" r="5.6" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="213.2" cy="41.8" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="218.6" cy="46.2" r="8.5" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="223.5" cy="51.2" r="7.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="230.3" cy="56.7" r="6.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="235.8" cy="59.1" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="242.3" cy="62.7" r="8.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="249.5" cy="67.6" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="253.7" cy="70.9" r="5.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="259.6" cy="76.9" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="265.0" cy="81.2" r="7.0" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="273.8" cy="83.7" r="8.2" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="278.8" cy="89.0" r="7.6" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="284.2" cy="91.0" r="5.7" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="291.3" cy="97.5" r="8.2" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="295.7" cy="100.9" r="7.8" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="302.6" cy="105.5" r="6.8" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="308.6" cy="109.2" r="5.9" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="315.3" cy="114.1" r="5.3" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="321.5" cy="118.3" r="7.3" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="324.6" cy="122.2" r="5.4" fill="none" stroke="#b9c7d2" stroke-width="2.4"/><circle cx="3.2" cy="119.8" r="6.4" fill="#f7fafc"/><circle cx="8.9" cy="115.6" r="6.4" fill="#f7fafc"/><circle cx="17.2" cy="113.7" r="7.7" fill="#f7fafc"/><circle cx="21.1" cy="108.8" r="6.0" fill="#f7fafc"/><circle cx="26.9" cy="103.4" r="5.8" fill="#f7fafc"/><circle cx="35.1" cy="101.4" r="7.8" fill="#f7fafc"/><circle cx="40.7" cy="95.4" r="6.1" fill="#f7fafc"/><circle cx="46.1" cy="92.9" r="8.0" fill="#f7fafc"/><circle cx="52.8" cy="86.9" r="7.1" fill="#f7fafc"/><circle cx="58.2" cy="84.0" r="5.6" fill="#f7fafc"/><circle cx="63.6" cy="78.7" r="8.3" fill="#f7fafc"/><circle cx="70.7" cy="75.9" r="6.1" fill="#f7fafc"/><circle cx="76.8" cy="71.9" r="8.1" fill="#f7fafc"/><circle cx="82.6" cy="67.6" r="6.4" fill="#f7fafc"/><circle cx="87.8" cy="63.2" r="5.6" fill="#f7fafc"/><circle cx="92.9" cy="60.3" r="5.2" fill="#f7fafc"/><circle cx="98.0" cy="55.6" r="6.0" fill="#f7fafc"/><circle cx="105.5" cy="51.0" r="6.2" fill="#f7fafc"/><circle cx="112.8" cy="46.1" r="6.4" fill="#f7fafc"/><circle cx="116.4" cy="43.3" r="6.0" fill="#f7fafc"/><circle cx="122.8" cy="39.5" r="6.1" fill="#f7fafc"/><circle cx="129.4" cy="35.9" r="5.4" fill="#f7fafc"/><circle cx="133.9" cy="29.7" r="7.7" fill="#f7fafc"/><circle cx="141.5" cy="25.7" r="6.2" fill="#f7fafc"/><circle cx="146.1" cy="22.2" r="5.1" fill="#f7fafc"/><circle cx="153.7" cy="19.4" r="8.3" fill="#f7fafc"/><circle cx="159.7" cy="15.5" r="5.1" fill="#f7fafc"/><circle cx="164.4" cy="11.4" r="7.7" fill="#f7fafc"/><circle cx="164.7" cy="11.3" r="7.2" fill="#f7fafc"/><circle cx="171.9" cy="13.5" r="5.7" fill="#f7fafc"/><circle cx="176.8" cy="17.1" r="6.3" fill="#f7fafc"/><circle cx="184.3" cy="21.8" r="5.0" fill="#f7fafc"/><circle cx="187.5" cy="25.5" r="7.7" fill="#f7fafc"/><circle cx="194.4" cy="29.9" r="5.3" fill="#f7fafc"/><circle cx="202.2" cy="34.4" r="5.7" fill="#f7fafc"/><circle cx="205.4" cy="37.4" r="5.6" fill="#f7fafc"/><circle cx="213.2" cy="41.8" r="5.1" fill="#f7fafc"/><circle cx="218.6" cy="46.2" r="8.5" fill="#f7fafc"/><circle cx="223.5" cy="51.2" r="7.7" fill="#f7fafc"/><circle cx="230.3" cy="56.7" r="6.7" fill="#f7fafc"/><circle cx="235.8" cy="59.1" r="5.1" fill="#f7fafc"/><circle cx="242.3" cy="62.7" r="8.1" fill="#f7fafc"/><circle cx="249.5" cy="67.6" r="5.1" fill="#f7fafc"/><circle cx="253.7" cy="70.9" r="5.7" fill="#f7fafc"/><circle cx="259.6" cy="76.9" r="5.5" fill="#f7fafc"/><circle cx="265.0" cy="81.2" r="7.0" fill="#f7fafc"/><circle cx="273.8" cy="83.7" r="8.2" fill="#f7fafc"/><circle cx="278.8" cy="89.0" r="7.6" fill="#f7fafc"/><circle cx="284.2" cy="91.0" r="5.7" fill="#f7fafc"/><circle cx="291.3" cy="97.5" r="8.2" fill="#f7fafc"/><circle cx="295.7" cy="100.9" r="7.8" fill="#f7fafc"/><circle cx="302.6" cy="105.5" r="6.8" fill="#f7fafc"/><circle cx="308.6" cy="109.2" r="5.9" fill="#f7fafc"/><circle cx="315.3" cy="114.1" r="5.3" fill="#f7fafc"/><circle cx="321.5" cy="118.3" r="7.3" fill="#f7fafc"/><circle cx="324.6" cy="122.2" r="5.4" fill="#f7fafc"/><path d="M-38 259 L-38 252.0 L-32 252.5 L-26 252.6 L-20 251.8 L-14 252.6 L-8 252.1 L-2 251.9 L4 251.8 L10 252.3 L16 251.6 L22 251.7 L28 251.3 L34 252.2 L40 251.0 L46 251.9 L52 251.1 L58 251.4 L64 250.9 L71 251.7 L77 251.5 L83 251.7 L89 250.8 L95 251.1 L101 251.5 L107 251.4 L113 251.5 L119 251.4 L125 250.9 L131 251.0 L137 250.7 L143 251.4 L149 250.5 L155 250.3 L161 250.6 L167 250.6 L173 250.5 L179 251.4 L185 251.0 L191 251.4 L197 250.6 L203 250.9 L209 251.4 L215 251.1 L221 250.7 L227 251.0 L233 251.5 L239 250.6 L245 251.7 L251 250.8 L257 250.6 L263 251.0 L269 250.8 L276 251.3 L282 251.7 L288 251.5 L294 251.2 L300 251.2 L306 251.8 L312 251.1 L318 252.3 L324 251.8 L330 252.4 L336 252.1 L342 251.4 L348 252.5 L354 251.5 L360 251.7 L366 252.0 L372 252.9 L378 252.4 L378 259 Q372 262 367 259 Q362 262 358 259 Q352 264 346 259 Q340 264 333 259 Q328 262 323 259 Q318 264 313 259 Q307 261 302 259 Q298 262 295 259 Q288 262 282 259 Q277 263 273 259 Q266 262 260 259 Q256 264 252 259 Q248 262 244 259 Q241 264 237 259 Q233 263 229 259 Q224 264 219 259 Q214 263 208 259 Q203 262 198 259 Q192 262 186 259 Q181 262 175 259 Q171 263 167 259 Q163 263 159 259 Q155 261 151 259 Q147 262 143 259 Q137 263 131 259 Q126 264 120 259 Q116 264 112 259 Q107 263 103 259 Q98 263 93 259 Q87 262 81 259 Q75 263 69 259 Q65 264 61 259 Q55 264 48 259 Q44 264 40 259 Q34 264 28 259 Q22 264 16 259 Q11 263 7 259 Q1 263 -5 259 Q-10 263 -15 259 Q-21 262 -27 259 Q-33 263 -38 259 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1.2" stroke-linejoin="round"/><path d="M46 128 L46 123.2 L52 123.5 L58 123.6 L64 122.7 L71 123.2 L77 122.8 L83 122.1 L89 122.9 L95 121.7 L101 122.0 L107 122.0 L114 121.8 L120 122.5 L126 122.5 L132 121.6 L138 121.8 L144 121.8 L150 121.6 L157 122.3 L163 122.5 L169 121.7 L175 122.9 L181 122.4 L187 122.5 L193 122.2 L200 123.4 L206 122.8 L212 123.7 L218 123.5 L218 128 Q213 132 207 128 Q204 131 200 128 Q196 131 192 128 Q186 132 179 128 Q175 130 172 128 Q168 131 165 128 Q161 131 157 128 Q151 132 145 128 Q139 131 133 128 Q127 131 121 128 Q115 130 110 128 Q105 132 100 128 Q95 131 90 128 Q86 131 82 128 Q77 131 72 128 Q67 131 63 128 Q59 131 55 128 Q50 131 46 128 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1.2" stroke-linejoin="round"/><path d="M46 233 L46 228.2 L52 228.2 L58 228.4 L64 227.7 L71 228.1 L77 227.5 L83 226.9 L89 227.6 L95 227.0 L101 227.3 L107 226.9 L114 227.4 L120 226.9 L126 226.6 L132 227.2 L138 227.1 L144 227.3 L150 227.4 L157 226.8 L163 226.7 L169 227.2 L175 227.4 L181 227.7 L187 227.9 L193 227.2 L200 227.9 L206 227.8 L212 228.5 L218 228.8 L218 233 Q214 235 211 233 Q206 235 201 233 Q196 236 191 233 Q185 236 178 233 Q173 236 167 233 Q162 235 157 233 Q151 236 145 233 Q140 236 135 233 Q131 236 126 233 Q122 236 119 233 Q112 235 106 233 Q100 236 94 233 Q90 235 87 233 Q82 236 78 233 Q72 236 67 233 Q61 235 54 233 Q51 235 47 233 Q46 235 46 233 Z" fill="#f7fafc" stroke="#c9d6df" stroke-width="1.2" stroke-linejoin="round"/>
+    </svg>
+  </sc-if>
+  <a href="#spelen" class="{{schommelKlasse}} plek" aria-label="Naar spelen op de schommel" style="position: absolute; left: 40px; top: 652px; width: 110px; height: 200px; display: block">
+    <svg style="position: absolute; left: 0; top: 0" width="110" height="200" viewBox="0 0 110 200" aria-hidden="true"><path d="M10 12 V182 M95 4 V182" stroke="#c9a56c" stroke-width="3"/><circle cx="10" cy="12" r="3.5" fill="#a7834b"/><circle cx="95" cy="4" r="3.5" fill="#a7834b"/><rect x="0" y="180" width="106" height="14" rx="3" fill="#9c6a39" stroke="#6e4824" stroke-width="2"/></svg>
+  </a>
+  <a href="#opdracht" class="plek" aria-label="Naar de opdracht van de week bij de vogels, 1 nieuw" style="position: absolute; left: 276px; top: 640px; width: 60px; height: 79px; display: block; overflow: visible">
+    <span style="position: absolute; left: 44px; top: 10px; z-index: 2; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: #d6332a; border: 2px solid #fffdf7; box-shadow: 0 1px 3px rgba(0,0,0,.3); color: #fff; font: 800 13px/20px Nunito, system-ui, sans-serif; text-align: center">1</span>
+    <sc-if value="{{vogelhuis}}" hint-placeholder-val="{{true}}">
+    <svg class="huisje" style="position: absolute; left: 0; top: 0; overflow: visible" width="60" height="79" viewBox="0 0 70 92" aria-hidden="true">
+      <path d="M35 0 V16" stroke="#c9a56c" stroke-width="2.5"/>
+      <rect x="12" y="36" width="46" height="50" rx="2" fill="#e9d3a3" stroke="#6e4824" stroke-width="2.5"/>
+      <path d="M12 46 H58 M12 56 H58 M12 66 H58 M12 76 H58" stroke="#d2b682" stroke-width="1.5"/>
+      <path d="M2 40 L35 14 L68 40 L62 44 L35 23 L8 44 Z" fill="#b8462e" stroke="#7d2a19" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="35" cy="56" r="8" fill="#3b2a1a"/>
+      <rect x="31" y="70" width="8" height="4" rx="1" fill="#6e4824"/>
+      <g class="vogel">
+        <ellipse cx="50" cy="20" rx="9" ry="6.5" fill="#5f7d8c"/>
+        <path d="M42 19 L35 15 L41 23 Z" fill="#3e5562"/>
+        <circle cx="57" cy="14" r="5" fill="#5f7d8c"/>
+        <circle cx="58.5" cy="13" r="1.2" fill="#fffdf7"/>
+        <path d="M61.5 14 L66 15.5 L61.5 16.5 Z" fill="#e0a82e"/>
+        <rect x="63" y="15" width="9" height="7" fill="#fffdf7" stroke="#a7834b" stroke-width="1" transform="rotate(12 67 18)"/>
+        <path d="M48 26 V29 M52 26 V29" stroke="#e0a82e" stroke-width="1.5"/>
+      </g>
+    </svg>
+    </sc-if>
+    <sc-if value="{{voerplank}}" hint-placeholder-val="{{false}}">
+    <svg class="huisje" style="position: absolute; left: 0; top: 0; overflow: visible" width="60" height="79" viewBox="0 0 70 92" aria-hidden="true">
+      <path d="M35 0 V8" stroke="#c9a56c" stroke-width="2.5"/>
+      <circle cx="35" cy="10" r="3" fill="none" stroke="#8d969b" stroke-width="1.8"/>
+      <path d="M35 12 L6 64 M35 12 L64 64 M35 12 L18 60 M35 12 L52 60" stroke="#8d969b" stroke-width="1.6" stroke-dasharray="3 1.6"/>
+      <rect x="4" y="60" width="62" height="8" rx="1.5" fill="#c98a4b" stroke="#6e4824" stroke-width="1.8"/>
+      <rect x="0" y="66" width="70" height="8" rx="4" fill="#d9a066" stroke="#6e4824" stroke-width="1.8"/>
+      <circle cx="4" cy="70" r="3.4" fill="#e8c08c" stroke="#6e4824" stroke-width="1.2"/>
+      <circle cx="14" cy="59" r="1.4" fill="#8a5a2e"/><circle cx="19" cy="58" r="1.2" fill="#e0c060"/><circle cx="24" cy="59" r="1.4" fill="#8a5a2e"/><circle cx="44" cy="58.5" r="1.3" fill="#e0c060"/><circle cx="50" cy="59" r="1.4" fill="#8a5a2e"/><circle cx="56" cy="58.5" r="1.2" fill="#e0c060"/>
+      <g display="{{sneeuwToon}}"><path d="M-1 66 Q10 60 22 64 Q35 59 48 64 Q60 60 71 66 Q60 69 48 67 Q35 70 22 67 Q10 69 -1 66 Z" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.2"/></g>
+      <g class="vogel">
+        <ellipse cx="36" cy="51" rx="9" ry="6.5" fill="#5f7d8c"/>
+        <path d="M28 50 L21 46 L27 54 Z" fill="#3e5562"/>
+        <circle cx="43" cy="45" r="5" fill="#5f7d8c"/>
+        <circle cx="44.5" cy="44" r="1.2" fill="#fffdf7"/>
+        <path d="M47.5 45 L52 46.5 L47.5 47.5 Z" fill="#e0a82e"/>
+        <rect x="49" y="46" width="9" height="7" fill="#fffdf7" stroke="#a7834b" stroke-width="1" transform="rotate(12 53 49)"/>
+        <path d="M34 57 V60 M38 57 V60" stroke="#e0a82e" stroke-width="1.5"/>
+      </g>
+    </svg>
+    </sc-if>
+  </a>
+  <button class="uil" onClick="{{openLeden}}" aria-label="Wie woont er? Vraag het de uil" style="position: absolute; left: 147px; top: 446px; width: 96px; height: 70px; padding: 0; border: 0; background: none; cursor: pointer; transition: transform .15s">
+    <svg style="position: absolute; left: 18px; top: 0; overflow: visible" width="60" height="66" viewBox="0 0 60 66" aria-hidden="true">
+      <ellipse cx="30" cy="38" rx="31" ry="35" fill="#8a6447" stroke="#4a3322" stroke-width="2"/><path d="M5 30 Q3 50 13 63 M55 30 Q57 50 47 63 M30 4 Q20 3 12 11" stroke="#5e4231" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="36" rx="25" ry="29" fill="#2e2016"/><path d="M8 46 Q30 70 52 46" stroke="#b8935a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="uilkop">
+        <path d="M12 22 L16 10 L22 18 M48 22 L44 10 L38 18" fill="#8a6a45" stroke="#5a3a1c" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="30" cy="34" rx="20" ry="18" fill="#8a6a45"/>
+        <circle cx="22" cy="31" r="7.5" fill="#fffdf7"/><circle cx="38" cy="31" r="7.5" fill="#fffdf7"/>
+        <circle class="oog" cx="22" cy="31" r="4" fill="#2e2016"/><circle class="oog" cx="38" cy="31" r="4" fill="#2e2016"/>
+        <path d="M27 38 L30 44 L33 38 Z" fill="#e0a82e"/>
+        <path d="M14 48 Q30 56 46 48" stroke="#6b4f33" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+  </button>
+  <a href="#gesprekjes" class="plek" aria-label="Naar de gesprekjes in de brievenbus, 2 nieuw" style="position: absolute; left: 266px; top: 766px; width: 62px; height: 118px; display: block">
+    <span style="position: absolute; left: 48px; top: -6px; z-index: 2; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 12px; background: #d6332a; border: 2px solid #fffdf7; box-shadow: 0 1px 3px rgba(0,0,0,.3); color: #fff; font: 800 13px/20px Nunito, system-ui, sans-serif; text-align: center">2</span>
+    <svg style="position: absolute; left: 0px; top: 0px; overflow: visible" width="62" height="118" viewBox="0 0 90 172" aria-hidden="true">
+      <ellipse cx="45" cy="169" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>
+      <rect x="38" y="60" width="14" height="110" rx="2" fill="#8a5a2e" stroke="#5a3a1c" stroke-width="2"/>
+      <path d="M42 72 V162 M47 66 V112 M47 122 V156" stroke="#6e4824" stroke-width="1.3" fill="none"/>
+      <ellipse cx="46" cy="117" rx="2.6" ry="4" fill="none" stroke="#6e4824" stroke-width="1.3"/>
+      <path d="M30 67 H60" stroke="#6e4824" stroke-width="5" stroke-linecap="round"/>
+      <path d="M6 30 Q6 12 24 12 H66 Q84 12 84 30 V66 H6 Z" fill="#f07c1c" stroke="#a84b08" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M12 30 Q12 18 24 18 H52" stroke="#ffa65a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g display="{{sneeuwToon}}"><circle cx="11" cy="1" r="6.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="20" cy="0" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="27" cy="1" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="36" cy="0" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="44" cy="-1" r="6.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="53" cy="-1" r="6.0" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="61" cy="0" r="6.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="68" cy="1" r="7.4" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="75" cy="1" r="6.9" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="8" cy="13" r="8.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="16" cy="11" r="8.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="25" cy="11" r="8.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="33" cy="12" r="7.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="41" cy="12" r="7.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="48" cy="11" r="7.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="56" cy="12" r="7.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="64" cy="13" r="8.4" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="73" cy="13" r="8.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="80" cy="11" r="7.9" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="4" cy="25" r="4.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="9" cy="25" r="4.9" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="16" cy="23" r="4.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="23" cy="25" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="27" cy="24" r="5.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="34" cy="25" r="4.8" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="39" cy="23" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="45" cy="23" r="4.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="52" cy="25" r="4.7" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="58" cy="25" r="4.4" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="64" cy="25" r="5.0" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="69" cy="23" r="4.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="76" cy="25" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="83" cy="24" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="11" cy="1" r="6.6" fill="#f7fafc"/><circle cx="20" cy="0" r="6.2" fill="#f7fafc"/><circle cx="27" cy="1" r="6.2" fill="#f7fafc"/><circle cx="36" cy="0" r="6.2" fill="#f7fafc"/><circle cx="44" cy="-1" r="6.6" fill="#f7fafc"/><circle cx="53" cy="-1" r="6.0" fill="#f7fafc"/><circle cx="61" cy="0" r="6.3" fill="#f7fafc"/><circle cx="68" cy="1" r="7.4" fill="#f7fafc"/><circle cx="75" cy="1" r="6.9" fill="#f7fafc"/><circle cx="8" cy="13" r="8.3" fill="#f7fafc"/><circle cx="16" cy="11" r="8.3" fill="#f7fafc"/><circle cx="25" cy="11" r="8.1" fill="#f7fafc"/><circle cx="33" cy="12" r="7.3" fill="#f7fafc"/><circle cx="41" cy="12" r="7.3" fill="#f7fafc"/><circle cx="48" cy="11" r="7.1" fill="#f7fafc"/><circle cx="56" cy="12" r="7.6" fill="#f7fafc"/><circle cx="64" cy="13" r="8.4" fill="#f7fafc"/><circle cx="73" cy="13" r="8.2" fill="#f7fafc"/><circle cx="80" cy="11" r="7.9" fill="#f7fafc"/><circle cx="4" cy="25" r="4.1" fill="#f7fafc"/><circle cx="9" cy="25" r="4.9" fill="#f7fafc"/><circle cx="16" cy="23" r="4.6" fill="#f7fafc"/><circle cx="23" cy="25" r="5.5" fill="#f7fafc"/><circle cx="27" cy="24" r="5.2" fill="#f7fafc"/><circle cx="34" cy="25" r="4.8" fill="#f7fafc"/><circle cx="39" cy="23" r="5.5" fill="#f7fafc"/><circle cx="45" cy="23" r="4.5" fill="#f7fafc"/><circle cx="52" cy="25" r="4.7" fill="#f7fafc"/><circle cx="58" cy="25" r="4.4" fill="#f7fafc"/><circle cx="64" cy="25" r="5.0" fill="#f7fafc"/><circle cx="69" cy="23" r="4.2" fill="#f7fafc"/><circle cx="76" cy="25" r="5.5" fill="#f7fafc"/><circle cx="83" cy="24" r="5.1" fill="#f7fafc"/><path d="M18 66 l2.5 0 l-1.2 9 Z M40 66 l2.5 0 l-1.2 13 Z M66 66 l2.5 0 l-1.2 7 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".7"/></g>
+      <rect x="28" y="44" width="34" height="12" rx="2" fill="#fffdf7" stroke="#a84b08" stroke-width="1"/>
+      <text x="45" y="53" font-size="8" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-weight="800" fill="#3b2a1a">Boomhut</text>
+      <circle cx="75" cy="57" r="2.5" fill="#a84b08"/>
+      <g display="{{metPost}}">
+        <g transform="rotate(-9 33 28)"><rect x="21" y="7" width="23" height="22" fill="#fffdf7" stroke="#8a7a60" stroke-width="1"/><path d="M21 7 L32.5 16 L44 7" fill="none" stroke="#8a7a60" stroke-width="1"/><rect x="38" y="10" width="4" height="4" fill="#b8462e"/></g>
+        <g transform="rotate(7 54 28)"><rect x="43" y="3" width="25" height="26" fill="#f3e2b4" stroke="#8a7a60" stroke-width="1"/><path d="M43 3 L55.5 13 L68 3" fill="none" stroke="#8a7a60" stroke-width="1"/><rect x="62" y="6" width="4" height="4" fill="#8a9a3b"/></g>
+        <path d="M17 23 L73 23 L71 18 L19 18 Z" fill="#f58a2c" stroke="#a84b08" stroke-width="1.5" stroke-linejoin="round"/>
+      </g>
+      <rect x="20" y="28" width="50" height="6" rx="2" fill="#3b2a1a"/>
+      <rect display="{{zonderPost}}" x="18" y="21" width="54" height="9" rx="2" fill="#f58a2c" stroke="#a84b08" stroke-width="1.5"/>
+    </svg>
+  </a>
+  <div class="{{grondKlasse}}" style="position: absolute; left: 0; top: 880px; width: 390px; height: 290px; background: {{grond}}"></div>
+  <svg style="position: absolute; left: 0; top: 867px; pointer-events: none; overflow: visible" width="390" height="22" viewBox="0 0 390 22" aria-hidden="true"><path d="M0 22 L0 13 Q11 6 22 13 Q30 8 39 13 Q48 6 57 13 L50 6 L53 13 Q68 6 79 13 L69 4 L72 13 Q87 6 95 13 Q104 6 112 13 Q123 7 134 13 L126 3 L129 13 Q144 8 153 13 L145 6 L148 13 Q165 6 176 13 L166 5 L169 13 Q188 5 200 13 Q210 6 220 13 Q232 8 244 13 L233 5 L236 13 Q254 8 264 13 Q273 8 283 13 Q292 7 300 13 Q308 7 315 13 Q326 8 336 13 Q344 7 351 13 Q361 7 371 13 L360 6 L363 13 Q383 8 395 13 L385 5 L388 13 L390 22 Z" fill="{{grond}}"/></svg>
+  <svg style="position: absolute; left: 0; top: 872px; pointer-events: none" width="390" height="24" viewBox="0 0 390 24" aria-hidden="true"><g fill="rgba(40,25,10,.16)"><ellipse cx="195" cy="11" rx="76" ry="6"/><ellipse cx="94" cy="11" rx="48" ry="5"/><ellipse cx="297" cy="11" rx="20" ry="4"/></g></svg>
+  <sc-if value="{{lente}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 0; top: 876px; pointer-events: none" width="390" height="150" viewBox="0 876 390 150" aria-hidden="true"><path d="M346 52 Q400 600 300 1018" stroke="#5a4a3a" stroke-width="1.2" fill="none"/><path d="M300 1008 V1026" stroke="#8a5a2e" stroke-width="4" stroke-linecap="round"/></svg>
+  </sc-if>
+  <sc-if value="{{zomer}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 2px; top: 929px; overflow: visible" width="190" height="103" viewBox="0 0 230 125" aria-hidden="true"><ellipse cx="115" cy="121" rx="96" ry="4" fill="rgba(0,0,0,.15)"/><rect x="8" y="12" width="14" height="111" rx="4" fill="#8a5a2e" stroke="#5a3a1c" stroke-width="2"/><rect x="208" y="12" width="14" height="111" rx="4" fill="#8a5a2e" stroke="#5a3a1c" stroke-width="2"/><path d="M12 20 V118 M17 30 V110 M212 22 V116 M217 34 V112" stroke="#6e4824" stroke-width="1.2"/><ellipse cx="15" cy="12" rx="7" ry="2.5" fill="#c9a46f" stroke="#5a3a1c" stroke-width="1.5"/><ellipse cx="215" cy="12" rx="7" ry="2.5" fill="#c9a46f" stroke="#5a3a1c" stroke-width="1.5"/><path d="M22 28 L48 57 M208 28 L182 57" stroke="#2a3a5c" stroke-width="2.5" stroke-linecap="round"/><g class="hangmat"><path d="M46 56 Q115 130 184 56 Q115 94 46 56 Z" fill="#1f3f8f" stroke="#142a63" stroke-width="2" stroke-linejoin="round"/><path d="M62 66 Q115 116 168 66" stroke="#2a52a8" stroke-width="1.5" fill="none"/><path d="M46 56 Q115 94 184 56" stroke="#2bb3b1" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="47" cy="57" rx="4" ry="3" fill="#142a63"/><ellipse cx="183" cy="57" rx="4" ry="3" fill="#142a63"/></g></svg>
+  </sc-if>
+  <sc-if value="{{herfst}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 104px; top: 884px; overflow: visible" width="88" height="117" viewBox="0 0 90 120" aria-hidden="true"><path d="M84 4 L34 108" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/><path d="M14 104 L56 114" stroke="#7d8386" stroke-width="4" stroke-linecap="round"/><path d="M18 105 l-2 9 M26 107 l-2 9 M34 109 l-2 9 M42 111 l-2 9 M50 113 l-2 9" stroke="#7d8386" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="blad" style="position: absolute; left: 8px; top: 966px; width: 180px; height: 66px; box-sizing: border-box; border-radius: 50% 50% 16% 16% / 100% 100% 20% 20%; background-color: #b4532a; border: 2px solid #7a3a1a; box-shadow: inset 0 -8px 0 rgba(70,30,10,.28), inset 0 6px 0 rgba(255,220,150,.25), 0 4px 0 rgba(60,30,10,.25)"></div>
+  </sc-if>
+  <sc-if value="{{winter}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 2px; top: 914px; overflow: visible" width="190" height="114" viewBox="0 0 200 120" aria-hidden="true">
+    <ellipse cx="66" cy="114" rx="44" ry="6" fill="rgba(0,0,0,.18)"/>
+    <path d="M30 50 V110 Q65 121 100 110 V50 Z" fill="#7d5a44" stroke="#4a3322" stroke-width="2.5"/>
+    <path d="M40 58 V112 M54 60 V116 M70 60 V116 M86 58 V113" stroke="#5e4231" stroke-width="2"/>
+    <ellipse cx="65" cy="50" rx="35" ry="10" fill="#c9a46f" stroke="#4a3322" stroke-width="2.5"/>
+    <ellipse cx="65" cy="50" rx="23" ry="6.5" fill="none" stroke="#a7834b" stroke-width="1.5"/>
+    <ellipse cx="65" cy="50" rx="11" ry="3" fill="none" stroke="#a7834b" stroke-width="1.5"/>
+    <path d="M58 16 L196 2" stroke="#e8d9b5" stroke-width="9" stroke-linecap="round"/>
+    <path d="M80 14 L190 3" stroke="#c9b48a" stroke-width="1.2" stroke-dasharray="16 12"/>
+    <g transform="rotate(-6 64 16)">
+      <path d="M56 8 H72 V22 Q79 34 82 49 H46 Q49 34 56 22 Z" fill="#3a3f42" stroke="#1f2325" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M49 42 H80" stroke="#9aa3a6" stroke-width="2.5"/>
+      <rect x="53" y="12" width="5" height="8" rx="1" fill="#e8d9b5"/>
+    </g>
+    <path d="M45 50 Q65 54 86 50" stroke="#2e1f14" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M86 51 L97 55 M45 51 L36 55 M70 53 L74 58" stroke="#7a5534" stroke-width="1.5"/>
+    <path d="M112 110 l8 -3 l3 5 l-8 2 Z M128 114 l6 -4 l4 4 l-6 3 Z M18 112 l7 -2 l2 5 l-7 1 Z" fill="#d8b07a" stroke="#8a6a45" stroke-width="1"/>
+  </svg>
+    <svg style="position: absolute; left: 150px; top: 978px; overflow: visible" width="96" height="53" viewBox="0 0 120 66" aria-hidden="true"><defs><g id="blok"><circle r="1" fill="#5e4231" stroke="#3e2a1c" stroke-width="1.2" vector-effect="non-scaling-stroke"/><circle r=".78" fill="#e2b98a"/><circle r=".5" fill="none" stroke="#c99a68" stroke-width=".9" vector-effect="non-scaling-stroke"/><circle r=".24" fill="none" stroke="#c99a68" stroke-width=".7" vector-effect="non-scaling-stroke"/><path d="M0 0 L.7 0" stroke="#8a6a45" stroke-width="1" vector-effect="non-scaling-stroke"/></g></defs><use href="#blok" transform="translate(13.5 54.2) rotate(64) scale(11.0)"/><use href="#blok" transform="translate(36.1 52.9) rotate(259) scale(11.0)"/><use href="#blok" transform="translate(60.3 53.4) rotate(232) scale(11.2)"/><use href="#blok" transform="translate(83.1 54.1) rotate(206) scale(10.8)"/><use href="#blok" transform="translate(105.5 52.7) rotate(136) scale(11.4)"/><use href="#blok" transform="translate(25.4 33.7) rotate(58) scale(11.1)"/><use href="#blok" transform="translate(47.7 33.5) rotate(197) scale(11.1)"/><use href="#blok" transform="translate(71.3 33.3) rotate(173) scale(10.5)"/><use href="#blok" transform="translate(93.7 33.6) rotate(264) scale(11.5)"/><use href="#blok" transform="translate(37.2 12.9) rotate(32) scale(10.5)"/><use href="#blok" transform="translate(59.1 13.8) rotate(75) scale(11.0)"/><use href="#blok" transform="translate(83.2 13.9) rotate(227) scale(10.1)"/></svg>
+  </sc-if>
+  <sc-if value="{{lente}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 8px; top: 926px; overflow: visible" width="174" height="106" viewBox="0 0 200 122" aria-hidden="true">
+    <ellipse cx="100" cy="118" rx="88" ry="4" fill="rgba(0,0,0,.15)"/>
+    <path d="M128 94 L122 120" stroke="#2b2f31" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="48" cy="84" r="33" fill="none" stroke="#1f2325" stroke-width="6"/><circle cx="48" cy="84" r="29.5" fill="none" stroke="#b9c0c4" stroke-width="2"/><g stroke="#8d969b" stroke-width=".8"><path d="M48.0 84.0 L77.0 84.0" /><path d="M48.0 84.0 L75.3 93.9" /><path d="M48.0 84.0 L70.2 102.6" /><path d="M48.0 84.0 L62.5 109.1" /><path d="M48.0 84.0 L53.0 112.6" /><path d="M48.0 84.0 L43.0 112.6" /><path d="M48.0 84.0 L33.5 109.1" /><path d="M48.0 84.0 L25.8 102.6" /><path d="M48.0 84.0 L20.7 93.9" /><path d="M48.0 84.0 L19.0 84.0" /><path d="M48.0 84.0 L20.7 74.1" /><path d="M48.0 84.0 L25.8 65.4" /><path d="M48.0 84.0 L33.5 58.9" /><path d="M48.0 84.0 L43.0 55.4" /><path d="M48.0 84.0 L53.0 55.4" /><path d="M48.0 84.0 L62.5 58.9" /><path d="M48.0 84.0 L70.2 65.4" /><path d="M48.0 84.0 L75.3 74.1" /></g><circle cx="48" cy="84" r="3.5" fill="#55524b"/><circle cx="152" cy="84" r="33" fill="none" stroke="#1f2325" stroke-width="6"/><circle cx="152" cy="84" r="29.5" fill="none" stroke="#b9c0c4" stroke-width="2"/><g stroke="#8d969b" stroke-width=".8"><path d="M152.0 84.0 L181.0 84.0" /><path d="M152.0 84.0 L179.3 93.9" /><path d="M152.0 84.0 L174.2 102.6" /><path d="M152.0 84.0 L166.5 109.1" /><path d="M152.0 84.0 L157.0 112.6" /><path d="M152.0 84.0 L147.0 112.6" /><path d="M152.0 84.0 L137.5 109.1" /><path d="M152.0 84.0 L129.8 102.6" /><path d="M152.0 84.0 L124.7 93.9" /><path d="M152.0 84.0 L123.0 84.0" /><path d="M152.0 84.0 L124.7 74.1" /><path d="M152.0 84.0 L129.8 65.4" /><path d="M152.0 84.0 L137.5 58.9" /><path d="M152.0 84.0 L147.0 55.4" /><path d="M152.0 84.0 L157.0 55.4" /><path d="M152.0 84.0 L166.5 58.9" /><path d="M152.0 84.0 L174.2 65.4" /><path d="M152.0 84.0 L179.3 74.1" /></g><circle cx="152" cy="84" r="3.5" fill="#55524b"/>
+    <path d="M152 84 L102 94 L114 42 Z" fill="none" stroke="#1d2226" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M102 94 L64 48 L114 46" fill="none" stroke="#1d2226" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M70 56 L94 84" stroke="#3aa6b9" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M64 46 L48 84" stroke="#1d2226" stroke-width="5" stroke-linecap="round"/>
+    <path d="M64 46 L62 26 L72 22" fill="none" stroke="#1d2226" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 22 L78 21" stroke="#e8823a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M60 36 Q52 40 50 52" stroke="#2b2f31" stroke-width="1.2" fill="none"/>
+    <path d="M124 42 H176 M128 42 L150 76 M170 42 L156 78" fill="none" stroke="#1d2226" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M114 46 L117 30" stroke="#55524b" stroke-width="4"/>
+    <path d="M102 30 Q104 22 120 22 Q132 23 133 29 Q126 34 112 33 Q104 33 102 30 Z" fill="#2f5fd0" stroke="#1d3f8f" stroke-width="1.5"/>
+    <circle cx="102" cy="94" r="8" fill="none" stroke="#55524b" stroke-width="2.5"/>
+    <path d="M110 92 L152 84" stroke="#55524b" stroke-width="1.5"/>
+    <path d="M102 94 L94 106 M90 106 H98" stroke="#2b2f31" stroke-width="3" stroke-linecap="round"/>
+    <rect x="166" y="36" width="8" height="5" rx="1" fill="#e8823a"/>
+  </svg>
+  </sc-if>
+  <sc-if value="{{zomer}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 212px; top: 955px; overflow: visible" width="168" height="78" viewBox="0 0 150 70" aria-hidden="true"><ellipse cx="75" cy="62" rx="72" ry="8" fill="rgba(0,0,0,.15)"/><ellipse cx="75" cy="46" rx="70" ry="18" fill="#3a8fd0" stroke="#22629a" stroke-width="2"/><ellipse cx="75" cy="38" rx="70" ry="18" fill="#fffdf7" stroke="#22629a" stroke-width="2"/><ellipse cx="75" cy="30" rx="70" ry="18" fill="#4aa8e8" stroke="#22629a" stroke-width="2"/><ellipse cx="75" cy="29" rx="56" ry="11" fill="#9ad8f2" stroke="#5bb5e0" stroke-width="1.5"/><path d="M44 29 Q52 26 60 29 M84 33 Q92 30 100 33" stroke="#e4f6fd" stroke-width="1.5" fill="none"/><g class="spat"><circle cx="62" cy="18" r="1.8" fill="#9ad8f2"/><circle cx="68" cy="14" r="1.4" fill="#9ad8f2"/><circle cx="56" cy="15" r="1.3" fill="#9ad8f2"/></g><g class="eend"><ellipse cx="96" cy="26" rx="9" ry="5.5" fill="#f7d038" stroke="#c9a21a" stroke-width="1"/><circle cx="103" cy="19" r="4.5" fill="#f7d038" stroke="#c9a21a" stroke-width="1"/><path d="M107 19 L112 20 L107 21.5 Z" fill="#e8823a"/><circle cx="104" cy="18" r=".9" fill="#2b2f31"/></g></svg>
+  </sc-if>
+  <sc-if value="{{vuur}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 252px; top: 1022px; pointer-events: none" width="124" height="10" viewBox="0 0 110 10" aria-hidden="true"><ellipse cx="55" cy="5" rx="50" ry="4" fill="rgba(40,25,10,.16)"/></svg>
+    <svg style="position: absolute; left: 258px; top: 924px; overflow: visible" width="112" height="104" viewBox="0 0 120 112" aria-hidden="true">
+    <path d="M64 108 L60 4" stroke="#6e4824" stroke-width="4" stroke-linecap="round"/>
+    <path class="vlam" d="M44 106 Q40 92 50 80 Q52 94 58 90 Q66 98 60 106 Z" fill="#e0a82e"/>
+    <path class="vlam vlam2" d="M58 106 Q56 90 68 78 Q74 94 78 106 Z" fill="#d9772b"/>
+    <path class="vlam" d="M54 106 Q54 96 62 90 Q66 99 64 106 Z" fill="#b8462e"/>
+    <ellipse cx="38" cy="106" rx="9" ry="5" fill="#8a877e" stroke="#55524b" stroke-width="1.5"/>
+    <ellipse cx="60" cy="108" rx="10" ry="5" fill="#6f6c64" stroke="#55524b" stroke-width="1.5"/>
+    <ellipse cx="82" cy="106" rx="9" ry="5" fill="#7d7a72" stroke="#55524b" stroke-width="1.5"/>
+    <path d="M60 6 V36" stroke="#55524b" stroke-width="2.5"/>
+    <path d="M38 58 Q60 24 82 58" stroke="#2b2f31" stroke-width="2" fill="none"/>
+    <path d="M35 56 H85 L81 84 Q60 91 39 84 Z" fill="#4a4f52" stroke="#2b2f31" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35 56 H85" stroke="#7d8386" stroke-width="4" stroke-linecap="round"/>
+    <path d="M14 110 L60 2 M106 110 L60 2" stroke="#8a5a2e" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M54 2 L66 2" stroke="#c9a56c" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  </sc-if>
+  <sc-if value="{{winter}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 2px; top: 914px; pointer-events: none; overflow: visible" width="190" height="114" viewBox="0 0 200 120" aria-hidden="true"><path d="M28 52 Q28 30 64 28 Q102 30 102 52 Q96 60 88 55 Q80 62 70 57 Q60 63 50 57 Q40 62 33 56 Z" fill="#f7fafc" stroke="#b9c7d2" stroke-width="2"/><path d="M60 16 L120 10" stroke="#f7fafc" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg style="position: absolute; left: 150px; top: 978px; pointer-events: none; overflow: visible" width="96" height="53" viewBox="0 0 120 66" aria-hidden="true"><ellipse cx="37" cy="3.5" rx="11" ry="4.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/><ellipse cx="60" cy="3.5" rx="11" ry="4.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/><ellipse cx="83" cy="3.5" rx="11" ry="4.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/><ellipse cx="25.5" cy="23" rx="8" ry="3.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/><ellipse cx="94.5" cy="23" rx="8" ry="3.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/><ellipse cx="14" cy="43" rx="8" ry="3.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/><ellipse cx="106" cy="43" rx="8" ry="3.5" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.3"/></svg>
+    <svg style="position: absolute; left: 258px; top: 924px; pointer-events: none; overflow: visible" width="112" height="104" viewBox="0 0 120 112" aria-hidden="true"><ellipse cx="60" cy="56" rx="26" ry="4" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.5"/><circle cx="60" cy="3" r="5" fill="#f7fafc"/></svg>
+  </sc-if>
+  <sc-if value="{{lente}}" hint-placeholder-val="{{false}}">
+    <svg class="vlieger" style="position: absolute; left: 318px; top: 10px; overflow: visible" width="56" height="84" viewBox="0 0 80 120" aria-hidden="true"><path d="M40 92 Q48 100 40 108 Q32 116 40 124 Q48 132 40 140" stroke="#5a4a3a" stroke-width="1.2" fill="none"/><path d="M34 101 L40 104 L34 107 Z M46 101 L40 104 L46 107 Z M34 117 L40 120 L34 123 Z M46 117 L40 120 L46 123 Z M34 133 L40 136 L34 139 Z M46 133 L40 136 L46 139 Z" fill="#b8462e"/><path d="M40 2 L72 40 L40 40 Z" fill="#b8462e"/><path d="M40 2 L8 40 L40 40 Z" fill="#e0a82e"/><path d="M8 40 L40 92 L40 40 Z" fill="#3a8fd0"/><path d="M72 40 L40 92 L40 40 Z" fill="#6f9c40"/><path d="M40 2 V92 M8 40 H72" stroke="#7a5534" stroke-width="1.5"/><path d="M40 2 L72 40 L40 92 L8 40 Z" fill="none" stroke="#5a3a1c" stroke-width="2" stroke-linejoin="round"/></svg>
+  </sc-if>
+  <sc-if value="{{winter}}" hint-placeholder-val="{{false}}">
+    <svg style="position: absolute; left: 0; top: 0; pointer-events: none" width="390" height="1170" aria-hidden="true"><circle class="vlok" cx="242" cy="-291" r="3.4" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="363" cy="-294" r="3.6" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="16" cy="-592" r="3.7" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="252" cy="-118" r="2.0" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="183" cy="-831" r="2.9" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="223" cy="-1086" r="2.2" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="111" cy="-101" r="3.3" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="66" cy="-231" r="2.1" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="240" cy="-962" r="1.8" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="336" cy="-872" r="2.2" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="378" cy="-149" r="2.4" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="370" cy="-512" r="3.2" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="83" cy="-74" r="3.2" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="372" cy="-126" r="2.4" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="142" cy="-919" r="2.1" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="30" cy="-772" r="3.0" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="6" cy="-361" r="2.5" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="123" cy="-208" r="2.8" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="125" cy="-575" r="3.2" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="27" cy="-37" r="1.8" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="290" cy="-179" r="1.8" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="304" cy="-701" r="3.0" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="8" cy="-1049" r="2.2" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="368" cy="-886" r="3.3" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="358" cy="-73" r="2.5" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="140" cy="-528" r="3.4" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="46" cy="-284" r="3.4" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="332" cy="-1060" r="3.7" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="40" cy="-729" r="3.0" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="354" cy="-729" r="3.6" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="212" cy="-759" r="2.4" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="72" cy="-1015" r="2.1" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="267" cy="-14" r="2.1" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/><circle class="vlok" cx="23" cy="-24" r="2.9" fill="#ffffff" stroke="#c9d6df" stroke-width=".6"/></svg>
+  </sc-if>
+  <p style="position: absolute; left: 0; top: 1042px; width: 390px; margin: 0; text-align: center; font-size: 13px; font-weight: 700">Scroll omhoog om naar de hut te klimmen</p>
+  <nav aria-label="Hoofdmenu" style="position: absolute; left: 8px; top: 1086px; width: 374px; height: 72px; box-sizing: border-box; background: linear-gradient(180deg, #7a5530, #64421f); border-top: 2px solid #8a6238; border-radius: 10px; box-shadow: 0 4px 0 rgba(0,0,0,.2); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+    <a href="#prikbord" style="position: relative; color: #fff7e8; font-weight: 800; font-size: 11px; line-height: 1.1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg class="icoon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="1.5" fill="#c69a62" stroke="#fff7e8"/><rect x="4.5" y="6.5" width="6.5" height="5.5" fill="#fffdf7"/><rect x="12.5" y="7.5" width="6.5" height="6.5" fill="#fff3c4"/><rect x="5.5" y="13.5" width="5.5" height="4.5" fill="#e9f1e4"/><circle cx="7.7" cy="7" r="1" fill="#b8462e"/><circle cx="15.7" cy="8" r="1" fill="#3e5562"/></svg>Prikbord<span style="position: absolute; left: 50%; top: 4px; margin-left: 6px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #d6332a; color: #fff; font: 800 11px/18px Nunito, system-ui, sans-serif; text-align: center">3</span></a>
+    <a href="#gesprekjes" style="position: relative; color: #fff7e8; font-weight: 800; font-size: 11px; line-height: 1.1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg class="icoon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="10.8" y="15" width="2.4" height="8" fill="#a8743f"/><path d="M3 9 Q3 4.5 7.5 4.5 H16.5 Q21 4.5 21 9 V15.5 H3 Z" fill="#f07c1c" stroke="#fff7e8"/><rect x="7" y="8" width="10" height="1.8" rx=".9" fill="#3b2a1a"/></svg>Gesprekjes<span style="position: absolute; left: 50%; top: 4px; margin-left: 6px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #d6332a; color: #fff; font: 800 11px/18px Nunito, system-ui, sans-serif; text-align: center">2</span></a>
+    <a href="#spelen" style="position: relative; color: #fff7e8; font-weight: 800; font-size: 11px; line-height: 1.1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg class="icoon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 5 Q12 1.5 23 3.5" stroke="#a8743f" stroke-width="3" stroke-linecap="round" fill="none"/><ellipse cx="4" cy="3" rx="2.6" ry="1.8" fill="#6f9c40"/><ellipse cx="20" cy="2" rx="2.6" ry="1.8" fill="#6f9c40"/><g transform="rotate(-10 12 4)"><path d="M7 4 V17 M17 4 V17" stroke="#e8d9b5" stroke-width="1.4"/><rect x="4.5" y="16.5" width="15" height="3.5" rx="1" fill="#c98a4b" stroke="#fff7e8"/></g></svg>Spelen</a>
+    <a href="#opdracht" style="position: relative; color: #fff7e8; font-weight: 800; font-size: 11px; line-height: 1.1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg class="icoon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="9" width="14" height="12.5" fill="#e9d3a3" stroke="#fff7e8"/><path d="M2 10.5 L12 3 L22 10.5 Z" fill="#b8462e" stroke="#fff7e8" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2.4" fill="#3b2a1a"/></svg>Opdracht<span style="position: absolute; left: 50%; top: 4px; margin-left: 6px; min-width: 18px; height: 18px; padding: 0 4px; box-sizing: border-box; border-radius: 9px; background: #d6332a; color: #fff; font: 800 11px/18px Nunito, system-ui, sans-serif; text-align: center">1</span></a>
+    <a href="#leden" style="position: relative; color: #fff7e8; font-weight: 800; font-size: 11px; line-height: 1.1; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg class="icoon" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7 L6.5 2.5 L9 6 M19 7 L17.5 2.5 L15 6" fill="#8a6a45" stroke="#fff7e8" stroke-linejoin="round"/><ellipse cx="12" cy="13.5" rx="8.5" ry="9" fill="#8a6a45" stroke="#fff7e8"/><circle cx="8.8" cy="11.5" r="3" fill="#fffdf7"/><circle cx="15.2" cy="11.5" r="3" fill="#fffdf7"/><circle cx="8.8" cy="11.5" r="1.4" fill="#2e2016"/><circle cx="15.2" cy="11.5" r="1.4" fill="#2e2016"/><path d="M11 15 L12 17 L13 15 Z" fill="#e0a82e"/></svg>Wie woont er?</a>
+  </nav>
+  <sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: rgba(40,25,10,.5); display: flex; align-items: center; justify-content: center; z-index: 20">
+      <div role="dialog" aria-label="Wie woont er in de boomhut?" style="width: 360px; box-sizing: border-box; padding: 18px 20px 20px; background: #fffdf7; border-radius: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.35); display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+          <h2 style="margin: 0; font-family: 'Gochi Hand', cursive; font-size: 30px; font-weight: 400; line-height: 1.05">Wie woont er in de boomhut?</h2>
+          <button onClick="{{sluit}}" aria-label="Sluiten" style="width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: #f1e6d2; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3b2a1a" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <p style="margin: 0; font-size: 15px">{{aantal}} bewoners. Elk blaadje is iemand met een eigen gebruikersnaam en plaatje.</p>
+        <div style="position: relative; width: 320px; height: 460px; background: #f6eedd; border-radius: 6px; overflow: hidden">
+          <sc-for list="{{bladeren}}" as="l" hint-placeholder-count="20">
+            <div style="position: absolute; left: {{l.x}}px; top: {{l.y}}px; width: 80px; transform: rotate({{l.r}}deg)">
+              <div class="dwarrel" style="animation-delay: {{l.d}}ms; display: flex; flex-direction: column; align-items: center; gap: 2px">
+                <div style="position: relative; width: 64px; height: 64px">
+                  <svg style="position: absolute; left: 0; top: 0" width="64" height="64" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C20 6 22 15 12 23C2 15 4 6 12 1Z" fill="{{l.kleur}}" stroke="#5a3a1c" stroke-width=".6"/></svg>
+                  <div style="position: absolute; left: 14px; top: 15px; width: 36px; height: 36px; box-sizing: border-box; border-radius: 50%; background: #fffdf7; border: 2px solid #5a3a1c; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 800; color: #3b2a1a">{{l.letter}}</div>
+                </div>
+                <span style="font-size: 11px; font-weight: 800; color: #3b2a1a; background: #fffdf7; border-radius: 4px; padding: 1px 5px; box-shadow: 0 1px 2px rgba(0,0,0,.2); white-space: nowrap">{{l.naam}}</span>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <button onClick="{{hussel}}" style="align-self: center; min-height: 44px; padding: 0 20px; border: 2px solid #6e4824; border-radius: 22px; background: #fffdf7; font-family: Nunito, system-ui, sans-serif; font-size: 15px; font-weight: 800; color: #3b2a1a; cursor: pointer">Husselen</button>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;post&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true},&quot;seizoen&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;lente&quot;,&quot;zomer&quot;,&quot;herfst&quot;,&quot;winter&quot;],&quot;default&quot;:&quot;winter&quot;},&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:1170}}">
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const seizoen = this.props.seizoen ?? 'herfst';
+const post = this.props.post ?? true;
+const kleuren = { lente: ['#cfe59a', '#b6d97a', '#9fcb68', '#8cbd5a'], zomer: ['#a9cc66', '#88b44e', '#6f9c40', '#5b8a36'], herfst: ['#e7b55e', '#dc8f42', '#d07a3c', '#c9643a'], winter: ['#e7b55e', '#dc8f42', '#d07a3c', '#c9643a'] };
+const k = kleuren[seizoen] || kleuren.herfst;
+const B = [
+  ['gijs_klimaap', '#c9643a'], ['mama_mier', '#e0a82e'], ['papa_zaagt', '#8a9a3b'], ['opa_fiets', '#b8462e'],
+  ['oma_koekjes', '#d9772b'], ['eekhoorn_lies', '#a7834b'], ['mama_lies', '#6f9c40'], ['papa_lies', '#c98a4b'],
+  ['opa_kees', '#c9643a'], ['oma_jo', '#e0a82e'], ['tijger_tom', '#8a9a3b'], ['mama_tom', '#b8462e'],
+  ['papa_tom', '#d9772b'], ['sterre_ster', '#a7834b'], ['mama_sterre', '#6f9c40'], ['ridder_bram', '#c98a4b'],
+  ['papa_bram', '#c9643a'], ['tante_an', '#e0a82e'], ['oom_rob', '#8a9a3b'], ['neef_daan', '#b8462e']
+];
+const C = 4, R = 5, CW = 320 / C, RH = 460 / R, EW = 80, EH = 84;
+const hussel = () => {
+  const idx = B.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+  const jit = idx.map(() => [Math.random() * 10 - 5, Math.random() * 10 - 5, Math.random() * 24 - 12, Math.random() * 600]);
+  this.setState({ open: true, volgorde: idx, jit: jit });
+};
+const volgorde = s.volgorde || B.map((_, i) => i);
+const jit = s.jit || B.map(() => [0, 0, 0, 0]);
+const bladeren = volgorde.map((b, cel) => {
+  const c = cel % C, r = Math.floor(cel / C);
+  return {
+    naam: B[b][0], kleur: B[b][1], letter: B[b][0][0].toUpperCase(),
+    x: Math.round(c * CW + (CW - EW) / 2 + jit[cel][0]),
+    y: Math.round(r * RH + (RH - EH) / 2 + jit[cel][1]),
+    r: Math.round(jit[cel][2]), d: Math.round(jit[cel][3])
+  };
+});
+return {
+  k1: k[0], k2: k[1], k3: k[2], k4: k[3],
+  bladKlasse: seizoen === 'winter' ? 'blad-winter' : seizoen === 'lente' ? 'blad-lente' : seizoen === 'zomer' ? 'blad-zomer' : 'blad',
+  winter: seizoen === 'winter',
+  lente: seizoen === 'lente',
+  zomer: seizoen === 'zomer',
+  herfst: seizoen === 'herfst',
+  vuur: seizoen === 'herfst' || seizoen === 'winter',
+  rookToon: (seizoen === 'herfst' || seizoen === 'winter') ? 'inline' : 'none',
+  lucht: ({ lente: '#eaf3ee', zomer: '#e3eff6', herfst: '#f1e7d8', winter: '#e6edf1' })[seizoen] || '#f1e7d8',
+  zonTel: seizoen === 'zomer',
+  wolk: seizoen !== 'zomer',
+  wolk2: seizoen === 'herfst',
+  wolkKleur: ({ lente: '#ffffff', herfst: '#d9d4cb', winter: '#dfe5ea' })[seizoen] || '#ffffff',
+  grond: ({ lente: '#a3c86a', zomer: '#86b24c', herfst: '#b08a52', winter: '#f3f6f8' })[seizoen] || '#b08a52',
+  grondKlasse: seizoen === 'winter' ? 'grond-winter' : seizoen === 'herfst' ? 'grond-herfst' : '',
+  schommelKlasse: (seizoen === 'lente' || seizoen === 'zomer') ? 'schommel' : 'schommel-stil',
+  metPost: post ? 'inline' : 'none',
+  zonderPost: post ? 'none' : 'inline',
+  sneeuwToon: seizoen === 'winter' ? 'inline' : 'none',
+  vogelhuis: seizoen === 'lente' || seizoen === 'zomer',
+  voerplank: seizoen === 'herfst' || seizoen === 'winter',
+  open: !!s.open,
+  openLeden: hussel,
+  hussel: hussel,
+  sluit: () => this.setState({ open: false }),
+  bladeren: bladeren,
+  aantal: B.length
+};
+}
+}
+</script>
+</body>
+</html>

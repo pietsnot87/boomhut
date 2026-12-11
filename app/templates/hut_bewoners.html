@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import paginakop with context %}
+{% from "_hut.html" import bewonersveld with context %}
+{% block titel %}Wie woont er?{% endblock %}
+{% block inhoud %}
+{% call paginakop('Wie woont er?', (bewoners | length) ~ (' bewoner' if bewoners | length == 1 else ' bewoners')) %}
+<a class="knop" href="{{ url_for('hut.bewoners') }}">Husselen</a>
+{% endcall %}
+<div class="bewoners bewoners--pagina">{{ bewonersveld(bewoners) }}</div>
+<p><a href="{{ url_for('hut.blaadje') }}">Je eigen blaadje aanpassen</a></p>
+{% endblock %}
+{% block uitleg %}
+<p>Elk blaadje is iemand die in de boomhut woont, met een gebruikersnaam en een plaatje. Met Husselen hussel je de blaadjes door elkaar.</p>
+{% endblock %}

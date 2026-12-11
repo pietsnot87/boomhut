@@ -1,0 +1,129 @@
+{% from "_onderdelen.html" import icoon, csrf with context %}<!doctype html>
+<html lang="nl"{% if weergave.thema != 'auto' %} data-thema="{{ weergave.thema }}"{% endif %}{% if weergave.tekstgrootte != 'normaal' %} data-tekst="{{ weergave.tekstgrootte }}"{% endif %}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">{# besluit 25: zoomen uit; de lettervergroter is de uitwijk #}
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="{{ {'licht': 'light', 'donker': 'dark'}.get(weergave.thema, 'light dark') }}">
+  <meta name="theme-color" content="{{ KLEUR_ACHTERGROND }}" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161715" media="(prefers-color-scheme: dark)">
+  <title>{% block titel %}{% endblock %}{% if self.titel() %} · {% endif %}{{ APP_NAAM }}</title>
+  <link rel="icon" href="{{ statisch('iconen/icoon.svg') }}" type="image/svg+xml">
+  <link rel="icon" href="{{ statisch('iconen/favicon-32.png') }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ statisch('iconen/apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ url_for('systeem.manifest') }}">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ KORTE_NAAM }}">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <link rel="stylesheet" href="{{ statisch('stijl.css') }}">
+  <script src="{{ statisch('app.js') }}" defer></script>
+</head>
+<body class="{% block body_klasse %}{% endblock %}"{% if VINKJES.offline %} data-offline="{{ url_for('systeem.service_worker') }}" data-gemaakt="{{ tijd_nu() }}"{% endif %}>
+{% if VINKJES.offline %}<p class="offlinebalk" data-offlinebalk hidden>Offline · je ziet de versie van <span data-offline-tijd>eerder</span></p>{% endif %}
+<a class="overslaan" href="#inhoud">Naar de inhoud</a>
+{% include "_iconen.html" %}
+{% set ep = request.endpoint or '' %}
+{# Welke tab is actief? Per onderdeel één regel. #}
+{% set op_start = ep == 'main.start' %}
+{% set op_bewoners = ep == 'hut.bewoners' %}
+{% set op_blaadje = ep == 'hut.blaadje' %}
+{% set op_toevoegen = false %}
+{% set op_over = ep in ('main.over', 'main.nieuws', 'main.beginscherm') %}
+{% set op_beheer = ep.startswith('beheer.') %}
+{% set op_account = ep == 'auth.account' %}
+{% set toevoeg_url = url_for('main.start') %}{# Boomhut: + Toevoegen staat uit (vinkje) #}
+
+<header class="kop">
+  <div class="kop__binnen">
+    <a class="kop__titel" href="{{ url_for('main.start') }}"{% if op_start %} aria-current="page"{% endif %}>
+      <span class="kop__naam">{{ APP_NAAM }}</span>{% if ONDERTITEL %}<span class="kop__ondertitel">{{ ONDERTITEL }}</span>{% endif %}</a>
+    {% if ik %}
+    <nav class="kop__nav" aria-label="Hoofdmenu">
+      <a href="{{ url_for('main.start') }}"{% if op_start %} aria-current="page"{% endif %}>Boom</a>
+      <a href="{{ url_for('hut.bewoners') }}"{% if op_bewoners %} aria-current="page"{% endif %}>Wie woont er?</a>
+    </nav>
+    <div class="kop__acties">
+      {% block kopzoeken %}{% endblock %}{# 0.4.0: zoekbalk(...) uit _onderdelen.html, zie de stijlgids #}
+      {% if TOEVOEGEN %}<a class="kop__toevoegen" href="{{ toevoeg_url }}"{% if op_toevoegen %} aria-current="page"{% endif %}>{{ icoon('plus') }}<span>Toevoegen</span></a>{% endif %}
+      {# K1/K7: drie menu's. Aanwijzen (computer) of tikken (telefoon) klapt ze open; zonder script een gewone link. #}
+      {#- 0.18.0: Over en Beheer alleen in de kop zolang er geen onderbalk is; op de telefoon via Meer. -#}
+      <div class="kopmenu kopmenu--breed" data-kopmenu>
+        <a class="kopmenu__knop" href="{{ url_for('main.over') }}" aria-haspopup="true" aria-expanded="false" aria-controls="menu-over" title="Over {{ APP_NAAM }}"{% if op_over %} aria-current="page"{% endif %}>
+          {{ icoon('info') }}<span class="onzichtbaar">Over {{ APP_NAAM }}</span>{% if nieuws_ongelezen %}<span class="kopmenu__stip"></span><span class="onzichtbaar"> (er is iets nieuws)</span>{% endif %}</a>
+        <div class="kopmenu__lijst" id="menu-over">
+          <p class="kopmenu__titel">Over deze app</p>
+          <a href="{{ url_for('main.over') }}">Over {{ APP_NAAM }}</a>
+          <a href="{{ url_for('main.nieuws') }}">Wat is er nieuw{% if nieuws_ongelezen %} <span class="teller">{{ nieuws_ongelezen }}</span>{% endif %}</a>
+          <a href="{{ url_for('main.beginscherm') }}">Op je beginscherm</a>
+        </div>
+      </div>
+      {% if heeft_rol(ik, 'beheerder') %}
+      <div class="kopmenu kopmenu--breed" data-kopmenu>
+        <a class="kopmenu__knop" href="{{ url_for('beheer.overzicht') }}" aria-haspopup="true" aria-expanded="false" aria-controls="menu-beheer" title="Beheer"{% if op_beheer %} aria-current="page"{% endif %}>
+          {{ icoon('tandwiel') }}<span class="onzichtbaar">Beheer</span></a>
+        <div class="kopmenu__lijst" id="menu-beheer">
+          <p class="kopmenu__titel">Beheer</p>
+          {% if not VINKJES.gedeelde_login %}<a href="{{ url_for('beheer.gebruikers_lijst') }}">Gebruikers</a>{% endif %}
+          <a href="{{ url_for('beheer.activiteitenlog') }}">Activiteitenlog</a>
+          <a href="{{ url_for('beheer.prullenbak_lijst') }}">Prullenbak</a>
+          {% block beheermenu %}{% endblock %}
+          <a href="{{ url_for('beheer.stijlgids') }}">Stijlgids</a>
+        </div>
+      </div>
+      {% endif %}
+      <div class="kopmenu" data-kopmenu>
+        <a class="kopmenu__knop kopmenu__knop--ik" href="{{ url_for('auth.account') }}" aria-haspopup="true" aria-expanded="false" aria-controls="menu-account" title="{{ ik.naam }}"{% if op_account %} aria-current="page"{% endif %}>
+          <span class="kopmenu__rondje" aria-hidden="true">{{ ik.naam | initialen }}</span><span class="onzichtbaar">Je account</span></a>
+        <div class="kopmenu__lijst kopmenu__lijst--breed" id="menu-account">
+          <p class="kopmenu__titel">{{ ik.naam }}</p>
+          <form class="kopweergave" method="post" action="{{ url_for('weergave.zet') }}" data-weergave>
+            {{ csrf() }}<input type="hidden" name="terug" value="{{ request.full_path.rstrip('?') }}">
+            <span class="kopweergave__label">Tekstgrootte</span>
+            <span class="kopweergave__knoppen">{% for w, label in TEKSTGROOTTES %}<button class="kopweergave__knop kopweergave__a--{{ w }}" type="submit" name="tekstgrootte" value="{{ w }}" aria-pressed="{{ 'true' if weergave.tekstgrootte == w else 'false' }}" aria-label="{{ label }}" title="{{ label }}">A</button>{% endfor %}</span>
+            <span class="kopweergave__label">Licht of donker</span>
+            <span class="kopweergave__knoppen">{% for w, label in THEMAS %}<button class="kopweergave__knop" type="submit" name="thema" value="{{ w }}" aria-pressed="{{ 'true' if weergave.thema == w else 'false' }}">{{ label }}</button>{% endfor %}</span>
+          </form>
+          <a href="{{ url_for('hut.blaadje') }}">Mijn blaadje</a>
+          <a href="{{ url_for('auth.account') }}">Mijn account</a>
+          {% block accountmenu %}{% endblock %}
+          <form method="post" action="{{ url_for('auth.uitloggen') }}">{{ csrf() }}<button class="kopmenu__item" type="submit">Uitloggen</button></form>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main class="pagina {% block pagina_klasse %}{% endblock %}" id="inhoud" tabindex="-1">
+  {% with berichten = get_flashed_messages(with_categories=true) %}
+    {% for soort, bericht in berichten if soort == 'fout' %}<p class="melding melding--fout" role="alert">{{ bericht }}</p>{% endfor %}
+    {% set toasts = berichten | selectattr(0, 'equalto', 'gelukt') | list %}
+    {% if toasts %}<div class="toasts" role="status">{% for _, bericht in toasts %}<p class="toast">{{ bericht }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+
+  {#- 0.18.0: de uitleg eerst klaarzetten; paginakop() of detailkop() zet hem onder de titel. Heeft de pagina geen
+      van beide, dan staat hij hier bovenaan, inklapbaar. -#}
+  {%- if false %}{% block uitleg %}{% endblock %}{% block inhoud %}{% endblock %}{% endif -%}
+  {{ uitleg_zet(self.uitleg()) }}
+  {%- set inhoud_html = self.inhoud() %}
+  {% if uitleg_wacht() %}
+  <details class="uitleg uitleg--los">
+    <summary>{{ icoon('vraag') }} Hoe werkt dit?</summary>
+    <div class="uitleg__tekst">{{ uitleg_pak() }}</div>
+  </details>
+  {% endif %}
+  {{ inhoud_html }}
+</main>
+
+{% if ik %}
+<nav class="onderbalk" aria-label="Menu">
+  <a href="{{ url_for('main.start') }}"{% if op_start %} aria-current="page"{% endif %}>{{ icoon('huis') }}<span>Boom</span></a>
+  <a href="{{ url_for('hut.bewoners') }}"{% if op_bewoners %} aria-current="page"{% endif %}>{{ icoon('mensen') }}<span>Wie woont er?</span></a>
+  {% if TOEVOEGEN %}<a class="onderbalk__plus" href="{{ toevoeg_url }}"{% if op_toevoegen %} aria-current="page"{% endif %}><span class="onderbalk__rond">{{ icoon('plus') }}</span><span>Toevoegen</span></a>{% endif %}
+  <a href="{{ url_for('main.nieuws') }}"{% if ep == 'main.nieuws' %} aria-current="page"{% endif %}>{{ icoon('kalender') }}<span>Nieuw</span>{% if nieuws_ongelezen %}<span class="onderbalk__stip"></span><span class="onzichtbaar"> (er is iets nieuws)</span>{% endif %}</a>
+  <a href="{{ url_for('main.meer') }}"{% if ep == 'main.meer' or (op_over and ep != 'main.nieuws') or op_beheer or op_account %} aria-current="page"{% endif %}>{{ icoon('meer') }}<span>Meer</span></a>
+</nav>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop, veld with context %}
+{% from "_hut.html" import blaadje with context %}
+{% block titel %}Mijn blaadje{% endblock %}
+{% block pagina_klasse %}pagina--smal{% endblock %}
+{% block inhoud %}
+{{ paginakop('Mijn blaadje') }}
+{% set inv = invoer() %}
+<form class="formulier" method="post">
+  {{ csrf() }}
+  {{ veld('gebruikersnaam', 'Gebruikersnaam', waarde=inv.get('gebruikersnaam', ik.gebruikersnaam or ''), hint='Zo zien anderen je. 3 tot 20 tekens: kleine letters, cijfers of een _, zoals gijs_klimaap.', autocomplete='off', verplicht=True) }}
+  <fieldset class="blaadjekeuze" aria-label="Kies je blaadje">
+    <p class="veld__label" aria-hidden="true">Je blaadje</p>
+    <div class="blaadjekeuze__rij">
+      {% set kies = inv.get('blaadje', gekozen) %}
+      {% for sleutel, (label, _kleur) in BLAADJES.items() %}
+      <label class="blaadjekeuze__optie">
+        <input type="radio" name="blaadje" value="{{ sleutel }}"{% if sleutel == kies %} checked{% endif %}>
+        {{ blaadje(sleutel, naam[:1] | upper, groot=True) }}<span class="blaadjekeuze__naam">{{ label }}</span>
+      </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  <div class="formulier__acties"><button class="knop knop--hoofd" type="submit">Bewaren</button></div>
+</form>
+{% endblock %}
+{% block uitleg %}
+<p>Je blaadje is je plaatje in de boomhut. Kies een gebruikersnaam en een kleur. Later kun je ook een foto of een tekening kiezen; een ouder kijkt die dan eerst.</p>
+{% endblock %}

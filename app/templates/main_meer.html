@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import icoon, csrf, paginakop with context %}
+{% block titel %}Meer{% endblock %}
+{% block inhoud %}
+{{ paginakop('Meer') }}
+<div class="stapel">
+  <section><h2 class="sectie__titel">Jij</h2>
+    <div class="kaart"><ul class="lijst">
+      <li><a class="regel regel--link" href="{{ url_for('hut.blaadje') }}">{{ icoon('blad') }}<span class="regel__hoofd">Mijn blaadje</span>{{ icoon('verder') }}</a></li>
+      <li><a class="regel regel--link" href="{{ url_for('auth.account') }}">{{ icoon('persoon') }}<span class="regel__hoofd">Mijn account</span>{{ icoon('verder') }}</a></li>
+    </ul></div>
+  </section>
+  <section><h2 class="sectie__titel">Deze app</h2>
+    <div class="kaart"><ul class="lijst">
+      <li><a class="regel regel--link" href="{{ url_for('main.over') }}">{{ icoon('info') }}<span class="regel__hoofd">Over {{ APP_NAAM }}</span>{{ icoon('verder') }}</a></li>
+      <li><a class="regel regel--link" href="{{ url_for('main.nieuws') }}">{{ icoon('kalender') }}<span class="regel__hoofd">Wat is er nieuw</span>{% if nieuws_ongelezen %}<span class="teller">{{ nieuws_ongelezen }}</span><span class="onzichtbaar"> nieuw</span>{% endif %}{{ icoon('verder') }}</a></li>
+      <li><a class="regel regel--link" href="{{ url_for('main.beginscherm') }}">{{ icoon('download') }}<span class="regel__hoofd">Op je beginscherm</span>{{ icoon('verder') }}</a></li>
+    </ul></div>
+  </section>
+  {% if heeft_rol(ik, 'beheerder') %}
+  <section><h2 class="sectie__titel">Beheer</h2>
+    <div class="kaart"><ul class="lijst">
+      {% if not VINKJES.gedeelde_login %}<li><a class="regel regel--link" href="{{ url_for('beheer.gebruikers_lijst') }}">{{ icoon('persoon') }}<span class="regel__hoofd">Gebruikers</span>{{ icoon('verder') }}</a></li>{% endif %}
+      <li><a class="regel regel--link" href="{{ url_for('beheer.activiteitenlog') }}">{{ icoon('lijst') }}<span class="regel__hoofd">Activiteitenlog</span>{{ icoon('verder') }}</a></li>
+      <li><a class="regel regel--link" href="{{ url_for('beheer.prullenbak_lijst') }}">{{ icoon('weg') }}<span class="regel__hoofd">Prullenbak</span>{{ icoon('verder') }}</a></li>
+      <li><a class="regel regel--link" href="{{ url_for('beheer.stijlgids') }}">{{ icoon('tandwiel') }}<span class="regel__hoofd">Stijlgids</span>{{ icoon('verder') }}</a></li>
+    </ul></div>
+  </section>
+  {% endif %}
+  {#- 0.18.0: Uitloggen los onderaan, niet tussen de dingen die je vaak nodig hebt. -#}
+  <div class="kaart"><ul class="lijst">
+    <li><form method="post" action="{{ url_for('auth.uitloggen') }}">{{ csrf() }}<button class="regel regel--link regel--knop" type="submit">{{ icoon('uit') }}<span class="regel__hoofd">Uitloggen</span></button></form></li>
+  </ul></div>
+</div>
+{% endblock %}

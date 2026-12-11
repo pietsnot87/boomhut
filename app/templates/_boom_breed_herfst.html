@@ -1,0 +1,168 @@
+{#- Gemaakt door scripts/maak_boom.py uit de schets; niet met de hand aanpassen. Layout breed, seizoen herfst. -#}
+<div class="bs51">
+  <div class="bs2">
+    <h1 class="bs3">{{ APP_NAAM }}</h1>
+  </div>
+    <svg class="wolk bs52" width="110" height="44" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 50 Q4 50 6 38 Q8 26 24 28 Q28 10 50 12 Q66 2 82 14 Q102 8 110 26 Q132 24 138 40 Q142 52 126 52 Z" fill="#d9d4cb" stroke="#c9cfd6" stroke-width="1.5"/></svg>
+    <svg class="wolk bs5" width="150" height="60" viewBox="0 0 150 60" aria-hidden="true"><path d="M20 50 Q4 50 6 38 Q8 26 24 28 Q28 10 50 12 Q66 2 82 14 Q102 8 110 26 Q132 24 138 40 Q142 52 126 52 Z" fill="#d9d4cb" stroke="#c9cfd6" stroke-width="1.5"/></svg>
+  <div class="blad bs53"></div>
+  <div class="blad bs54"></div>
+  <div class="blad bs55"></div>
+  <div class="blad bs56"></div>
+  <div class="blad bs57"></div>
+  <div class="blad bs58"></div>
+  <div class="schors bs12"></div>
+  <div class="schors bs13"></div>
+  <div class="schors bs14"></div>
+  <div class="schors bs15"></div>
+  <svg class="ver bs16" width="118" height="53" viewBox="0 0 220 100" aria-hidden="true">
+    <ellipse cx="110" cy="95" rx="106" ry="6" fill="rgba(0,0,0,.18)"/>
+    <rect x="40" y="46" width="150" height="46" fill="#2e2b27"/>
+    <path d="M10 93 Q5 66 22 52 Q40 46 50 56 Q57 74 52 93 Z" fill="#8a877e" stroke="#55524b" stroke-width="2"/>
+    <path d="M58 93 Q53 62 70 52 Q88 48 94 60 Q98 78 94 93 Z" fill="#9a968c" stroke="#55524b" stroke-width="2"/>
+    <path d="M118 94 Q114 64 132 56 Q150 52 156 62 Q160 80 156 94 Z" fill="#a19d93" stroke="#55524b" stroke-width="2"/>
+    <path d="M164 93 Q160 66 175 56 Q193 50 201 62 Q213 78 209 93 Z" fill="#8a877e" stroke="#55524b" stroke-width="2"/>
+    <ellipse cx="34" cy="80" rx="7" ry="5" fill="#6f8a4a" opacity=".8"/>
+    <ellipse cx="192" cy="84" rx="8" ry="5" fill="#6f8a4a" opacity=".8"/>
+    <path d="M28 54 Q24 34 52 28 Q86 23 98 36 Q103 50 84 56 Q56 61 28 54 Z" fill="#9a968c" stroke="#55524b" stroke-width="2"/>
+    <path d="M92 52 Q86 30 108 22 Q140 17 151 32 Q157 48 136 54 Q112 58 92 52 Z" fill="#a8a49a" stroke="#55524b" stroke-width="2"/>
+    <path d="M148 56 Q138 30 159 15 Q182 6 197 26 Q207 46 190 56 Q170 62 148 56 Z" fill="#8f8b82" stroke="#55524b" stroke-width="2"/>
+    <path d="M40 36 Q60 29 84 31 M106 28 Q124 23 142 28 M162 20 Q176 14 188 24" stroke="#c4c0b6" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </svg>
+  <div class="schors bs17"></div>
+  <svg class="bs18" width="440" height="130" viewBox="0 0 440 130" aria-hidden="true"><path d="M40 52 L178 108 M400 52 L268 108" stroke="#5e4231" stroke-width="9" stroke-linecap="round"/><path d="M40 50 L178 106 M400 50 L268 106" stroke="#9c6a39" stroke-width="3" stroke-linecap="round"/></svg>
+  <div class="bs19"></div>
+  <svg class="bs20" width="410" height="52" viewBox="0 0 410 52" aria-hidden="true"><g fill="#9c6a39" stroke="#5a3a1c" stroke-width="1.5"><rect x="3" y="6" width="7" height="31" rx="1.5"/><rect x="30" y="6" width="7" height="31" rx="1.5"/><rect x="373" y="6" width="7" height="31" rx="1.5"/><rect x="400" y="6" width="7" height="31" rx="1.5"/><rect x="0" y="4" width="62" height="6" rx="2"/><rect x="348" y="4" width="62" height="6" rx="2"/><rect x="0" y="19" width="62" height="4" rx="1.5"/><rect x="348" y="19" width="62" height="4" rx="1.5"/></g><rect x="74" y="36" width="40" height="6" rx="1" fill="#2e1f14"/></svg>
+  <a href="{{ url_for('hut.plek', naam='prikbord') }}" data-plek="prikbord" class="hut bs21" aria-label="Naar het prikbord in de hut">
+    {% if nieuw.prikbord %}<span class="bs22" aria-hidden="true">{{ nieuw.prikbord }}</span>{% endif %}
+    <svg class="bs23" width="330" height="262" viewBox="0 0 330 262" aria-hidden="true">
+      <defs>
+        <pattern id="breed-dakpan" width="22" height="14" patternUnits="userSpaceOnUse"><rect width="22" height="14" fill="#5e4f43"/><path d="M0 14 Q5.5 3 11 14 Q16.5 3 22 14" fill="#77655a" stroke="#43372e" stroke-width="1.5"/></pattern>
+        <pattern id="breed-kurk" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#c69a62"/><circle cx="2" cy="3" r="1" fill="#a97f4b"/><circle cx="6.5" cy="7" r=".8" fill="#b38955"/></pattern>
+      </defs>
+      <rect x="230" y="26" width="26" height="56" fill="#9b4a32" stroke="#6b2f1e" stroke-width="2"/>
+      <rect x="225" y="20" width="36" height="9" fill="#7d3a26"/>
+      <defs><filter id="breed-rookwaas" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>
+      <g display="inline" filter="url(#breed-rookwaas)"><circle class="rook" cx="243" cy="14" r="6" fill="#d9d3c9" fill-opacity=".9"/><circle class="rook" cx="239" cy="1" r="8" fill="#cfc8bd" fill-opacity=".75"/><circle class="rook" cx="233" cy="-13" r="10" fill="#e6e1d8" fill-opacity=".6"/><circle class="rook" cx="226" cy="-28" r="12" fill="#d9d3c9" fill-opacity=".45"/><circle class="rook" cx="218" cy="-44" r="14" fill="#cfc8bd" fill-opacity=".3"/><circle class="rook" cx="209" cy="-61" r="15" fill="#e6e1d8" fill-opacity=".18"/></g>
+      <rect x="30" y="110" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="117.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="117.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="126" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="133.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="133.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="142" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="149.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="149.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="158" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="165.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="165.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="174" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="181.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="181.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="190" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="197.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="197.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="206" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="213.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="213.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="222" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="229.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="229.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="238" width="270" height="15" rx="7" fill="#a8743f" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="245.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="245.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><rect x="30" y="254" width="270" height="15" rx="7" fill="#9c6a39" stroke="#6e4824" stroke-width="1.5"/><circle cx="30" cy="261.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/><circle cx="300" cy="261.5" r="7" fill="#d8b07a" stroke="#6e4824" stroke-width="1.5"/>
+      <path d="M4 120 L165 12 L326 120 L314 128 L165 28 L16 128 Z" fill="#c98a4b" stroke="#6e4824" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M22 116 L165 22 L308 116 Z" fill="url(#breed-dakpan)" stroke="#43372e" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="165" cy="78" r="14" fill="#f3d58c" stroke="#6e4824" stroke-width="4"/>
+      <path d="M165 64 V92 M151 78 H179" stroke="#6e4824" stroke-width="3"/>
+      <rect x="52" y="130" width="160" height="104" fill="url(#breed-kurk)" stroke="#6e4824" stroke-width="7"/>
+      <g transform="rotate(-5 84 166)"><rect x="64" y="144" width="44" height="40" fill="#fffdf7"/><path d="M70 172 L80 160 L88 168 L94 162 L102 172 Z" fill="#8a9a3b"/><circle cx="96" cy="152" r="4" fill="#e0a82e"/></g>
+      <g transform="rotate(4 140 176)"><rect x="118" y="156" width="46" height="42" fill="#fff3c4"/><path d="M124 168 H156 M124 176 H150 M124 184 H154" stroke="#a7834b" stroke-width="2"/></g>
+      <g transform="rotate(-3 188 160)"><rect x="172" y="140" width="32" height="44" fill="#e9f1e4"/><circle cx="188" cy="158" r="8" fill="#c9643a"/></g>
+      <rect x="74" y="140" width="22" height="7" fill="#f1e6c2" opacity=".9" transform="rotate(-12 85 143)"/>
+      <circle cx="141" cy="158" r="3.5" fill="#b8462e"/>
+      <circle cx="188" cy="143" r="3.5" fill="#3e5562"/>
+      <rect x="48" y="236" width="168" height="12" rx="2" fill="#8a5a2e" stroke="#5a3a1c" stroke-width="1.5"/>
+      <circle cx="66" cy="232" r="5" fill="#b8462e"/><circle cx="90" cy="230" r="5" fill="#e0a82e"/><circle cx="114" cy="232" r="5" fill="#d9772b"/><circle cx="140" cy="230" r="5" fill="#b8462e"/><circle cx="166" cy="232" r="5" fill="#e0a82e"/><circle cx="192" cy="230" r="5" fill="#d9772b"/>
+      <rect x="230" y="146" width="54" height="116" rx="3" fill="#d9b77c" stroke="#6e4824" stroke-width="3"/>
+      <path d="M243 149 V260 M257 149 V260 M271 149 V260" stroke="#b8935a" stroke-width="2"/>
+      <rect x="243" y="160" width="28" height="22" fill="#f6e9c6" stroke="#6e4824" stroke-width="2.5"/>
+      <circle cx="276" cy="210" r="3.5" fill="#6e4824"/>
+    </svg>
+  </a>
+  <svg class="bs24" width="60" height="342" viewBox="0 0 60 342" aria-hidden="true"><path d="M10 0 V342 M50 0 V342" stroke="#c9a56c" stroke-width="4"></path><path d="M10 40 H50 M10 80 H50 M10 120 H50 M10 160 H50 M10 200 H50 M10 240 H50 M10 280 H50 M10 320 H50" stroke="#a7834b" stroke-width="5" stroke-linecap="round"></path></svg>
+  <a href="{{ url_for('hut.plek', naam='spelen') }}" data-plek="spelen" class="schommel-stil plek bs25" aria-label="Naar spelen op de schommel">
+    <svg class="bs26" width="110" height="280" viewBox="0 0 110 280" aria-hidden="true"><path d="M10 32 V264 M95 21 V264" stroke="#c9a56c" stroke-width="3"></path><circle cx="10" cy="32" r="3.5" fill="#a7834b"></circle><circle cx="95" cy="21" r="3.5" fill="#a7834b"></circle><rect x="0" y="262" width="106" height="14" rx="3" fill="#9c6a39" stroke="#6e4824" stroke-width="2"></rect></svg>
+  </a>
+  <a href="{{ url_for('hut.plek', naam='gesprekjes') }}" data-plek="gesprekjes" class="plek bs27" aria-label="Naar de gesprekjes in de brievenbus">
+    {% if nieuw.gesprekjes %}<span class="bs28" aria-hidden="true">{{ nieuw.gesprekjes }}</span>{% endif %}
+    <svg class="bs23" width="72" height="138" viewBox="0 0 90 172" aria-hidden="true">
+      <ellipse cx="45" cy="169" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>
+      <rect x="38" y="60" width="14" height="110" rx="2" fill="#8a5a2e" stroke="#5a3a1c" stroke-width="2"/>
+      <path d="M42 72 V162 M47 66 V112 M47 122 V156" stroke="#6e4824" stroke-width="1.3" fill="none"/>
+      <ellipse cx="46" cy="117" rx="2.6" ry="4" fill="none" stroke="#6e4824" stroke-width="1.3"/>
+      <path d="M30 67 H60" stroke="#6e4824" stroke-width="5" stroke-linecap="round"/>
+      <path d="M6 30 Q6 12 24 12 H66 Q84 12 84 30 V66 H6 Z" fill="#f07c1c" stroke="#a84b08" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M12 30 Q12 18 24 18 H52" stroke="#ffa65a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g display="none"><circle cx="11" cy="1" r="6.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="20" cy="0" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="27" cy="1" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="36" cy="0" r="6.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="44" cy="-1" r="6.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="53" cy="-1" r="6.0" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="61" cy="0" r="6.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="68" cy="1" r="7.4" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="75" cy="1" r="6.9" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="8" cy="13" r="8.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="16" cy="11" r="8.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="25" cy="11" r="8.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="33" cy="12" r="7.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="41" cy="12" r="7.3" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="48" cy="11" r="7.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="56" cy="12" r="7.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="64" cy="13" r="8.4" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="73" cy="13" r="8.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="80" cy="11" r="7.9" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="4" cy="25" r="4.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="9" cy="25" r="4.9" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="16" cy="23" r="4.6" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="23" cy="25" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="27" cy="24" r="5.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="34" cy="25" r="4.8" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="39" cy="23" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="45" cy="23" r="4.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="52" cy="25" r="4.7" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="58" cy="25" r="4.4" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="64" cy="25" r="5.0" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="69" cy="23" r="4.2" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="76" cy="25" r="5.5" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="83" cy="24" r="5.1" fill="none" stroke="#b9c7d2" stroke-width="2"/><circle cx="11" cy="1" r="6.6" fill="#f7fafc"/><circle cx="20" cy="0" r="6.2" fill="#f7fafc"/><circle cx="27" cy="1" r="6.2" fill="#f7fafc"/><circle cx="36" cy="0" r="6.2" fill="#f7fafc"/><circle cx="44" cy="-1" r="6.6" fill="#f7fafc"/><circle cx="53" cy="-1" r="6.0" fill="#f7fafc"/><circle cx="61" cy="0" r="6.3" fill="#f7fafc"/><circle cx="68" cy="1" r="7.4" fill="#f7fafc"/><circle cx="75" cy="1" r="6.9" fill="#f7fafc"/><circle cx="8" cy="13" r="8.3" fill="#f7fafc"/><circle cx="16" cy="11" r="8.3" fill="#f7fafc"/><circle cx="25" cy="11" r="8.1" fill="#f7fafc"/><circle cx="33" cy="12" r="7.3" fill="#f7fafc"/><circle cx="41" cy="12" r="7.3" fill="#f7fafc"/><circle cx="48" cy="11" r="7.1" fill="#f7fafc"/><circle cx="56" cy="12" r="7.6" fill="#f7fafc"/><circle cx="64" cy="13" r="8.4" fill="#f7fafc"/><circle cx="73" cy="13" r="8.2" fill="#f7fafc"/><circle cx="80" cy="11" r="7.9" fill="#f7fafc"/><circle cx="4" cy="25" r="4.1" fill="#f7fafc"/><circle cx="9" cy="25" r="4.9" fill="#f7fafc"/><circle cx="16" cy="23" r="4.6" fill="#f7fafc"/><circle cx="23" cy="25" r="5.5" fill="#f7fafc"/><circle cx="27" cy="24" r="5.2" fill="#f7fafc"/><circle cx="34" cy="25" r="4.8" fill="#f7fafc"/><circle cx="39" cy="23" r="5.5" fill="#f7fafc"/><circle cx="45" cy="23" r="4.5" fill="#f7fafc"/><circle cx="52" cy="25" r="4.7" fill="#f7fafc"/><circle cx="58" cy="25" r="4.4" fill="#f7fafc"/><circle cx="64" cy="25" r="5.0" fill="#f7fafc"/><circle cx="69" cy="23" r="4.2" fill="#f7fafc"/><circle cx="76" cy="25" r="5.5" fill="#f7fafc"/><circle cx="83" cy="24" r="5.1" fill="#f7fafc"/><path d="M18 66 l2.5 0 l-1.2 9 Z M40 66 l2.5 0 l-1.2 13 Z M66 66 l2.5 0 l-1.2 7 Z" fill="#e3f0f8" stroke="#a9c3d3" stroke-width=".7"/></g>
+      <rect x="28" y="44" width="34" height="12" rx="2" fill="#fffdf7" stroke="#a84b08" stroke-width="1"/>
+      <text x="45" y="53" font-size="8" text-anchor="middle" font-family="Nunito, system-ui, sans-serif" font-weight="800" fill="#3b2a1a">Boomhut</text>
+      <circle cx="75" cy="57" r="2.5" fill="#a84b08"/>
+      <g display="{% if post %}inline{% else %}none{% endif %}">
+        <g transform="rotate(-9 33 28)"><rect x="21" y="7" width="23" height="22" fill="#fffdf7" stroke="#8a7a60" stroke-width="1"/><path d="M21 7 L32.5 16 L44 7" fill="none" stroke="#8a7a60" stroke-width="1"/><rect x="38" y="10" width="4" height="4" fill="#b8462e"/></g>
+        <g transform="rotate(7 54 28)"><rect x="43" y="3" width="25" height="26" fill="#f3e2b4" stroke="#8a7a60" stroke-width="1"/><path d="M43 3 L55.5 13 L68 3" fill="none" stroke="#8a7a60" stroke-width="1"/><rect x="62" y="6" width="4" height="4" fill="#8a9a3b"/></g>
+        <path d="M17 23 L73 23 L71 18 L19 18 Z" fill="#f58a2c" stroke="#a84b08" stroke-width="1.5" stroke-linejoin="round"/>
+      </g>
+      <rect x="20" y="28" width="50" height="6" rx="2" fill="#3b2a1a"/>
+      <rect display="{% if post %}none{% else %}inline{% endif %}" x="18" y="21" width="54" height="9" rx="2" fill="#f58a2c" stroke="#a84b08" stroke-width="1.5"/>
+    </svg>
+  </a>
+  <div class="grond-herfst bs59"></div>
+  <svg class="bs30" width="1100" height="22" viewBox="0 0 1100 22" aria-hidden="true"><path d="M0 22 L0 13 Q11 6 21 13 Q34 6 47 13 Q54 6 61 13 Q72 5 83 13 L72 6 L75 13 Q93 6 103 13 L91 6 L94 13 Q116 6 128 13 L119 6 L122 13 Q139 7 150 13 L142 6 L145 13 Q158 5 166 13 Q175 5 184 13 Q195 7 206 13 Q217 5 228 13 Q237 7 246 13 L235 7 L238 13 Q255 6 264 13 L256 5 L259 13 Q272 6 281 13 Q290 6 299 13 Q306 5 314 13 L308 3 L311 13 Q321 6 328 13 L321 7 L324 13 Q335 7 343 13 Q351 6 359 13 Q372 7 384 13 L372 3 L375 13 Q392 6 399 13 Q412 8 424 13 Q431 7 439 13 Q451 7 464 13 Q474 7 484 13 L472 7 L475 13 Q492 6 500 13 Q508 7 516 13 Q526 7 537 13 L527 3 L530 13 Q546 7 556 13 L550 7 L553 13 Q566 6 576 13 L568 2 L571 13 Q587 6 598 13 L586 6 L589 13 Q610 7 622 13 Q635 6 648 13 Q657 6 667 13 Q677 7 687 13 L674 5 L677 13 Q700 5 713 13 Q723 7 733 13 L721 3 L724 13 Q745 7 757 13 Q769 6 780 13 Q792 7 804 13 Q812 6 821 13 Q832 7 843 13 Q854 6 865 13 L854 6 L857 13 Q876 6 887 13 Q898 6 909 13 L899 3 L902 13 Q921 7 933 13 Q945 6 957 13 Q970 6 983 13 Q991 6 999 13 Q1009 6 1018 13 Q1030 7 1041 13 Q1052 6 1062 13 L1053 3 L1056 13 Q1073 6 1084 13 L1070 5 L1073 13 Q1095 7 1106 13 L1100 22 Z" fill="#b08a52"/></svg>
+  <svg class="bs31" width="1100" height="30" viewBox="0 0 1100 30" aria-hidden="true"><g fill="rgba(40,25,10,.16)"><ellipse cx="552" cy="13" rx="95" ry="7"/><ellipse cx="353" cy="14" rx="52" ry="5"/><ellipse cx="442" cy="13" rx="32" ry="4"/><ellipse cx="668" cy="14" rx="26" ry="4"/><ellipse display="inline" cx="826" cy="14" rx="50" ry="5"/></g></svg>
+  <a href="{{ url_for('hut.plek', naam='opdracht') }}" data-plek="opdracht" class="plek bs32" aria-label="Naar de opdracht van de week bij de vogels">
+    {% if nieuw.opdracht %}<span class="bs33" aria-hidden="true">{{ nieuw.opdracht }}</span>{% endif %}
+    <svg class="huisje bs23" width="70" height="92" viewBox="0 0 70 92" aria-hidden="true">
+      <path d="M35 0 V8" stroke="#c9a56c" stroke-width="2.5"/>
+      <circle cx="35" cy="10" r="3" fill="none" stroke="#8d969b" stroke-width="1.8"/>
+      <path d="M35 12 L6 64 M35 12 L64 64 M35 12 L18 60 M35 12 L52 60" stroke="#8d969b" stroke-width="1.6" stroke-dasharray="3 1.6"/>
+      <rect x="4" y="60" width="62" height="8" rx="1.5" fill="#c98a4b" stroke="#6e4824" stroke-width="1.8"/>
+      <rect x="0" y="66" width="70" height="8" rx="4" fill="#d9a066" stroke="#6e4824" stroke-width="1.8"/>
+      <circle cx="4" cy="70" r="3.4" fill="#e8c08c" stroke="#6e4824" stroke-width="1.2"/>
+      <circle cx="14" cy="59" r="1.4" fill="#8a5a2e"/><circle cx="19" cy="58" r="1.2" fill="#e0c060"/><circle cx="24" cy="59" r="1.4" fill="#8a5a2e"/><circle cx="44" cy="58.5" r="1.3" fill="#e0c060"/><circle cx="50" cy="59" r="1.4" fill="#8a5a2e"/><circle cx="56" cy="58.5" r="1.2" fill="#e0c060"/>
+      <g display="none"><path d="M-1 66 Q10 60 22 64 Q35 59 48 64 Q60 60 71 66 Q60 69 48 67 Q35 70 22 67 Q10 69 -1 66 Z" fill="#f7fafc" stroke="#b9c7d2" stroke-width="1.2"/></g>
+      <g class="vogel">
+        <ellipse cx="36" cy="51" rx="9" ry="6.5" fill="#5f7d8c"/>
+        <path d="M28 50 L21 46 L27 54 Z" fill="#3e5562"/>
+        <circle cx="43" cy="45" r="5" fill="#5f7d8c"/>
+        <circle cx="44.5" cy="44" r="1.2" fill="#fffdf7"/>
+        <path d="M47.5 45 L52 46.5 L47.5 47.5 Z" fill="#e0a82e"/>
+        <rect x="49" y="46" width="9" height="7" fill="#fffdf7" stroke="#a7834b" stroke-width="1" transform="rotate(12 53 49)"/>
+        <path d="M34 57 V60 M38 57 V60" stroke="#e0a82e" stroke-width="1.5"/>
+      </g>
+    </svg>
+  </a>
+  <a class="uil bs34" href="{{ url_for('hut.bewoners') }}" data-bewoners-open aria-label="Wie woont er? Vraag het de uil">
+    <svg class="bs35" width="60" height="66" viewBox="0 0 60 66" aria-hidden="true">
+      <ellipse cx="30" cy="38" rx="31" ry="35" fill="#8a6447" stroke="#4a3322" stroke-width="2"/><path d="M5 30 Q3 50 13 63 M55 30 Q57 50 47 63 M30 4 Q20 3 12 11" stroke="#5e4231" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="30" cy="36" rx="25" ry="29" fill="#2e2016"/><path d="M8 46 Q30 70 52 46" stroke="#b8935a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="uilkop">
+        <path d="M12 22 L16 10 L22 18 M48 22 L44 10 L38 18" fill="#8a6a45" stroke="#5a3a1c" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="30" cy="34" rx="20" ry="18" fill="#8a6a45"/>
+        <circle cx="22" cy="31" r="7.5" fill="#fffdf7"/><circle cx="38" cy="31" r="7.5" fill="#fffdf7"/>
+        <circle class="oog" cx="22" cy="31" r="4" fill="#2e2016"/><circle class="oog" cx="38" cy="31" r="4" fill="#2e2016"/>
+        <path d="M27 38 L30 44 L33 38 Z" fill="#e0a82e"/>
+        <path d="M14 48 Q30 56 46 48" stroke="#6b4f33" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+  </a>
+  <svg class="bs36" width="200" height="120" viewBox="0 0 200 120" aria-hidden="true">
+    <ellipse cx="66" cy="114" rx="44" ry="6" fill="rgba(0,0,0,.18)"/>
+    <path d="M30 50 V110 Q65 121 100 110 V50 Z" fill="#7d5a44" stroke="#4a3322" stroke-width="2.5"/>
+    <path d="M40 58 V112 M54 60 V116 M70 60 V116 M86 58 V113" stroke="#5e4231" stroke-width="2"/>
+    <ellipse cx="65" cy="50" rx="35" ry="10" fill="#c9a46f" stroke="#4a3322" stroke-width="2.5"/>
+    <ellipse cx="65" cy="50" rx="23" ry="6.5" fill="none" stroke="#a7834b" stroke-width="1.5"/>
+    <ellipse cx="65" cy="50" rx="11" ry="3" fill="none" stroke="#a7834b" stroke-width="1.5"/>
+    <path d="M58 16 L196 2" stroke="#e8d9b5" stroke-width="9" stroke-linecap="round"/>
+    <path d="M80 14 L190 3" stroke="#c9b48a" stroke-width="1.2" stroke-dasharray="16 12"/>
+    <g transform="rotate(-6 64 16)">
+      <path d="M56 8 H72 V22 Q79 34 82 49 H46 Q49 34 56 22 Z" fill="#3a3f42" stroke="#1f2325" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M49 42 H80" stroke="#9aa3a6" stroke-width="2.5"/>
+      <rect x="53" y="12" width="5" height="8" rx="1" fill="#e8d9b5"/>
+    </g>
+    <path d="M45 50 Q65 54 86 50" stroke="#2e1f14" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M86 51 L97 55 M45 51 L36 55 M70 53 L74 58" stroke="#7a5534" stroke-width="1.5"/>
+    <path d="M112 110 l8 -3 l3 5 l-8 2 Z M128 114 l6 -4 l4 4 l-6 3 Z M18 112 l7 -2 l2 5 l-7 1 Z" fill="#d8b07a" stroke="#8a6a45" stroke-width="1"/>
+  </svg>
+  <svg class="bs60" width="105" height="98" viewBox="0 0 120 112" aria-hidden="true">
+    <path d="M64 108 L60 4" stroke="#6e4824" stroke-width="4" stroke-linecap="round"/>
+    <path class="vlam" d="M44 106 Q40 92 50 80 Q52 94 58 90 Q66 98 60 106 Z" fill="#e0a82e"/>
+    <path class="vlam vlam2" d="M58 106 Q56 90 68 78 Q74 94 78 106 Z" fill="#d9772b"/>
+    <path class="vlam" d="M54 106 Q54 96 62 90 Q66 99 64 106 Z" fill="#b8462e"/>
+    <ellipse cx="38" cy="106" rx="9" ry="5" fill="#8a877e" stroke="#55524b" stroke-width="1.5"/>
+    <ellipse cx="60" cy="108" rx="10" ry="5" fill="#6f6c64" stroke="#55524b" stroke-width="1.5"/>
+    <ellipse cx="82" cy="106" rx="9" ry="5" fill="#7d7a72" stroke="#55524b" stroke-width="1.5"/>
+    <path d="M60 6 V36" stroke="#55524b" stroke-width="2.5"/>
+    <path d="M38 58 Q60 24 82 58" stroke="#2b2f31" stroke-width="2" fill="none"/>
+    <path d="M35 56 H85 L81 84 Q60 91 39 84 Z" fill="#4a4f52" stroke="#2b2f31" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M35 56 H85" stroke="#7d8386" stroke-width="4" stroke-linecap="round"/>
+    <path d="M14 110 L60 2 M106 110 L60 2" stroke="#8a5a2e" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M54 2 L66 2" stroke="#c9a56c" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <svg class="bs38" width="100" height="55" viewBox="0 0 120 66" aria-hidden="true"><defs><g id="breed-blok"><circle r="1" fill="#5e4231" stroke="#3e2a1c" stroke-width="1.2" vector-effect="non-scaling-stroke"/><circle r=".78" fill="#e2b98a"/><circle r=".5" fill="none" stroke="#c99a68" stroke-width=".9" vector-effect="non-scaling-stroke"/><circle r=".24" fill="none" stroke="#c99a68" stroke-width=".7" vector-effect="non-scaling-stroke"/><path d="M0 0 L.7 0" stroke="#8a6a45" stroke-width="1" vector-effect="non-scaling-stroke"/></g></defs><use href="#breed-blok" transform="translate(13.5 54.2) rotate(64) scale(11.0)"/><use href="#breed-blok" transform="translate(36.1 52.9) rotate(259) scale(11.0)"/><use href="#breed-blok" transform="translate(60.3 53.4) rotate(232) scale(11.2)"/><use href="#breed-blok" transform="translate(83.1 54.1) rotate(206) scale(10.8)"/><use href="#breed-blok" transform="translate(105.5 52.7) rotate(136) scale(11.4)"/><use href="#breed-blok" transform="translate(25.4 33.7) rotate(58) scale(11.1)"/><use href="#breed-blok" transform="translate(47.7 33.5) rotate(197) scale(11.1)"/><use href="#breed-blok" transform="translate(71.3 33.3) rotate(173) scale(10.5)"/><use href="#breed-blok" transform="translate(93.7 33.6) rotate(264) scale(11.5)"/><use href="#breed-blok" transform="translate(37.2 12.9) rotate(32) scale(10.5)"/><use href="#breed-blok" transform="translate(59.1 13.8) rotate(75) scale(11.0)"/><use href="#breed-blok" transform="translate(83.2 13.9) rotate(227) scale(10.1)"/></svg>
+    <svg class="bs61" width="90" height="120" viewBox="0 0 90 120" aria-hidden="true"><path d="M84 4 L34 108" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/><path d="M14 104 L56 114" stroke="#7d8386" stroke-width="4" stroke-linecap="round"/><path d="M18 105 l-2 9 M26 107 l-2 9 M34 109 l-2 9 M42 111 l-2 9 M50 113 l-2 9" stroke="#7d8386" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="blad bs62"></div>
+</div>

@@ -1,0 +1,20 @@
+# Boomhut — compose. Alles wat per plek verschilt, staat in .env (zie env.voorbeeld).
+# Eerst:  mkdir -p data && cp env.voorbeeld .env  (en .env invullen)
+# Starten: docker compose up -d --build
+# Code bijgewerkt:  docker compose restart
+# .env gewijzigd:   docker compose up -d --force-recreate
+services:
+  app:
+    build: .
+    image: ${TECHNISCHE_NAAM:-boomhut}:latest
+    container_name: ${TECHNISCHE_NAAM:-boomhut}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      TZ: Europe/Amsterdam
+      DATA: /data
+    ports:
+      - "${POORT:-8087}:8000"
+    volumes:
+      - ./data:/data          # database, backups en sleutel: altijd op een lokale schijf, nooit op NFS
+      - ./app:/srv/app:ro     # code als alleen-lezen volume (U1)

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, melding with context %}
+{% block titel %}Welkom{% endblock %}
+{% block pagina_klasse %}pagina--smal{% endblock %}
+{% block inhoud %}
+{% if gb.wachtwoord_hash %}
+<h1>Nieuw wachtwoord</h1>
+<p>Kies een nieuw wachtwoord voor {{ gb.naam }}. Daarna ben je op je andere apparaten uitgelogd.</p>
+{% else %}
+<h1>Welkom, {{ gb.naam.split()[0] }}</h1>
+<p>Je bent uitgenodigd voor {{ APP_NAAM }}. Kies een wachtwoord, dan kun je meteen beginnen.</p>
+{% endif %}
+{% if fout %}{{ melding(fout, 'fout') }}{% endif %}
+<form class="formulier" method="post">
+  {{ csrf() }}
+  <div class="veld">
+    <span class="veld__label">Je inlognaam</span>
+    <p class="regel__titel">{{ gb.inlognaam }}</p>
+    <input type="hidden" name="inlognaam" value="{{ gb.inlognaam }}" autocomplete="username">
+  </div>
+  <div class="veld">
+    <label class="veld__label" for="v-w1">Wachtwoord</label>
+    <input class="invoer" id="v-w1" name="w1" type="password" minlength="{{ min }}" autocomplete="new-password" required>
+    <p class="veld__hint">Minstens {{ min }} tekens. Een zin van een paar woorden werkt goed.</p>
+  </div>
+  <div class="veld">
+    <label class="veld__label" for="v-w2">Nog een keer</label>
+    <input class="invoer" id="v-w2" name="w2" type="password" minlength="{{ min }}" autocomplete="new-password" required>
+  </div>
+  <div class="formulier__acties"><button class="knop knop--hoofd knop--breed" type="submit">Wachtwoord opslaan</button></div>
+</form>
+{% endblock %}

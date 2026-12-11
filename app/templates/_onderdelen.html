@@ -1,0 +1,714 @@
+{#- Onderdelen (macro's). Pagina's gebruiken deze bouwstenen en hebben geen eigen opmaak.
+    Elk onderdeel staat ook in de stijlgids (Beheer → Stijlgids). -#}
+
+{% macro icoon(naam, klasse='') -%}
+<svg class="icoon {{ klasse }}" aria-hidden="true" focusable="false"><use href="#i-{{ naam }}"></use></svg>
+{%- endmacro %}
+
+{% macro csrf() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{% macro paginakop(titel, sub=None) -%}
+<div class="paginakop">
+  <div class="paginakop__tekst">
+    <div class="paginakop__titelrij"><h1>{{ titel }}</h1>{{ uitleg_knop() }}</div>
+    {% if sub %}<p class="paginakop__sub">{{ sub }}</p>{% endif %}
+  </div>
+  {% if caller %}<div class="rij">{{ caller() }}</div>{% endif %}
+</div>
+{{ uitleg_blok() }}
+{%- endmacro %}
+
+{#- Hoe werkt dit? (0.18.0): ?-knop naast de titel, uitleg dicht direct onder de kop. paginakop() en detailkop()
+    doen dit zelf; de tekst komt uit {% block uitleg %} van de pagina (app/uitleg.py). Zonder script opent de knop
+    het blok via #uitleg; met script klapt hij open en dicht, Esc sluit. -#}
+{% macro uitleg_knop() -%}
+{%- if uitleg_wacht() %}<a class="uitlegknop" href="#uitleg" aria-controls="uitleg" title="Hoe werkt dit?" data-uitlegknop>{{ icoon('vraag') }}<span class="onzichtbaar">Hoe werkt dit?</span></a>{% endif -%}
+{%- endmacro %}
+
+{% macro uitleg_blok() -%}
+{%- set tekst = uitleg_pak() -%}
+{%- if tekst %}
+<section class="uitleg" id="uitleg" aria-labelledby="uitleg-titel" data-uitleg>
+  <h2 class="uitleg__titel" id="uitleg-titel">{{ icoon('vraag') }} Hoe werkt dit?</h2>
+  <div class="uitleg__tekst">{{ tekst }}</div>
+</section>
+{%- endif %}
+{%- endmacro %}
+
+{% macro terug(standaard_url, standaard_label='Terug') -%}
+{#- Gaat naar de vorige pagina die je echt bekeek (app.js vult het in); zonder script naar standaard_url. -#}
+<a class="terug" href="{{ standaard_url }}">{{ icoon('terug') }} {{ standaard_label }}</a>
+{%- endmacro %}
+
+{% macro veld(naam, label, type='text', waarde='', hint=None, autocomplete=None, verplicht=False) -%}
+<div class="veld">
+  <label class="veld__label" for="v-{{ naam }}">{{ label }}</label>
+  <input class="invoer" id="v-{{ naam }}" name="{{ naam }}" type="{{ type }}" value="{{ waarde }}"
+         {% if autocomplete %}autocomplete="{{ autocomplete }}"{% endif %}{% if verplicht %} required{% endif %}>
+  {% if hint %}<p class="veld__hint">{{ hint }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro tekstvak(naam, label, waarde='', hint=None, rijen=4) -%}
+<div class="veld">
+  <label class="veld__label" for="v-{{ naam }}">{{ label }}</label>
+  <textarea class="invoer invoer--tekst" id="v-{{ naam }}" name="{{ naam }}" rows="{{ rijen }}">{{ waarde }}</textarea>
+  {% if hint %}<p class="veld__hint">{{ hint }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro keuze(naam, label, opties, gekozen=None, hint=None) -%}
+<div class="veld">
+  <label class="veld__label" for="v-{{ naam }}">{{ label }}</label>
+  <select class="invoer invoer--keuze" id="v-{{ naam }}" name="{{ naam }}">
+    {% for waarde, tekst in opties %}<option value="{{ waarde }}"{% if waarde == gekozen %} selected{% endif %}>{{ tekst }}</option>{% endfor %}
+  </select>
+  {% if hint %}<p class="veld__hint">{{ hint }}</p>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro schakelaar(naam, label, aan=False) -%}
+<label class="schakelaar"><input type="checkbox" name="{{ naam }}" value="1"{% if aan %} checked{% endif %}><span class="schakelaar__baan" aria-hidden="true"></span>{{ label }}</label>
+{%- endmacro %}
+
+{#- Schakelaar die meteen opslaat (0.12.1): eigen formulier, omzetten verstuurt het (app.js, data-auto-verstuur).
+    Zonder script een knop Opslaan. Uit = het veld ontbreekt in het formulier. verborgen: extra velden (bv. terug). -#}
+{% macro schakelaar_direct(actie, naam, label, aan=False, methode='post', verborgen={}) -%}
+<form class="schakelaar-direct" method="{{ methode }}" action="{{ actie }}" data-auto-verstuur>
+  {%- if methode == 'post' %}{{ csrf() }}{% endif %}
+  {%- for k, v in verborgen.items() %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+  {{ schakelaar(naam, label, aan) }}
+  <noscript><button class="knop knop--stil" type="submit">Opslaan</button></noscript>
+</form>
+{%- endmacro %}
+
+{% macro melding(tekst, soort='info') -%}
+<p class="melding melding--{{ soort }}" role="{{ 'alert' if soort == 'fout' else 'status' }}">{{ tekst }}</p>
+{%- endmacro %}
+
+{#- Taken (0.17.0): melding voor beheerders als een vaste klus te laat is of fout ging. Zet hem bovenaan de
+    startpagina; zonder rode taken (of voor wie geen beheerder is) staat er niets. -#}
+{% macro taken_melding() -%}
+{%- set rood = taken_rood() -%}
+{%- if rood %}
+<p class="melding melding--let-op" role="status">{{ rood | map(attribute='naam') | join(', ') }}: {{ 'loopt niet zoals verwacht' if rood | length == 1 else 'lopen niet zoals verwacht' }}. <a href="{{ url_for('beheer.overzicht') }}#taken">Bekijk in Beheer</a></p>
+{%- endif %}
+{%- endmacro %}
+
+{#- Eén taak als regel in een lijst: naam, uitleg en stand, met een chip als hij aandacht nodig heeft. -#}
+{% macro taak_regel(t) -%}
+<li><div class="regel">{{ icoon('vink' if t.status == 'goed' else 'info') }}<span class="regel__hoofd"><span class="regel__titel">{{ t.naam }}{% if t.status != 'goed' %} {{ chip({'te-laat': 'Te laat', 'fout': 'Fout', 'nooit': 'Nog nooit'}[t.status], 'let-op' if t.status != 'fout' else 'gevaar') }}{% endif %}</span><span class="regel__meta">{{ t.tekst }}{% if t.uitleg %} · {{ t.uitleg }}{% endif %}</span></span></div></li>
+{%- endmacro %}
+
+{% macro chip(tekst, soort='') -%}
+<span class="chip{% if soort %} chip--{{ soort }}{% endif %}">{{ tekst }}</span>
+{%- endmacro %}
+
+{% macro leeg(titel, tekst=None) -%}
+<div class="leeg">
+  <p class="leeg__titel">{{ titel }}</p>
+  {% if tekst %}<p>{{ tekst }}</p>{% endif %}
+  {% if caller %}<div class="rij leeg__acties">{{ caller() }}</div>{% endif %}
+</div>
+{%- endmacro %}
+
+{% macro volgorde_knoppen(eerste=False, laatste=False) -%}
+<button type="submit" name="richting" value="op" class="knop knop--stil knop--icoon knop--klein" aria-label="Omhoog"{% if eerste %} disabled{% endif %}>{{ icoon('op') }}</button>
+<button type="submit" name="richting" value="neer" class="knop knop--stil knop--icoon knop--klein" aria-label="Omlaag"{% if laatste %} disabled{% endif %}>{{ icoon('neer') }}</button>
+{%- endmacro %}
+
+{#- Filters (0.3.0). filterbalk: GET-formulier met filters; alles staat in de url, dus een lijst is als link te delen.
+    Op de telefoon klapt app.js hem in tot één regel "Filters" met het aantal actieve filters; zonder script staat
+    hij open. Velden komen via {% call %}. auto=True: een keuzelijst (select) verstuurt meteen bij een andere keuze. -#}
+{#- 0.14.0: altijd ingeklapt, ook breed (lijst eerst, filters als je ze zoekt); kop "Filters · 2 actief".
+    sortering: op de telefoon staat de sorteerkeuze in het paneel (breed sorteer je met de kolomkoppen); laat hem dan
+    weg uit de ranglijst. extra: html onder het formulier in het paneel (bijv. een schakelaar_direct, die een eigen
+    formulier heeft). Uitgeklapt een vast rooster (1 · 2 · 4 kolommen); de knop staat rechtsonder, extra links ernaast
+    op dezelfde regel (0.27.2). -#}
+{#- 0.37.0: periode = de Periode van de pagina; een vast stuk of eigen bereik staat dan in de kop ("Filters · laatste
+    30 dagen"), want de periodebalk toont het niet als keuze. Tel het niet mee in actief. -#}
+{% macro filterbalk(actie, actief=0, wis_url=None, knop='Toon', label='Filters', auto=False, sortering=None, extra=None, periode=None) -%}
+<details class="filters" data-filters>
+  <summary class="filters__kop"><span class="filters__label">{{ label }}</span>{% if periode and not periode.kalender and not periode.is_alles %}<span class="filters__actief">· {{ periode.omschrijving }}</span>{% endif %}{% if actief %}<span class="filters__actief">· {{ actief }} actief</span>{% endif %}{% if sortering %}<span class="filters__sortering">· {{ sortering.label }}</span>{% endif %}</summary>
+  <div class="filters__paneel">
+    {%- if sortering %}<div class="filters__sorteren">{{ sorteerkeuze(sortering) }}</div>{% endif %}
+    {%- set fid = 'filterbalk-' ~ actie %}
+    <form class="filterbalk" id="{{ fid }}" method="get" action="{{ actie }}" role="search"{% if auto %} data-auto-verstuur{% endif %}>
+      {{ caller() }}
+    </form>
+    {#- 0.27.2: extra (eigen formulier) en de knoppen op één regel; de knop hoort via form= bij het filterformulier -#}
+    <div class="filters__voet">
+      {%- if extra %}<div class="filters__extra">{{ extra }}</div>{% endif %}
+      <div class="filterbalk__acties">{% if actief and wis_url %}<a class="knop knop--stil" href="{{ wis_url }}">Wis filters</a>{% endif %}
+        <button class="knop" type="submit" form="{{ fid }}">{{ knop }}</button></div>
+    </div>
+  </div>
+</details>
+{%- endmacro %}
+
+{#- kiezer: meer dan één waarde kiezen, met zoeken en chips (V3). Komt als ?naam=a&naam=b in de url.
+    opties  = [(waarde, tekst)] of [(waarde, tekst, klasse)]; met een klasse krijgt de keuze een stip, die de app
+              kleurt met --kiezer-stip (bijvoorbeeld de kleur van een persoon).
+    gekozen = lijst met gekozen waarden.
+    bron    = url met JSON-suggesties (["tekst", …] of [["waarde", "tekst"], …]) voor lange lijsten; app.js haalt
+              ze op bij de eerste focus.
+    vrij    = elke getypte waarde mag, ook als hij niet in de lijst staat.
+    Zonder script: vinkjes, en bij bron/vrij een tekstveld om er nog één toe te voegen.
+    Met {% call %} komt er iets onder het veld, zoals een keuze "minstens één / allemaal". -#}
+{#- kiezer: meer dan één waarde kiezen. opties = [(waarde, tekst[, klasse])]; bron = alle suggesties in één keer (JSON);
+    zoekbron = suggesties bij het typen ophalen (0.4.0, voor lange lijsten): GET zoekbron?q=…, plus de huidige waarden
+    van de velden in zoek_met (filtervolgorde). Antwoord: [[waarde, tekst], …] of [{waarde, tekst, meta}, …].
+    Gekozen waarden met een eigen tekst geef je mee in opties. -#}
+{% macro kiezer(naam, label, opties=[], gekozen=[], bron=None, vrij=False, plaatshouder='Zoek of kies…', hint=None, zoekbron=None, zoek_met=[]) -%}
+{%- set gekozen = gekozen | map('string') | list -%}
+{%- set waarden = opties | map(attribute=0) | map('string') | list -%}
+<fieldset class="kiezer" data-kiezer{% if bron %} data-bron="{{ bron }}"{% endif %}{% if zoekbron %} data-zoekbron="{{ zoekbron }}"{% if zoek_met %} data-zoek-met="{{ zoek_met | join(' ') }}"{% endif %}{% endif %}{% if vrij %} data-vrij{% endif %} data-plaatshouder="{{ plaatshouder }}">
+  <legend class="veld__label" id="l-{{ naam }}">{{ label }}</legend>
+  <div class="kiezer__vinkjes">
+    {%- for o in opties %}
+    <label class="kiezer__vinkje{% if o[2] %} {{ o[2] }}{% endif %}"><input type="checkbox" name="{{ naam }}" value="{{ o[0] }}"{% if o[0] | string in gekozen %} checked{% endif %}>{% if o[2] %}<span class="kiezer__stip" aria-hidden="true"></span>{% endif %}<span>{{ o[1] }}</span></label>
+    {%- endfor %}
+    {%- for w in gekozen if w not in waarden %}
+    <label class="kiezer__vinkje"><input type="checkbox" name="{{ naam }}" value="{{ w }}" checked><span>{{ w }}</span></label>
+    {%- endfor %}
+  </div>
+  {% if bron or vrij or zoekbron %}<input class="invoer kiezer__invoer" id="v-{{ naam }}" name="{{ naam }}" type="search" autocomplete="off"
+    placeholder="{{ plaatshouder }}" aria-label="{{ label }}: {{ 'nog een toevoegen' if gekozen else 'toevoegen' }}">{% endif %}
+  {% if hint %}<p class="veld__hint">{{ hint }}</p>{% endif %}
+  {% if caller %}<div class="kiezer__extra">{{ caller() }}</div>{% endif %}
+</fieldset>
+{%- endmacro %}
+
+{#- zoekbalk (0.4.0): zoeken met suggesties, bedoeld voor de kop. Breed: een zoekveld; smal: een loepknop die het veld
+    onder de kop opent. Zonder script: een gewoon GET-formulier naar actie (breed) of een link naar actie (smal).
+    bron = GET bron?q=… → [{tekst, url, meta?, soort?}, …]; een andere 'soort' begint een nieuwe groep in de lijst.
+    Toetsen: ↓/↑ door de suggesties, Enter opent de gekozen suggestie (of zoekt op de tekst), Esc sluit. -#}
+{% macro zoekbalk(actie, bron=None, naam='q', label='Zoeken', plaatshouder='Zoeken…', waarde='') -%}
+<div class="zoekbalk" data-zoekbalk{% if bron %} data-bron="{{ bron }}"{% endif %}>
+  <a class="zoekbalk__open" href="{{ actie }}" title="{{ label }}">{{ icoon('zoeken') }}<span class="onzichtbaar">{{ label }}</span></a>
+  <form class="zoekbalk__formulier" method="get" action="{{ actie }}" role="search">
+    <label class="onzichtbaar" for="zoekbalk-{{ naam }}">{{ label }}</label>
+    <span class="zoekbalk__vak">{{ icoon('zoeken') }}<input class="zoekbalk__invoer" id="zoekbalk-{{ naam }}" name="{{ naam }}" type="search"
+      value="{{ waarde }}" placeholder="{{ plaatshouder }}" autocomplete="off" enterkeyhint="search"></span>
+    <button class="zoekbalk__sluit" type="button" hidden>{{ icoon('kruis') }}<span class="onzichtbaar">Zoeken sluiten</span></button>
+  </form>
+</div>
+{%- endmacro %}
+
+{#- Ranglijst met sorteren (0.5.0). Markup (zie de stijlgids):
+      <div class="ranglijst">{{ sorteerkeuze(s) }}<div class="ranglijst__kop">…kolomkoppen…</div>
+        <ol class="ranglijst__lijst"><li class="ranglijst__rij">rang · naam (titel + sub) · extra · staaf · getal</li></ol></div>
+    Breed (container ≥ 640 px): een tabel met kolomkoppen; smal: een lijst met de keuze "Sorteren" erboven.
+    s = sortering_uit(...) uit app/sortering.py; links via url_met (alles in de url, werkt zonder script). -#}
+{#- staaf: liggend staafje, stap = 0, 5, …, 100 (procent van de grootste). Bijv. round(waarde / hoogste * 20) * 5. -#}
+{% macro staaf(stap) -%}
+<span class="staaf" aria-hidden="true"><span class="staaf__vul staaf--{{ stap }}"></span></span>
+{%- endmacro %}
+
+{#- Staaf in delen (0.26.0): wie hoeveel bijdroeg. delen: [{"breedte": 0–100 (deel van de hele baan), "klasse": css-klasse
+    voor de kleur (leeg = grijs), "naam": voor de schermlezer}]; samen is de lengte het totaal. SVG, want losse breedtes
+    kunnen niet met style="" (een test verbiedt dat). Achter elk deel een smalle naad, zodat buren te onderscheiden zijn. -#}
+{% macro staaf_delen(delen, label=None) -%}
+{%- set ns = namespace(x=0) -%}
+<svg class="staaf-delen" viewBox="0 0 100 8" preserveAspectRatio="none" {% if label %}role="img" aria-label="{{ label }}"{% else %}aria-hidden="true"{% endif %} focusable="false">
+  {%- for d in delen if d.breedte > 0 %}<rect class="staaf-delen__deel{% if d.klasse %} {{ d.klasse }}{% endif %}" x="{{ '%.2f' | format(ns.x) }}" y="0" width="{{ '%.2f' | format([d.breedte - (0.6 if not loop.last and d.breedte > 1.2 else 0), 0.3] | max) }}" height="8"><title>{{ d.naam }}</title></rect>{% set ns.x = ns.x + d.breedte %}{% endfor -%}
+</svg>
+{%- endmacro %}
+
+{#- Wiekaart (0.26.0): een knop (inhoud via caller) die een klein kaartje opent met per persoon een aantal, de grootste
+    eerst. Popover-API: tikken, Enter of spatie opent, Esc of ernaast tikken sluit; met een muis ook bij hover (na
+    150 ms, app.js). rijen: [{"naam", "aantal" (al opgemaakt), "url" (of None), "klasse" (kleur van het stipje)}].
+    knop=False: alleen het kaartje (0.26.2; de knop dan met wiekaart_knop). Het kaartje mag niet binnen iets staan dat
+    verborgen is (display: none), anders gaat het niet open. -#}
+{% macro wiekaart(id, titel, rijen, label=None, knop=True) -%}
+{%- if knop %}<button class="wiekaart__knop" type="button" popovertarget="{{ id }}" data-wiekaart aria-label="{{ label or titel }}">{{ caller() }}</button>{% endif %}
+<div class="wiekaart" id="{{ id }}" popover>
+  <p class="wiekaart__titel">{{ titel }}</p>
+  <ul class="wiekaart__lijst">
+    {%- for r in rijen %}
+    <li class="wiekaart__rij"><span class="wiekaart__stip{% if r.klasse %} {{ r.klasse }}{% endif %}" aria-hidden="true"></span>
+      <span class="wiekaart__naam">{% if r.url %}<a href="{{ r.url }}">{{ r.naam }}</a>{% else %}{{ r.naam }}{% endif %}</span>
+      <span class="wiekaart__aantal">{{ r.aantal }}</span></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endmacro %}
+
+{#- 0.26.2: losse knop voor een wiekaart, voor als het kaartje ergens anders staat (wiekaart(..., knop=False)) of er
+    meer knoppen zijn, bijvoorbeeld één voor de telefoon en één voor breed; het kaartje komt bij de zichtbare knop. -#}
+{% macro wiekaart_knop(id, label) -%}
+<button class="wiekaart__knop" type="button" popovertarget="{{ id }}" data-wiekaart aria-label="{{ label }}">{{ caller() }}</button>
+{%- endmacro %}
+
+{% macro sorteerkop(kolom, s, label=None) -%}
+{%- set k = s.kolommen[kolom] -%}
+<a class="sorteerkop{% if s.kolom == kolom %} is-actief{% endif %}" href="{{ url_met(**s.args(kolom)) }}">
+  <span>{{ label or k.label }}</span>{% if s.kolom == kolom %}{{ icoon('op' if s.richting == 'op' else 'neer', 'sorteerkop__pijl') }}<span class="onzichtbaar">, gesorteerd: {{ k.richting_label(s.richting) }}</span>{% endif %}</a>
+{%- endmacro %}
+
+{% macro sorteerkeuze(s) -%}
+<details class="sorteerkeuze" data-sorteerkeuze>
+  <summary class="sorteerkeuze__knop">{{ icoon('volgorde') }}<span>Sorteren: {{ s.label }}</span></summary>
+  <ul class="sorteerkeuze__lijst">
+    {%- for kolom, richting, label, gekozen in s.keuzes() %}
+    <li><a href="{{ url_met(**s.args(kolom, richting)) }}"{% if gekozen %} aria-current="true"{% endif %}>{{ label }}</a></li>
+    {%- endfor %}
+  </ul>
+</details>
+{%- endmacro %}
+
+{#- segment: een paar vaste keuzes als links (alles in de url). keuzes = [(waarde, tekst)]. -#}
+{#- Wie-rij (0.22.0; 0.36.0 nieuw gedrag): kiezen voor wie een pagina is. Elke chip is een link die de keuze in de url
+    zet (?naam=a&naam=b); werkt zonder script. Geen parameter = iedereen (alle chips aan).
+    0.36.0: bij iedereen zet een tik die ene persoon úit (de rest blijft aan); is daarna iedereen weer aan, of de
+    laatste uit, dan is het weer iedereen. "Iedereen" wisselt tussen iedereen en alleen jij (ik); zonder ik tussen
+    iedereen en niemand (?naam=- , de pagina toont dan "Kies wie je wilt zien"). Jij staat altijd vooraan, daarna de
+    vaste volgorde, stillen gedempt achteraan; gekozen mensen blijven op hun plek (geen aparte "Ik"-chip meer).
+      mensen: lijst van dicts {waarde, naam, klasse (optioneel, zet --wie-kleur), stil (optioneel: True of een title),
+      foto (optioneel, 0.23.0: url van een vierkant plaatje; aan bij een deel = foto + naam, anders alleen de foto)}
+      gekozen: lijst van waarden ('-' = niemand); ik: waarde van wie kijkt, of None.
+      endpoint (0.24.0): de chips gaan naar die pagina (met dezelfde parameters), bijv. van /persoon/anna naar het
+      overzicht met ?naam=anna&naam=bram. -#}
+{% macro wierij(naam, mensen, gekozen, ik=None, label='Voor wie', endpoint=None) -%}
+{%- set gekozen = gekozen | reject('equalto', '') | list -%}
+{%- set niemand = '-' in gekozen -%}
+{%- set alle = mensen | map(attribute='waarde') | list -%}
+{%- set gekozen = gekozen | select('in', alle) | list -%}
+{%- set iedereen = not gekozen and not niemand -%}
+{%- set ikke = mensen | selectattr('waarde', 'equalto', ik) | list if ik is not none else [] -%}
+{%- set rest = mensen | rejectattr('waarde', 'equalto', ik) | list -%}
+{%- set volgorde = ikke + (rest | rejectattr('stil') | list) + (rest | selectattr('stil') | list) -%}
+<nav class="wierij" aria-label="{{ label }}" data-wierij>
+  <a class="wierij__chip wierij__chip--alle" href="{{ url_met(endpoint, **{naam: ([ik] if ikke else ['-']) if iedereen else none}) }}" role="button" aria-pressed="{{ 'true' if iedereen else 'false' }}">Iedereen</a>
+  <span class="wierij__scheiding" aria-hidden="true"></span>
+  {%- for m in volgorde %}{% set aan = iedereen or m.waarde in gekozen %}
+  {%- if iedereen %}{% set nieuw = alle | reject('equalto', m.waarde) | list %}
+  {%- elif aan %}{% set nieuw = gekozen | reject('equalto', m.waarde) | list %}
+  {%- else %}{% set nieuw = alle | select('in', gekozen + [m.waarde]) | list %}{% endif %}
+  {%- if nieuw | length == alle | length %}{% set nieuw = [] %}{% endif %}
+  {%- set alleen_foto = m.foto and (iedereen or not aan) -%}
+         <a class="wierij__chip{% if m.klasse %} {{ m.klasse }}{% endif %}{% if m.stil %} wierij__chip--stil{% endif %}{% if alleen_foto %} wierij__chip--foto{% endif %}" href="{{ url_met(endpoint, **{naam: nieuw or none}) }}" role="button" aria-pressed="{{ 'true' if aan else 'false' }}"{% set titel = ([m.naam] if alleen_foto else []) + ([m.stil] if m.stil and m.stil is string else []) %}{% if titel %} title="{{ titel | join(' · ') }}"{% endif %}>
+           {%- if m.foto %}<img class="wierij__foto" src="{{ m.foto }}" alt="" width="28" height="28" loading="lazy">{% else %}<span class="wierij__stip" aria-hidden="true"></span>{% endif -%}
+           {%- if alleen_foto %}<span class="onzichtbaar">{{ m.naam }}</span>{% else %}{{ m.naam }}{% endif %}</a>
+  {%- endfor %}
+</nav>
+{%- endmacro %}
+
+{% macro segment(label, naam, keuzes, gekozen) -%}
+<nav class="segment" aria-label="{{ label }}">
+  {%- for waarde, tekst in keuzes %}<a href="{{ url_met(**{naam: waarde}) }}"{% if waarde == gekozen %} aria-current="true"{% endif %}>{{ tekst }}</a>{% endfor -%}
+</nav>
+{%- endmacro %}
+
+{#- Bekijk ook (0.16.0): één regel onderaan een blok met hooguit twee verwijzingen naar elders, in plaats van een rij
+    losse tekstlinks in een zin. links: [(tekst, url)]; meer dan twee worden niet getoond (kies de twee meest gebruikte).
+    Elke link heeft een tikvlak van 44 px. -#}
+{% macro bekijk_ook(links, label='Bekijk ook') -%}
+{%- if links %}<p class="bekijk-ook"><span class="bekijk-ook__label">{{ label }}</span>
+  {%- for tekst, url in links[:2] %} <a class="bekijk-ook__link" href="{{ url }}">{{ tekst }}{{ icoon('verder') }}</a>{% endfor -%}
+</p>{% endif -%}
+{%- endmacro %}
+
+{#- Tabbladen (0.15.0): een lange pagina in delen, elk deel een eigen url (?deel=…), gewoon links zonder script.
+    Een segment kiest een filter op wat je ziet; een tabblad kiest wélk deel van de pagina je ziet.
+    keuzes: [(waarde, tekst)]; standaard: de waarde zonder parameter in de url. Op de telefoon scrollt de rij opzij. -#}
+{% macro tabbladen(label, naam, keuzes, gekozen, standaard=None) -%}
+<nav class="tabbladen" aria-label="{{ label }}">
+  {%- for waarde, tekst in keuzes %}<a class="tabbladen__tab" href="{{ url_met(**{naam: none if waarde == standaard else waarde}) }}"{% if waarde == gekozen %} aria-current="page"{% endif %}>{{ tekst }}</a>{% endfor -%}
+</nav>
+{%- endmacro %}
+
+{#- Periodekeuze (0.6.0): vaste periodes als segment, plus "Anders…" met een kalenderjaar of een eigen van–tot.
+    p = periode_uit(...) uit app/periode.py. Vaste periodes mogen een kort label hebben voor de telefoon:
+    {"7": ("7 dagen", 7, "7 d")}. Esc sluit het paneel. id: voorvoegsel als er twee op een pagina staan. -#}
+{% macro periodekeuze(p, label='Periode', id='pk') -%}
+{%- if p.fout %}{{ melding(p.fout, 'fout') }}{% endif %}
+{#- 0.14.0: "Anders…" is het laatste vakje ín de keuze (op de telefoon alleen het kalendertje), geen eigen regel. -#}
+<div class="periodekeuze">
+  <nav class="segment periodekeuze__vast" aria-label="{{ label }}">
+    {%- for sleutel, tekst, args, gekozen in p.keuzes() %}{% set kort = p.vaste[sleutel][2] if p.vaste[sleutel] | length > 2 else none %}<a href="{{ url_met(**args) }}"{% if gekozen %} aria-current="true"{% endif %}>{% if kort %}<span class="segment__lang">{{ tekst }}</span><span class="segment__kort" aria-hidden="true">{{ kort }}</span>{% else %}{{ tekst }}{% endif %}</a>{% endfor -%}
+  </nav>
+  <details class="periodekeuze__anders" data-periodekeuze{% if p.fout %} open{% endif %}>
+    <summary class="periodekeuze__knop"{% if not p.is_vast %} aria-current="true"{% endif %}>{{ icoon('kalender') }}<span{% if p.is_vast %} class="periodekeuze__anders-tekst"{% endif %}>{{ 'Anders…' if p.is_vast else p.label }}</span></summary>
+    <div class="periodekeuze__paneel">
+      <form class="periodekeuze__vorm" method="get" action="{{ request.path }}">
+        {%- for k, v in url_velden('periode', 'van', 'tot') %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+        <div class="veld">
+          <label class="veld__label" for="{{ id }}-jaar">Kalenderjaar</label>
+          <select class="invoer invoer--keuze" id="{{ id }}-jaar" name="periode">
+            {%- for j in p.jaren %}<option{% if p.sleutel == j | string %} selected{% endif %}>{{ j }}</option>{% endfor -%}
+          </select>
+        </div>
+        <button class="knop" type="submit">Toon jaar</button>
+      </form>
+      <form class="periodekeuze__vorm" method="get" action="{{ request.path }}">
+        {%- for k, v in url_velden('periode', 'van', 'tot') %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endfor %}
+        <input type="hidden" name="periode" value="eigen">
+        <div class="veld">
+          <label class="veld__label" for="{{ id }}-van">Van</label>
+          <input class="invoer" id="{{ id }}-van" name="van" type="date" value="{{ p.van }}" min="{{ p.jaren[-1] }}-01-01" max="{{ p.jaren[0] }}-12-31">
+        </div>
+        <div class="veld">
+          <label class="veld__label" for="{{ id }}-tot">Tot en met</label>
+          <input class="invoer" id="{{ id }}-tot" name="tot" type="date" value="{{ p.tot }}" min="{{ p.jaren[-1] }}-01-01" max="{{ p.jaren[0] }}-12-31">
+        </div>
+        <button class="knop" type="submit">Toon bereik</button>
+      </form>
+    </div>
+  </details>
+</div>
+{%- endmacro %}
+
+{#- Periodebalk (0.37.0, besluit 28): Dag · Week · Maand · Jaar · Alles, met ← naam → en "Vandaag/Deze week/…"
+    eronder. p = periode_uit(...) uit app/periode.py. Staat er een vast stuk of een eigen bereik aan (filterpaneel,
+    veld Periode), dan is in de balk niets gekozen en zijn ← → uitgeschakeld. Wisselen van soort blijft bij de dag
+    waar je was. niveau: de kop van de naam (2 onder een paginakop).
+    0.38.0: de regel met de naam staat er altijd, ook bij Alles en een vast stuk, met uitgeschakelde pijlen: de balk
+    is dan op elke pagina even hoog en wat eronder staat verspringt niet. sinds: eerste datum met gegevens (JJJJ-MM-DD),
+    voor de onderregel bij Alles. -#}
+{% macro periodebalk(p, label='Periode', niveau=2, sinds=None) -%}
+{%- if p.fout %}{{ melding(p.fout, 'fout') }}{% endif %}
+{%- set b = p.balk() %}
+<div class="periodebalk">
+  <nav class="segment periodebalk__soort" aria-label="{{ label }}">
+    {%- for sleutel, tekst, gekozen in b.keuzes %}<a href="{{ url_met(**p.naar(sleutel)) }}"{% if gekozen %} aria-current="true"{% endif %}>{{ tekst }}</a>{% endfor -%}
+  </nav>
+  {%- if p.kalender %}
+  {{ bladeren(p.kalender.naam, p.kalender.bereik ~ (' · loopt nog' if p.kalender.lopend() else ''),
+      vorige=(url_met(**p.naar(b.vorige.sleutel)), b.vorige.naam) if b.vorige else none,
+      volgende=(url_met(**p.naar(b.volgende.sleutel)), b.volgende.naam) if b.volgende else none,
+      nu=(url_met(**p.naar(b.nu[0].sleutel)), b.nu[1]) if b.nu else none, niveau=niveau) }}
+  {%- elif p.is_alles %}
+  {{ bladeren('Alles', ('sinds ' ~ sinds) if sinds else 'sinds het begin', niveau=niveau) }}
+  {%- else %}
+  {{ bladeren(p.omschrijving[:1] | upper ~ p.omschrijving[1:], (p.begin.strftime('%Y-%m-%d') ~ ' t/m vandaag') if p.is_vast and p.begin else 'eigen bereik', niveau=niveau) }}
+  {%- endif %}
+</div>
+{%- endmacro %}
+
+{#- Weergavebalk (0.38.0, besluit 28 stap 3): onder de drie balken (wie-rij, periodebalk, Filters) de weergaven van één
+    geheel, als tabbladen; rechts de ?-knop van Hoe werkt dit? (de pagina heeft dan geen paginakop). Zet zelf bovenaan
+    het blok een <h1 class="onzichtbaar"> met de naam van de weergave. keuzes: [(sleutel, tekst, url)]; gekozen: sleutel.
+    Op de telefoon schuift de rij, met de gekozen weergave in beeld. -#}
+{% macro weergavebalk(keuzes, gekozen, label='Weergave') -%}
+<div class="weergavebalk">
+  <nav class="tabbladen weergavebalk__tabs" aria-label="{{ label }}">
+    {%- for sleutel, tekst, url in keuzes %}<a class="tabbladen__tab" href="{{ url }}"{% if sleutel == gekozen %} aria-current="page"{% endif %}>{{ tekst }}</a>{% endfor -%}
+  </nav>
+  {{ uitleg_knop() }}
+</div>
+{{ uitleg_blok() }}
+{%- endmacro %}
+
+{#- Veld Periode (0.37.0, besluit 28) voor in het filterpaneel: de kalenderperiode uit de balk, de vaste stukken
+    ("Laatste 30 dagen"), Eigen bereik (van–tot) en Ga naar een jaar of maand. Van–tot en Ga naar verschijnen alleen
+    als ze gekozen zijn (CSS :has; zonder :has staan ze er altijd). Lege velden gaan niet mee in de url (app.js). -#}
+{% macro periodeveld(p, id='pv') -%}
+{%- set eigen = p.soort == 'eigen' or (p.fout and (p.van or p.tot)) %}
+<div class="periodeveld">
+  <div class="veld">
+    <label class="veld__label" for="{{ id }}">Periode</label>
+    <select class="invoer invoer--keuze" id="{{ id }}" name="periode">
+      {%- if p.kalender %}<option value="{{ p.sleutel }}" selected>{{ p.kalender.naam[:1] | upper }}{{ p.kalender.naam[1:] }}</option>{% endif %}
+      {%- for k, v in p.vaste.items() %}<option value="{{ k }}"{% if p.is_vast and p.sleutel == k and not eigen %} selected{% endif %}>{{ ('Laatste ' ~ v[0]) if v[1] else v[0] }}</option>{% endfor %}
+      <option value="eigen"{% if eigen %} selected{% endif %}>Eigen bereik…</option>
+      <option value="naar">Ga naar jaar of maand…</option>
+    </select>
+  </div>
+  <div class="filterbalk__rij periodeveld__eigen">
+    <div class="veld">
+      <label class="veld__label" for="{{ id }}-van">Van</label>
+      <input class="invoer" id="{{ id }}-van" name="van" type="date" value="{{ p.van }}" min="{{ p.jaren[-1] }}-01-01" max="{{ p.jaren[0] }}-12-31" data-weg-als-leeg>
+    </div>
+    <div class="veld">
+      <label class="veld__label" for="{{ id }}-tot">Tot en met</label>
+      <input class="invoer" id="{{ id }}-tot" name="tot" type="date" value="{{ p.tot }}" min="{{ p.jaren[-1] }}-01-01" max="{{ p.jaren[0] }}-12-31" data-weg-als-leeg>
+    </div>
+  </div>
+  <div class="filterbalk__rij periodeveld__naar">
+    <div class="veld">
+      <label class="veld__label" for="{{ id }}-jaar">Jaar</label>
+      <select class="invoer invoer--keuze" id="{{ id }}-jaar" name="naar_jaar" data-weg-als-leeg>
+        <option value="">Kies…</option>
+        {%- for j in p.jaren %}<option>{{ j }}</option>{% endfor -%}
+      </select>
+    </div>
+    <div class="veld">
+      <label class="veld__label" for="{{ id }}-maand">Maand</label>
+      <select class="invoer invoer--keuze" id="{{ id }}-maand" name="naar_maand" data-weg-als-leeg>
+        <option value="">Hele jaar</option>
+        {%- for m in ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'] %}<option value="{{ '%02d' | format(loop.index) }}">{{ m }}</option>{% endfor -%}
+      </select>
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
+{#- Veld uit (0.37.0, besluit 28): een veld dat op deze pagina niets doet, staat grijs en is niet te bedienen, zodat
+    het filterpaneel overal dezelfde velden op dezelfde plek heeft. Zonder tekst op het scherm; een schermlezer hoort
+    "geldt hier niet". De waarden blijven in de url (verborgen velden: een uitgeschakeld veld wordt niet verstuurd).
+    namen: de url-parameters van het veld. uit=False: gewoon het veld.
+        {% call veld_uit(['tag', 'tag_modus'], uit=not tags_tellen) %}{{ kiezer('tag', …) }}{% endcall %} -#}
+{% macro veld_uit(namen, uit=True) -%}
+{%- if uit -%}
+{%- for n in namen %}{% for v in request.args.getlist(n) if v %}<input type="hidden" name="{{ n }}" value="{{ v }}">{% endfor %}{% endfor %}
+<fieldset class="veld--uit" disabled>
+  <legend class="onzichtbaar">Geldt hier niet:</legend>
+  {{ caller() }}
+</fieldset>
+{%- else -%}
+{{ caller() }}
+{%- endif -%}
+{%- endmacro %}
+
+{#- Statistiekkaart (0.7.0): label, groot getal, toelichting, optioneel een verschil en een link.
+    Zet ze in <div class="statkaarten">: op breed naast elkaar, op de telefoon twee per rij; breed=True vult op de
+    telefoon de hele rij. waarde komt al opgemaakt binnen (bijv. met een filter voor duizendtallen).
+    verschil: geheel getal in procenten (+12, -3, 0) of None; ten_opzichte: waarmee vergeleken ("1–17 oktober").
+    Pijl en kleur zijn neutraal: meer is niet per se beter. Schermlezers horen "12 % meer dan …". -#}
+{#- 0.20.0: verschilregel op één regel. vs = korte vorm ("vorige maand"), dan staat er "▲ 25 % vs vorige maand" en
+    de precieze vergelijking (ten_opzichte) in de title. Zonder vs: "t.o.v. <ten_opzichte>" zoals voorheen. Boven
+    999 % geen percentage maar "×20". -#}
+{% macro statkaart(label, waarde, sub=None, verschil=None, ten_opzichte=None, url=None, breed=False, vs=None, doel=None, doel_gehaald=False, doel_uitleg=None) -%}
+{%- set tag = 'a' if url else 'div' -%}
+<{{ tag }} class="statkaart{% if url %} statkaart--link{% endif %}{% if breed %} statkaart--breed{% endif %}"{% if url %} href="{{ url }}"{% endif %}>
+  <span class="statkaart__label">{{ label }}</span>
+  <span class="statkaart__waarde">{{ waarde }}</span>
+  {%- if sub %}<span class="statkaart__sub">{{ sub }}</span>{% endif %}
+  {%- if verschil is not none %}
+  {%- set keer = ((verschil + 100) / 100) | round | int if verschil > 999 else none -%}
+  <span class="statkaart__verschil"{% if vs and ten_opzichte %} title="t.o.v. {{ ten_opzichte }}"{% endif %}><span aria-hidden="true">{{ '▲' if verschil > 0 else ('▼' if verschil < 0 else '=') }} {% if keer %}×{{ keer }}{% else %}{{ verschil | abs }} %{% endif %}</span><span class="onzichtbaar">{% if verschil == 0 %}evenveel als{% elif keer %}{{ keer }} keer zoveel als{% else %}{{ verschil | abs }} % {{ 'meer' if verschil > 0 else 'minder' }} dan{% endif %}</span>{% if vs %} <span aria-hidden="true">vs</span> {{ vs }}{% elif ten_opzichte %} <span aria-hidden="true">t.o.v.</span> {{ ten_opzichte }}{% endif %}</span>
+  {%- endif %}
+  {#- 0.33.0: doelregel onder het verschil ("nog 381 · 43 per dag"; gehaald: ✓). doel_uitleg komt in de title -#}
+  {%- if doel %}
+  <span class="statkaart__doel"{% if doel_uitleg %} title="{{ doel_uitleg }}"{% endif %}>{% if doel_gehaald %}<span aria-hidden="true">✓</span><span class="onzichtbaar">doel gehaald:</span> {% endif %}{{ doel }}</span>
+  {%- endif %}
+</{{ tag }}>
+{%- endmacro %}
+
+{#- Detailkop (0.8.0): kop van een detailpagina (een artiest, een spullenlijst, een hond). Beeld of initialen,
+    titel (h1), ondertitel, chips, een externe link en een tekst die uitklapt ("Meer lezen").
+      chips: lijst van teksten of (tekst, url); tekst: lijst van alinea's (gewone tekst, geen html);
+      kort: hoeveel alinea's meteen zichtbaar zijn (de rest klapt uit). Acties: {% call detailkop(...) %}knoppen{% endcall %}.
+    Een extern beeld laadt lui en zonder referrer. -#}
+{% macro detailkop(titel, sub=None, beeld=None, initialen=None, chips=[], link=None, link_tekst=None, tekst=[], kort=1) -%}
+<header class="detailkop">
+  <div class="detailkop__beeld">
+    {#- initialen altijd eronder: laadt een extern beeld niet, dan blijven die zichtbaar -#}
+    <span class="detailkop__initialen" aria-hidden="true">{{ initialen or titel[:2] }}</span>
+    {%- if beeld %}<img src="{{ beeld }}" alt="" width="112" height="112" loading="lazy" referrerpolicy="no-referrer" decoding="async">{% endif -%}
+  </div>
+  <div class="detailkop__hoofd">
+    <div class="paginakop__titelrij"><h1 class="detailkop__titel">{{ titel }}</h1>{{ uitleg_knop() }}</div>
+    {%- if sub %}<p class="detailkop__sub">{{ sub }}</p>{% endif %}
+    {%- if chips %}
+    <ul class="detailkop__chips" aria-label="Kenmerken">
+      {%- for c in chips %}<li>{% if c is string %}<span class="chip">{{ c }}</span>{% else %}<a class="chip chip--link" href="{{ c[1] }}">{{ c[0] }}</a>{% endif %}</li>{% endfor -%}
+    </ul>
+    {%- endif %}
+    {%- if link or caller %}
+    <div class="detailkop__acties">
+      {%- if link %}<a class="detailkop__link" href="{{ link }}" rel="noopener noreferrer">{{ icoon('link') }}<span>{{ link_tekst or link }}</span></a>{% endif %}
+      {%- if caller %}{{ caller() }}{% endif %}
+    </div>
+    {%- endif %}
+  </div>
+  {%- if tekst %}
+  <div class="detailkop__tekst">
+    {%- for a in tekst[:kort] %}<p>{{ a }}</p>{% endfor %}
+    {%- if tekst | length > kort %}
+    <details class="detailkop__meer">
+      <summary>Meer lezen</summary>
+      {%- for a in tekst[kort:] %}<p>{{ a }}</p>{% endfor %}
+    </details>
+    {%- endif %}
+  </div>
+  {%- endif %}
+</header>
+{{ uitleg_blok() }}
+{%- endmacro %}
+
+{#- keuzeknoppen: één keuze uit een paar, als rij knoppen (radio's, dus pijltjestoetsen werken). -#}
+{% macro keuzeknoppen(naam, label, opties, gekozen=None) -%}
+<fieldset class="keuzeknoppen">
+  <legend class="veld__label">{{ label }}</legend>
+  <div class="keuzeknoppen__rij">
+    {%- for waarde, tekst in opties %}
+    <label class="keuzeknoppen__knop"><input type="radio" name="{{ naam }}" value="{{ waarde }}"{% if waarde == gekozen or (gekozen is none and loop.first) %} checked{% endif %}><span>{{ tekst }}</span></label>
+    {%- endfor %}
+  </div>
+</fieldset>
+{%- endmacro %}
+
+{#- Grafiek (0.10.0, besluit 19): staaf- of lijngrafiek als SVG zonder JavaScript. g komt uit app/grafiek.py
+    (grafiek.staven of grafiek.lijnen). Het vlak rekt mee met de breedte; tekst staat in HTML eromheen en blijft
+    scherp. Muis: een title per vak. Toetsenbord en schermlezer: "Als tabel" met dezelfde cijfers. -#}
+{% macro _legenda_item(r) -%}
+<li{% if r.uit %} class="grafiek__legenda--uit"{% endif %}>
+  {%- if r.url %}<a class="grafiek__aanuit" href="{{ r.url }}"><span class="grafiek__kleur {{ r.klasse }}" aria-hidden="true"></span>{{ r.naam }}<span class="onzichtbaar"> ({{ 'uit, tik om te tonen' if r.uit else 'aan, tik om te verbergen' }})</span></a>
+  {%- else %}<span class="grafiek__kleur {{ r.klasse }}" aria-hidden="true"></span>{{ r.naam }}{% endif %}</li>
+{%- endmacro %}
+
+{% macro grafiek(g) -%}
+<figure class="grafiek{% if g.klasse %} {{ g.klasse }}{% endif %}">
+  <div class="grafiek__vlak">
+    <div class="grafiek__y" aria-hidden="true">{% for t in g.y %}<span>{{ t.tekst }}</span>{% endfor %}</div>
+    <svg class="grafiek__svg" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="{{ g.samenvatting }}">
+      {%- for t in g.y %}<line class="grafiek__raster" x1="0" x2="100" y1="{{ t.y }}" y2="{{ t.y }}" vector-effect="non-scaling-stroke"/>{% endfor %}
+      {%- if g.soort == 'staven' %}
+      {%- for s in g.staven %}{% if s.url %}<a class="grafiek__link" href="{{ s.url }}" tabindex="-1">{% endif %}<g class="grafiek__vak"><title>{{ s.title }}</title><rect class="grafiek__vakvlak" x="{{ s.vak_x }}" y="0" width="{{ s.vak_b }}" height="100"/>{% if s.h %}<rect class="grafiek__staaf" x="{{ s.x }}" y="{{ s.y }}" width="{{ s.b }}" height="{{ s.h }}"/>{% endif %}</g>{% if s.url %}</a>{% endif %}{% endfor %}
+      {%- else %}
+      {%- for r in g.reeksen %}{% for stuk in r.stukken %}<polyline class="grafiek__lijn {{ r.klasse }}" points="{{ stuk }}" vector-effect="non-scaling-stroke"/>{% endfor %}{% endfor %}
+      {%- for v in g.vakken %}{% if v.url %}<a class="grafiek__link" href="{{ v.url }}" tabindex="-1">{% endif %}<g class="grafiek__vak"><title>{{ v.title }}</title><rect class="grafiek__vakvlak" x="{{ v.x }}" y="0" width="{{ v.b }}" height="100"/></g>{% if v.url %}</a>{% endif %}{% endfor %}
+      {%- endif %}
+    </svg>
+    <div class="grafiek__x" aria-hidden="true">{% for x in g.x %}<span class="{% if not x.breed %}grafiek__label--leeg{% elif not x.smal %}grafiek__label--breed{% endif %}">{% if x.breed %}{{ x.tekst }}{% endif %}</span>{% endfor %}</div>
+  </div>
+  {%- if g.soort == 'lijnen' and (g.legenda | length > 1 or g.legenda | selectattr('url') | list) %}
+  {#- 0.19.0: reeksen die uit staan en aan te zetten zijn, staan achter "+N anderen" (geen rij doorgestreepte namen). -#}
+  {%- set anderen = g.legenda | selectattr('uit') | selectattr('url') | list %}
+  <ul class="grafiek__legenda">
+    {%- for r in g.legenda if r not in anderen %}{{ _legenda_item(r) }}{% endfor -%}
+  </ul>
+  {%- if anderen %}
+  <details class="grafiek__anderen">
+    <summary>+{{ anderen | length }} {{ 'andere' if anderen | length == 1 else 'anderen' }}</summary>
+    <ul class="grafiek__legenda">{% for r in anderen %}{{ _legenda_item(r) }}{% endfor %}</ul>
+  </details>
+  {%- endif %}
+  {%- endif %}
+  <details class="grafiek__tabel">
+    <summary>Als tabel</summary>
+    <div class="tabel-wrap"><table class="tabel">
+      <caption class="onzichtbaar">{{ g.titel }}</caption>
+      <thead><tr><th scope="col"></th>{% for k in g.kolommen %}<th scope="col" class="getal">{{ k }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for label, waarden in g.tabel %}{% set url = g.tabel_urls[loop.index0] if g.tabel_urls else None %}<tr><th scope="row">{% if url %}<a href="{{ url }}">{{ label }}</a>{% else %}{{ label }}{% endif %}</th>{% for w in waarden %}<td class="getal">{{ w }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</figure>
+{%- endmacro %}
+
+{#- Bladeren (0.11.0): ← naam → voor iets met een volgorde in de tijd (een dag, week, maand, jaar). Server-links,
+    geen JavaScript. vorige/volgende: (url, naam) of None (dan een uitgeschakelde pijl, bijv. niet verder dan vandaag);
+    nu: (url, label) zoals ('/dag/2026-11-18', 'Vandaag'), alleen meegeven als je niet al op "nu" staat.
+    niveau: kopniveau van de naam (1 = de titel van de pagina). -#}
+{% macro bladeren(naam, sub=None, vorige=None, volgende=None, nu=None, niveau=1) -%}
+<div class="bladeren" data-blijf>
+  {%- if vorige %}<a class="bladeren__pijl" href="{{ vorige[0] }}" rel="prev">{{ icoon('terug') }}<span class="onzichtbaar">Vorige: {{ vorige[1] }}</span></a>
+  {%- else %}<span class="bladeren__pijl bladeren__pijl--uit" aria-hidden="true">{{ icoon('terug') }}</span>{% endif %}
+  <div class="bladeren__midden">
+    {#- 0.20.0: als paginatitel (niveau 1) met de ?-knop van Hoe werkt dit? ernaast -#}
+    <div class="bladeren__titelrij"><h{{ niveau }} class="bladeren__naam">{{ naam }}</h{{ niveau }}>{% if niveau == 1 %}{{ uitleg_knop() }}{% endif %}</div>
+    {%- if sub or nu %}<span class="bladeren__sub">{% if sub %}{{ sub }}{% endif %}{% if nu %}{% if sub %} · {% endif %}<a href="{{ nu[0] }}">{{ nu[1] }}</a>{% endif %}</span>{% endif %}
+  </div>
+  {%- if volgende %}<a class="bladeren__pijl" href="{{ volgende[0] }}" rel="next">{{ icoon('verder') }}<span class="onzichtbaar">Volgende: {{ volgende[1] }}</span></a>
+  {%- else %}<span class="bladeren__pijl bladeren__pijl--uit" aria-hidden="true">{{ icoon('verder') }}</span>{% endif %}
+</div>
+{% if niveau == 1 %}{{ uitleg_blok() }}{% endif %}
+{%- endmacro %}
+
+{#- meerkeuze (0.34.0): dropdown met vinkjes, voor meer waarden in weinig ruimte (genres, landen, talen).
+    Naast de kiezer: de kiezer toont chips en past bij filters en korte lijsten; meerkeuze is dicht één compacte
+    regel ("Familierelaties, Rouw +2") en open een zoekveld met een lijst vinkjes.
+    opties: (waarde, tekst[, klasse[, meta[, groep]]]). klasse 'markering' = met een stip (bijv. "door jou uitgevinkt");
+    meta = kleine tekst achter de optie (herkomst, aantal); groep = kopje (opties per groep na elkaar).
+    Doorgeven zoals de kiezer: naam=a&naam=b. bron, zoekbron, zoek_met en vrij werken als bij de kiezer.
+    Het script verandert niets aan wat er verstuurd wordt: de vinkjes blijven de bron. Na elke wijziging een 'change'
+    op het fieldset. Zonder script: een fieldset met vinkjes. -#}
+{% macro meerkeuze(naam, label, opties=[], gekozen=[], bron=None, vrij=False, plaatshouder='Kies…', hint=None, zoekbron=None, zoek_met=[], id=None) -%}
+{%- set mid = id or ('m-' ~ naam) -%}
+{%- set gekozen = gekozen | map('string') | list -%}
+{%- set waarden = opties | map(attribute=0) | map('string') | list -%}
+{%- set ns = namespace(groep=None) -%}
+<fieldset class="meerkeuze" id="{{ mid }}" data-meerkeuze{% if bron %} data-bron="{{ bron }}"{% endif %}{% if zoekbron %} data-zoekbron="{{ zoekbron }}"{% if zoek_met %} data-zoek-met="{{ zoek_met | join(' ') }}"{% endif %}{% endif %}{% if vrij %} data-vrij{% endif %} data-plaatshouder="{{ plaatshouder }}">
+  <legend class="veld__label" id="{{ mid }}-label">{{ label }}</legend>
+  <div class="meerkeuze__vinkjes">
+    {%- for o in opties %}
+    {%- set groep = o[4] if o | length > 4 else None %}
+    {%- if groep and groep != ns.groep %}{% set ns.groep = groep %}
+    <p class="meerkeuze__groep">{{ groep }}</p>
+    {%- endif %}
+    <label class="meerkeuze__vinkje{% if o | length > 2 and o[2] %} {{ o[2] }}{% endif %}"{% if groep %} data-groep="{{ groep }}"{% endif %}><input type="checkbox" name="{{ naam }}" value="{{ o[0] }}"{% if o[0] | string in gekozen %} checked{% endif %}><span class="meerkeuze__tekst">{{ o[1] }}</span>{% if o | length > 3 and o[3] %}<span class="meerkeuze__meta">{{ o[3] }}</span>{% endif %}</label>
+    {%- endfor %}
+    {%- for w in gekozen if w not in waarden %}
+    <label class="meerkeuze__vinkje"><input type="checkbox" name="{{ naam }}" value="{{ w }}" checked><span class="meerkeuze__tekst">{{ w }}</span></label>
+    {%- endfor %}
+  </div>
+  {% if vrij %}<input class="invoer meerkeuze__nieuw" name="{{ naam }}" type="text" autocomplete="off" placeholder="Nieuw: typ en verstuur" aria-label="{{ label }}: nieuw">{% endif %}
+  {% if hint %}<p class="veld__hint">{{ hint }}</p>{% endif %}
+</fieldset>
+{%- endmacro %}
+
+{#- bewerkveld (0.34.0): veld met potlood. Drie standen: rust (label, waarde, potlood), bewerken (invoer met
+    Opslaan/Annuleren; Enter = opslaan, Esc = annuleren, bij een tekstvak Ctrl/Cmd+Enter), aangepast (stip en
+    "Terug naar voorstel", als terug_actie gegeven is).
+    soort: tekst | tekstvak | getal | datum (JJJJ-MM-DD) | keuze (opties = [(waarde, tekst)]); met {% call %} of
+    invoer= (kant-en-klare HTML, Markup) een eigen invoer, bijvoorbeeld een meerkeuze (geef dan tonen= mee: de tekst in rust).
+    actie: POST-route. Die antwoordt met bewerkt(...) uit app/bewerken.py: met script JSON (geen herladen), zonder
+    script een redirect terug naar #id. De invoer heet 'waarde' (of naam=). Zonder script opent het potlood het veld
+    via ?bewerk=<id>. -#}
+{% macro bewerkveld(id, label, waarde, actie, soort='tekst', opties=[], herkomst=None, aangepast=False, voorstel=None, terug_actie=None, tonen=None, leeg='—', naam='waarde', hint=None, invoer=None) -%}
+{%- set bezig = request.args.get('bewerk') == id -%}
+<div class="bewerkveld{% if aangepast %} bewerkveld--aangepast{% endif %}" id="{{ id }}" data-bewerkveld>
+  <div class="bewerkveld__kop">
+    {%- if aangepast %}<span class="bewerkveld__stip" aria-hidden="true"></span>{% endif -%}
+    <span class="bewerkveld__label" id="{{ id }}-label">{{ label }}</span>
+    {%- if aangepast %}<span class="onzichtbaar"> (aangepast)</span>{% endif -%}
+    {%- if herkomst %}<span class="bewerkveld__herkomst">{{ herkomst }}</span>{% endif -%}
+  </div>
+  <div class="bewerkveld__rust"{% if bezig %} hidden{% endif %}>
+    <span class="bewerkveld__waarde{% if soort == 'tekstvak' %} bewerkveld__waarde--lang{% endif %}">
+      {%- if tonen is not none and tonen != '' %}{{ tonen }}
+      {%- elif waarde is none or waarde == '' or waarde == [] %}<span class="bewerkveld__leeg">{{ leeg }}</span>
+      {%- elif soort == 'keuze' %}{% for w, t in opties if w | string == waarde | string %}{{ t }}{% else %}{{ waarde }}{% endfor %}
+      {%- else %}{{ waarde }}{% endif -%}
+    </span>
+    <a class="bewerkveld__potlood" href="{{ bewerk_url(id) }}#{{ id }}" data-bewerk>{{ icoon('pen') }}<span class="onzichtbaar">{{ label }} bewerken</span></a>
+  </div>
+  {%- if aangepast and terug_actie %}
+  <form class="bewerkveld__terug" method="post" action="{{ terug_actie }}"{% if bezig %} hidden{% endif %}>{{ csrf() }}<input type="hidden" name="terug" value="{{ bewerk_url(none) }}">
+    <button class="bewerkveld__terugknop" type="submit">Terug naar voorstel{% if voorstel is not none and voorstel != '' %} ({{ voorstel }}){% endif %}</button></form>
+  {%- endif %}
+  <form class="bewerkveld__vorm" method="post" action="{{ actie }}"{% if not bezig %} hidden{% endif %}>
+    {{- csrf() }}<input type="hidden" name="terug" value="{{ bewerk_url(none) }}">
+    {%- if caller %}{{ caller() }}
+    {%- elif invoer %}{{ invoer }}
+    {%- elif soort == 'tekstvak' %}<textarea class="invoer invoer--tekst" name="{{ naam }}" rows="5" aria-labelledby="{{ id }}-label">{{ waarde if waarde is not none else '' }}</textarea>
+    {%- elif soort == 'keuze' %}<select class="invoer invoer--keuze" name="{{ naam }}" aria-labelledby="{{ id }}-label">{% for w, t in opties %}<option value="{{ w }}"{% if w | string == waarde | string %} selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+    {%- else %}<input class="invoer{% if soort in ('getal', 'datum') %} bewerkveld__kort{% endif %}" name="{{ naam }}" type="text" autocomplete="off" aria-labelledby="{{ id }}-label"
+      {%- if soort == 'getal' %} inputmode="numeric" pattern="-?[0-9]+"{% elif soort == 'datum' %} inputmode="numeric" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" placeholder="JJJJ-MM-DD"{% endif %} value="{{ waarde if waarde is not none else '' }}">
+    {%- endif %}
+    {% if hint %}<p class="veld__hint">{{ hint }}</p>{% endif %}
+    <p class="bewerkveld__fout" role="alert" hidden></p>
+    <div class="bewerkveld__acties">
+      <button class="knop knop--klein" type="submit">Opslaan</button>
+      <a class="knop knop--klein knop--stil" href="{{ bewerk_url(none) }}#{{ id }}" data-annuleer>Annuleren</a>
+      <span class="bewerkveld__toets">{{ 'Ctrl+Enter' if soort == 'tekstvak' else 'Enter' }} = opslaan · Esc = annuleren</span>
+    </div>
+  </form>
+</div>
+{%- endmacro %}
+
+{#- tabblokken (0.34.0): delen van één pagina die er allemaal al staan. Groot scherm (≥ 720 px): een tabbalk
+    (pijltjes, Home/End; de actieve tab in de url als #id). Smal: uitklapblokken onder elkaar, met een korte
+    samenvatting in de kop. Zonder script: alle blokken open onder elkaar.
+    Naast tabbladen (0.15.0): die zijn links en laden een ander deel van de server; tabblokken wisselen zonder herladen.
+    blokken: [(id, titel[, teller[, samenvatting]])]. De inhoud komt uit {% call(blok) tabblokken(...) %}, één keer per
+    blok aangeroepen met het id. -#}
+{% macro tabblokken(label, blokken) -%}
+<div class="tabblokken" data-tabblokken>
+  <div class="tabblokken__balk" role="tablist" aria-label="{{ label }}" hidden>
+    {%- for b in blokken %}
+    <button class="tabblokken__tab" type="button" role="tab" id="tab-{{ b[0] }}" aria-controls="{{ b[0] }}-inhoud" aria-selected="false" tabindex="-1">{{ b[1] }}{% if b | length > 2 and b[2] %}<span class="tabblokken__teller">{{ b[2] }}</span>{% endif %}</button>
+    {%- endfor %}
+  </div>
+  {%- for b in blokken %}
+  <details class="tabblokken__blok uitklap kaart" id="{{ b[0] }}" open>
+    <summary class="uitklap__kop tabblokken__kop"><span class="tabblokken__titel">{{ b[1] }}</span>{% if b | length > 2 and b[2] %}<span class="tabblokken__teller">{{ b[2] }}</span>{% endif %}{% if b | length > 3 and b[3] %}<span class="tabblokken__samenvatting">{{ b[3] }}</span>{% endif %}</summary>
+    <div class="tabblokken__inhoud kaart__inhoud" id="{{ b[0] }}-inhoud" aria-labelledby="tab-{{ b[0] }}">{{ caller(b[0]) }}</div>
+  </details>
+  {%- endfor %}
+</div>
+{%- endmacro %}

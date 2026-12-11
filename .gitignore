@@ -1,0 +1,10 @@
+# Geheimen en data nooit in git (besluit U2)
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+geheim.sleutel
+__pycache__/
+.pytest_cache/
+.venv/

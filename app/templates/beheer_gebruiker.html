@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop, keuze, chip, melding, terug with context %}
+{% block titel %}{{ gb.naam }}{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('beheer.gebruikers_lijst'), 'Gebruikers') }}
+{{ paginakop(gb.naam, gb.inlognaam) }}
+{% if not gb.actief %}{{ melding('Dit account is geblokkeerd. Deze persoon kan niet inloggen.', 'let-op') }}{% endif %}
+<div class="stapel">
+  <form class="formulier kaart kaart__inhoud" method="post">
+    {{ csrf() }}
+    <div class="veld"><label class="veld__label" for="v-naam">Naam</label><input class="invoer" id="v-naam" name="naam" value="{{ gb.naam }}" required></div>
+    {{ keuze('rol', 'Rol', rolkeuzes, gb.rol) }}
+    <div class="formulier__acties"><button class="knop knop--hoofd" type="submit" name="actie" value="opslaan">Opslaan</button></div>
+  </form>
+
+  <section class="sectie">
+    <h2 class="sectie__titel">Inloggen</h2>
+    <div class="kaart"><ul class="lijst">
+      <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{{ 'Wachtwoord ingesteld' if gb.wachtwoord_hash else 'Nog geen wachtwoord' }}</p>
+        <p class="regel__meta">{% if link_tot %}Er staat een link open tot {{ link_tot | mooi(True) }}{% elif gb.laatst_ingelogd %}Laatst ingelogd {{ gb.laatst_ingelogd | mooi(True) }}{% else %}Nog nooit ingelogd{% endif %}</p></div>
+        {% if gb.actief %}<form class="regel__acties" method="post">{{ csrf() }}<button class="knop knop--klein" type="submit" name="actie" value="link">{{ 'Herstellink maken' if gb.wachtwoord_hash else 'Nieuwe link' }}</button></form>{% endif %}</li>
+      <li class="regel"><div class="regel__hoofd"><p class="regel__titel">Overal uitloggen</p><p class="regel__meta">Bijvoorbeeld als een telefoon kwijt is</p></div>
+        <form class="regel__acties" method="post">{{ csrf() }}<button class="knop knop--klein" type="submit" name="actie" value="overal_uit">Uitloggen</button></form></li>
+      {% if gb.id != ik.id %}
+      <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{{ 'Weer toelaten' if not gb.actief else 'Blokkeren' }}</p><p class="regel__meta">{{ 'Deze persoon kan dan weer inloggen' if not gb.actief else 'Kan niet meer inloggen; alles wat diegene deed blijft staan' }}</p></div>
+        <form class="regel__acties" method="post">{{ csrf() }}{% if gb.actief %}<button class="knop knop--klein knop--gevaar" type="submit" name="actie" value="blokkeer">Blokkeren</button>{% else %}<button class="knop knop--klein" type="submit" name="actie" value="toelaten">Toelaten</button>{% endif %}</form></li>
+      {% endif %}
+    </ul></div>
+  </section>
+</div>
+{% endblock %}

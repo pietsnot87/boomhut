@@ -1,0 +1,29 @@
+{#- Onderdelen van de hut (Boomhut): het blaadje als plaatje en Wie woont er?. -#}
+
+{% macro blaadje(sleutel, letter='', groot=False) -%}
+<span class="blaadje blaadje--{{ sleutel }}{% if groot %} blaadje--groot{% endif %}" aria-hidden="true">
+  <svg class="blaadje__vorm" viewBox="0 0 24 24"><path d="M12 1C20 6 22 15 12 23C2 15 4 6 12 1Z"/></svg>
+  {% if letter %}<span class="blaadje__letter">{{ letter }}</span>{% endif %}
+</span>
+{%- endmacro %}
+
+{% macro bewonersveld(bewoners) -%}
+<ul class="bewoners__veld" data-bewoners-veld>
+  {% for b in bewoners %}
+  <li class="bewoner bewoner--d{{ b.draai }}">{{ blaadje(b.blaadje, b.letter) }}<span class="bewoner__naam">{{ b.naam }}</span></li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{#- De dialoog op het startscherm. De uil is een link naar /bewoners; met script opent hij deze dialoog. -#}
+{% macro bewonersdialoog(bewoners) -%}
+<dialog class="bewoners" id="bewoners" aria-labelledby="bewoners-titel" data-bewoners>
+  <div class="bewoners__kop">
+    <h2 class="bewoners__titel" id="bewoners-titel">Wie woont er in de boomhut?</h2>
+    <button class="bewoners__sluit" type="button" data-bewoners-sluit aria-label="Sluiten"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <p class="bewoners__tekst">{{ bewoners | length }} {{ 'bewoner' if bewoners | length == 1 else 'bewoners' }}. Elk blaadje is iemand met een eigen gebruikersnaam en plaatje.</p>
+  {{ bewonersveld(bewoners) }}
+  <button class="bewoners__hussel" type="button" data-bewoners-hussel>Husselen</button>
+</dialog>
+{%- endmacro %}

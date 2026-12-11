@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block titel %}Link werkt niet{% endblock %}
+{% block pagina_klasse %}pagina--smal{% endblock %}
+{% block inhoud %}
+<h1>Deze link werkt niet meer</h1>
+<p>De link is al gebruikt, is verlopen (na 7 dagen) of is vervangen door een nieuwere. Vraag de beheerder om een nieuwe link.</p>
+<p><a class="knop" href="{{ url_for('auth.inloggen') }}">Naar inloggen</a></p>
+{% endblock %}

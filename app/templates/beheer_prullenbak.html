@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop, leeg, chip, terug with context %}
+{% block titel %}Prullenbak{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('beheer.overzicht'), 'Beheer') }}
+{{ paginakop('Prullenbak') }}
+{% if inhoud %}
+<div class="kaart"><ul class="lijst">
+  {% for d in inhoud %}
+  <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{{ d.titel }}</p>
+    <p class="regel__meta">{{ chip(d.soort_naam) }} {{ d.verwijderd | mooi(True) }}{% if d.door %} · door {{ d.door }}{% endif %}</p></div>
+    <form class="regel__acties" method="post">{{ csrf() }}<input type="hidden" name="soort" value="{{ d.soort }}"><input type="hidden" name="id" value="{{ d.id }}"><button class="knop knop--klein" type="submit">Terugzetten</button></form></li>
+  {% endfor %}
+</ul></div>
+{% else %}{{ leeg('De prullenbak is leeg') }}{% endif %}
+{% endblock %}
+{% block uitleg %}<p>Wat iemand verwijdert, komt hier terecht en kan terug. Niets verdwijnt dus per ongeluk.</p>{% endblock %}

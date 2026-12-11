@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import icoon, paginakop, chip, terug with context %}
+{% block titel %}Gebruikers{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('beheer.overzicht'), 'Beheer') }}
+{% call paginakop('Gebruikers', lijst|length ~ (' account' if lijst|length == 1 else ' accounts')) %}<a class="knop knop--hoofd" href="{{ url_for('beheer.gebruiker_nieuw') }}">{{ icoon('plus') }} Nieuw account</a>{% endcall %}
+{% if nieuwe_link %}
+<div class="kaart kaart__inhoud linkkaart">
+  <p class="regel__titel">{{ 'Herstellink' if nieuwe_link.herstel else 'Uitnodigingslink' }} voor {{ nieuwe_link.naam }}</p>
+  <p class="gedempt klein">Stuur deze link zelf, bijvoorbeeld via WhatsApp. Hij werkt één keer en 7 dagen lang. Je ziet hem alleen nu.</p>
+  <div class="linkkaart__rij"><input class="invoer" id="v-link" value="{{ nieuwe_link.url }}" readonly aria-label="Link"><button class="knop" type="button" data-kopieer="#v-link">{{ icoon('kopie') }} Kopieer</button></div>
+</div>
+{% endif %}
+<div class="kaart"><ul class="lijst">
+  {% for gb in lijst %}
+  <li><a class="regel regel--link{% if not gb.actief %} regel--gedempt{% endif %}" href="{{ url_for('beheer.gebruiker', gid=gb.id) }}">
+    <span class="kopmenu__rondje" aria-hidden="true">{{ gb.naam | initialen }}</span>
+    <span class="regel__hoofd"><span class="regel__titel">{{ gb.naam }}{% if gb.id == ik.id %} <span class="gedempt">(jij)</span>{% endif %}</span>
+      <span class="regel__meta">{{ gb.inlognaam }}
+        {% if not gb.actief %}{{ chip('geblokkeerd', 'gevaar') }}
+        {% elif not gb.wachtwoord_hash %}{{ chip('link verstuurd' if links[gb.id] else 'link verlopen', 'let-op') }}
+        {% elif gb.laatst_ingelogd %}· laatst {{ gb.laatst_ingelogd | mooi }}{% endif %}</span></span>
+    {{ chip(ROL_NAAM.get(gb.rol, gb.rol), 'info' if gb.rol != 'lid' else '') }}</a></li>
+  {% endfor %}
+</ul></div>
+{% endblock %}
+{% block uitleg %}<p>Een nieuw account krijgt geen wachtwoord maar een link. Die stuur je zelf. Accounts verwijder je nooit; je blokkeert ze, en dan kunnen ze er niet meer in. Wachtwoord vergeten? Open het account en maak een nieuwe link.</p>{% endblock %}

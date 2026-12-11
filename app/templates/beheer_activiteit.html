@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import paginakop, leeg, terug with context %}
+{% block titel %}Activiteitenlog{% endblock %}
+{% block inhoud %}
+{{ terug(url_for('beheer.overzicht'), 'Beheer') }}
+{{ paginakop('Activiteitenlog', 'De laatste 200 acties') }}
+{% if regels %}
+<div class="kaart"><ul class="lijst">
+  {% for r in regels %}
+  {% set waarschuwing = r.actie.startswith('inloggen') %}
+  <li class="regel"><div class="regel__hoofd">
+    <p class="regel__titel">{% if r.link %}<a href="{{ r.link }}">{{ r.actie | capitalize }}</a>{% else %}{{ r.actie | capitalize }}{% endif %}
+      {% if r.details.titel %}<span class="gedempt">· {{ r.details.titel }}</span>{% endif %}
+      {% if r.details.naam %}<span class="gedempt">· {{ r.details.naam }}</span>{% endif %}
+      {% if r.details.inlognaam %}<span class="gedempt">· {{ r.details.inlognaam }}</span>{% endif %}</p>
+    <p class="regel__meta">{{ r.wanneer | mooi(True) }} · {{ r.wie or ('onbekend' if waarschuwing else 'systeem') }}{% if waarschuwing %} <span class="chip chip--let-op">let op</span>{% endif %}</p>
+  </div></li>
+  {% endfor %}
+</ul></div>
+{% else %}{{ leeg('Nog niets gebeurd') }}{% endif %}
+{% endblock %}
+{% block uitleg %}<p>Hier zie je wie wat deed. Mislukte inlogpogingen staan er ook, met "let op". Klik op een actie om naar het ding te gaan, zolang het nog bestaat.</p>{% endblock %}

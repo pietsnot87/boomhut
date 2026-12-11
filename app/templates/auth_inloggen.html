@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, melding with context %}
+{% block titel %}Inloggen{% endblock %}
+{% block pagina_klasse %}pagina--smal{% endblock %}
+{% block inhoud %}
+<h1>Inloggen</h1>
+{% if leeg and gedeeld %}
+{{ melding('Er is nog geen wachtwoord. Maak het met het beheerscript: python -m app.beheer gedeelde-login', 'let-op') }}
+{% elif leeg %}
+{{ melding('Er is nog geen account. Maak eerst een beheerder met het beheerscript: python -m app.beheer beheerder-maken "Naam" inlognaam', 'let-op') }}
+{% endif %}
+{% if fout %}{{ melding(fout, 'fout') }}{% endif %}
+<form class="formulier" method="post">
+  {{ csrf() }}
+  {% if gedeeld %}
+  <input type="hidden" name="inlognaam" value="gedeeld" autocomplete="username">
+  {% else %}
+  <div class="veld">
+    <label class="veld__label" for="v-inlognaam">Inlognaam</label>
+    <input class="invoer" id="v-inlognaam" name="inlognaam" value="{{ inlognaam }}" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+  </div>
+  {% endif %}
+  <div class="veld">
+    <label class="veld__label" for="v-wachtwoord">{{ 'Wachtwoord van ' ~ APP_NAAM if gedeeld else 'Wachtwoord' }}</label>
+    <input class="invoer" id="v-wachtwoord" name="wachtwoord" type="password" autocomplete="current-password" required{% if gedeeld %} autofocus{% endif %}>
+  </div>
+  <div class="formulier__acties"><button class="knop knop--hoofd knop--breed" type="submit">Inloggen</button></div>
+</form>
+<p class="gedempt klein">{{ 'Wachtwoord vergeten? Maak een nieuwe link met het beheerscript.' if gedeeld else 'Wachtwoord vergeten? Vraag de beheerder om een nieuwe link.' }}</p>
+{% endblock %}

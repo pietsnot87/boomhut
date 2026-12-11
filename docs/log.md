@@ -1,0 +1,17 @@
+# Boomhut — log
+
+Nieuwste bovenaan. De sessies van vóór de repo staan in het claude.ai-project Boomhut (archief).
+
+## 2026-12-11 — repo en stap 1: de boom draait
+- Besloten: alle basis-kandidaten gaan naar henk-basis (basis eerst); eerst alleen ons gezin (Henk ouder, Gijs kind);
+  direct op server-bob, niet eerst op de NAS; Gijs logt voorlopig in met een wachtwoord dat Henk één keer intypt (1A);
+  voorlopig alleen thuis bereikbaar via http://192.168.2.8:8087 (2A).
+- Repo `boomhut` gestart vanaf Henk Basis 0.38.0. Voorbeeldonderdeel weg (migratie 007 gooit de tabel weg), rollen
+  Kind < Volwassene < Ouder, accentkleur schorsbruin.
+- Startscherm: de schets omgezet met `scripts/maak_boom.py` (158 klassen, 8 templates: breed/smal × 4 seizoenen).
+  Seizoen volgt de kalender. Houten menu uit de schets weggelaten (de basis heeft al een menu).
+- Wie woont er? als dialoog (uil) en pagina; Mijn blaadje (gebruikersnaam + kleur).
+- Beheerscript: `account-maken`. Opdrachten `op-bob-zetten.md` en `bijwerken.md`.
+- Tests: 250 groen (tests van het voorbeeldonderdeel, de prullenbak en versies vervangen of weg; er is nog niets om
+  te verwijderen of te versioneren). Schermafbeeldingen 390/1100, licht/donker, alle seizoenen en de dialoog: geen
+  zijwaarts schuiven, geen scriptfouten.
