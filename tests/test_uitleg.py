@@ -28,8 +28,8 @@ def test_geen_uitleg_geen_knop(app):
 
 
 def test_kop_telefoon_en_meer(client):
-    html = client.get("/meer").get_data(as_text=True)
-    assert html.count('class="kopmenu kopmenu--breed"') == 2           # Over en Beheer: niet op de telefoon
+    assert client.get("/beheer/").get_data(as_text=True).count('class="kopmenu kopmenu--breed"') == 2   # Boomhut: alleen in het beheer
+    html = client.get("/meer").get_data(as_text=True)           # Over en Beheer: niet op de telefoon
     assert html.index(">Uitloggen<", html.index("<main")) > html.index(">Stijlgids<", html.index("<main"))
     css = open("app/static/stijl.css", encoding="utf-8").read()
     assert ".kopmenu--breed { display: none; }" in css.split("@media (max-width: 759px) {")[1].split("}")[0] + "}"

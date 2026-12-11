@@ -58,15 +58,15 @@ def test_sw_alleen_met_vinkje(tmp_path, anoniem):
 
 
 def test_nieuws_stip(app, client, maak):
-    assert "kopmenu__stip" not in client.get("/").get_data(as_text=True)
+    assert "hut__stip" not in client.get("/").get_data(as_text=True)
     client.post("/nieuw", data={"titel": "Iets nieuws", "tekst": "uitleg"})
     gid = maak("Laura", "laura")
     laura = app.test_client(); inloggen(laura, "laura")
-    assert "kopmenu__stip" not in laura.get("/").get_data(as_text=True)   # nieuw account: oud nieuws telt niet
+    assert "hut__stip" not in laura.get("/").get_data(as_text=True)   # nieuw account: oud nieuws telt niet
     client.post("/nieuw", data={"titel": "Nog iets"})
-    assert "kopmenu__stip" in laura.get("/").get_data(as_text=True)
+    assert "hut__stip" in laura.get("/").get_data(as_text=True)
     laura.get("/nieuw")
-    assert "kopmenu__stip" not in laura.get("/").get_data(as_text=True)
+    assert "hut__stip" not in laura.get("/").get_data(as_text=True)
 
 
 def test_lid_kan_geen_nieuws_schrijven(lid):

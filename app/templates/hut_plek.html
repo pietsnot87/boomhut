@@ -1,8 +1,7 @@
 {% extends "base.html" %}
-{% from "_onderdelen.html" import paginakop, terug, leeg with context %}
+{% from "_onderdelen.html" import paginakop, leeg with context %}
 {% block titel %}{{ titel }}{% endblock %}
 {% block inhoud %}
-{{ terug(url_for('main.start'), 'Naar de boom') }}
 {{ paginakop(titel) }}
 {{ leeg('Hier wordt nog aan gebouwd', tekst) }}
 {% endblock %}

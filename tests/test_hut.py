@@ -113,3 +113,18 @@ def test_beheerscript_account_maken(tmp_path, monkeypatch, capsys):
     uit = capsys.readouterr().out
     assert "Kind gijs gemaakt" in uit and "/welkom/" in uit
     assert beheer.main(["account-maken", "Iemand", "iemand", "koning"]) == 1
+
+
+def test_geen_menu_in_de_boom(kind, client):
+    """Boomhut: geen kop en geen onderbalk voor bewoners; alles zit in de tekening (besloten 2026-12-11)."""
+    h = kind.get("/").get_data(as_text=True)
+    assert 'class="kop"' not in h and 'class="onderbalk"' not in h and 'class="hutkop"' not in h
+    assert h.count('class="boom__ik"') == 2 and 'href="/meer"' in h                     # je eigen blaadje
+    assert "Hoe werkt dit?" not in h
+    for url in ("/bewoners", "/blaadje", "/plek/spelen", "/meer", "/nieuw", "/account"):
+        h = kind.get(url).get_data(as_text=True)
+        assert 'class="hutkop"' in h and "Naar de boom" in h, url
+        assert 'class="kop"' not in h and 'class="onderbalk"' not in h, url
+    h = client.get("/beheer/").get_data(as_text=True)                                    # ouders: beheer zoals altijd
+    assert 'class="kop"' in h and 'class="onderbalk"' in h and 'class="hutkop"' not in h
+    assert ">Activiteitenlog<" in client.get("/meer").get_data(as_text=True)

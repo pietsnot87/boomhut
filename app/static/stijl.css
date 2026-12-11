@@ -911,6 +911,27 @@ details.kaart { margin-bottom: var(--ruimte-4); }
   .pagina--boom { padding: var(--ruimte-4) var(--ruimte-4) var(--ruimte-6); }
   .boom--breed { border-radius: var(--hoek-groot); }
 }
+.pagina--hut { padding-bottom: var(--ruimte-7); }
+.boom__doek { position: relative; }
+.boom__ik { position: absolute; z-index: 8; display: block; width: 64px; height: 64px; }
+.boom--breed .boom__ik { left: 1018px; top: 14px; }
+.boom--smal .boom__ik { left: 316px; top: 8px; }
+.boom__ik .blaadje { width: 64px; height: 64px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); transition: transform var(--duur-snel); }
+@media (hover: hover) { .boom__ik:hover .blaadje { transform: rotate(-8deg) scale(1.06); } }
+.hut__stip { position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border-radius: var(--hoek-rond);
+  background: #d6332a; border: 2px solid #fffdf7; }
+/* Het plankje boven de andere pagina's: hout zoals in de schets, gelijk in licht en donker */
+.hutkop { position: sticky; top: 0; z-index: var(--laag-onderbalk); display: flex; align-items: center; justify-content: space-between;
+  gap: var(--ruimte-3); min-height: 64px; padding: calc(6px + env(safe-area-inset-top)) var(--ruimte-3) 6px;
+  background: linear-gradient(180deg, #7a5530, #64421f); border-bottom: 3px solid #4e3318; box-shadow: 0 3px 0 rgba(0, 0, 0, .15); }
+.hutkop__terug { display: inline-flex; align-items: center; gap: var(--ruimte-2); min-height: var(--tikvlak); padding: 0 var(--ruimte-3);
+  border-radius: var(--hoek); color: #fff7e8; font: 800 18px/1 "Nunito", system-ui, sans-serif; text-decoration: none; }
+.hutkop__terug::before { content: "←"; font-size: 20px; }
+.hutkop__boom { width: 28px; height: 28px; }
+.hutkop__ik { position: relative; display: block; flex: none; }
+.hutkop__ik .blaadje { width: 52px; height: 52px; }
+.hutkop a:focus-visible { outline: 3px solid #fff7e8; outline-offset: 2px; }
+@media (hover: hover) { .hutkop__terug:hover { background: rgba(255, 255, 255, .12); } }
 .boom a:focus-visible { outline: 4px solid #1d4f8c; outline-offset: 2px; border-radius: var(--hoek); }
 
 .blaadje { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none; }
@@ -1396,7 +1417,7 @@ details.kaart { margin-bottom: var(--ruimte-4); }
 .boom .bs128{position: absolute; left: 318px; top: 10px; overflow: visible}
 .boom .bs129{position: absolute; left: 0; top: 1042px; width: 390px; margin: 0; text-align: center; font-size: 13px; font-weight: 700}
 .boom .bs130{position: relative; width: 390px; height: 1170px; overflow: hidden; background: #e3eff6; font-family: Nunito, system-ui, sans-serif; color: #3b2a1a}
-.boom .bs131{position: absolute; left: 296px; top: 6px; overflow: visible}
+.boom .bs131{position: absolute; left: 232px; top: 6px; overflow: visible}
 .boom .bs132{position: absolute; left: -40px; top: 90px; width: 470px; height: 300px; border-radius: 50%; background-color: #a9cc66}
 .boom .bs133{position: absolute; left: -60px; top: 330px; width: 300px; height: 280px; border-radius: 50%; background-color: #88b44e}
 .boom .bs134{position: absolute; left: 170px; top: 360px; width: 280px; height: 270px; border-radius: 50%; background-color: #6f9c40}

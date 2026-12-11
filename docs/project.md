@@ -24,7 +24,7 @@ ook opa/oma en andere gezinnen moeten er iets aan hebben.
 Staat er (stap 1, versie 0.1.0):
 - **De boom** als startscherm, met de seizoenen van de kalender (maart–mei lente, juni–aug zomer, sep–nov herfst,
   dec–feb winter; `?seizoen=` om een ander te bekijken). Klikbare plekken: hut, brievenbus, schommel, vogelhuisje of
-  voerplank, uil.
+  voerplank, uil, en je eigen blaadje rechtsboven.
 - **Wie woont er?** (de uil): dialoog met alle bewoners als blaadjes, elke keer gehusseld; ook als pagina `/bewoners`.
 - **Mijn blaadje**: gebruikersnaam (3–20 tekens, a–z, 0–9, _; uniek) en kleur van het blaadje.
 - Hut, brievenbus, schommel en vogelhuisje openen nu een pagina "Hier wordt nog aan gebouwd".
@@ -63,8 +63,13 @@ Zie `todo.md`, Basis-onderdelen.
   aanpassen, bron opnieuw exporteren en het script draaien. De kleuren van boom en blaadjes zijn die van het plaatje en
   blijven gelijk in licht en donker. Een script schaalt de boom naar de schermbreedte (max. 1,25×); onder 760 px de
   smalle, daarboven de brede.
-- Het houten menu onderin de schets is weggelaten: de basis heeft al een menu (kop op de laptop, onderbalk op de
-  telefoon).
+- **Geen menu** (besloten 2026-12-11, het is voor kinderen): alles zit in de tekening. Op de boom geen kop en geen
+  onderbalk, ook niet het houten menu uit de schets. Wat in het menu zat, staat nu in de tekening: Wie woont er? is
+  de uil; je **eigen blaadje rechtsboven** (rode stip bij nieuws) opent je plekje (`/meer`) met Mijn blaadje, Wat is
+  er nieuw, Over, Uitloggen en voor ouders het beheer. Andere pagina's krijgen een houten **plankje** met "Naar de
+  boom" en je blaadje (`hutkop` in `_hut.html`, `hutstijl` in `base.html`). Alleen de beheerpagina's houden de kop en
+  de onderbalk van de basis. Geen "Hoe werkt dit?" op de boom.
+- In de smalle schets staat de zon (zomer) iets naar links (232 i.p.v. 296 px), zodat je blaadje er niet overheen valt.
 - Letters van de boom: Nunito en Gochi Hand, zelf gehost. Accentkleur van de app: schorsbruin `#6E4824` (donker
   `#E3B47E`).
 - Stijl: simpele game-look met echte fototexturen uit eigen foto's (schors, beukenblad, maagdenpalm, sneeuw).

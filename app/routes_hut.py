@@ -21,6 +21,16 @@ PLEKKEN = {
 }
 
 
+@bp.app_context_processor
+def mijn_blaadje():
+    """Je eigen blaadje rechtsboven in de boom en op het plankje: de weg naar Mijn blaadje, nieuws en uitloggen."""
+    ik = g.get("ik")
+    if not ik:
+        return {"mijn": None}
+    naam = boom.naam_van(ik)
+    return {"mijn": {"blaadje": boom.blaadje_van(ik), "letter": naam[:1].upper(), "naam": naam}}
+
+
 @bp.get("/bewoners")
 def bewoners():
     return render_template("hut_bewoners.html", bewoners=boom.bewoners(), BLAADJES=boom.BLAADJES)

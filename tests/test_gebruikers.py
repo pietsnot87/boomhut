@@ -113,7 +113,8 @@ def test_lid_ziet_geen_beheer(lid):
     assert lid.get("/beheer/").status_code == 404
     assert lid.get("/beheer/gebruikers").status_code == 404
     tekst = lid.get("/").get_data(as_text=True)
-    assert "menu-beheer" not in tekst and "menu-account" in tekst
+    assert "menu-beheer" not in tekst and 'href="/meer"' in tekst          # Boomhut: je eigen blaadje
+    assert ">Gebruikers<" not in lid.get("/meer").get_data(as_text=True)
 
 
 def test_beheerder_maakt_account_en_ziet_link_een_keer(client):

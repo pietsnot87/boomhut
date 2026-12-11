@@ -34,6 +34,12 @@
 {% set op_account = ep == 'auth.account' %}
 {% set toevoeg_url = url_for('main.start') %}{# Boomhut: + Toevoegen staat uit (vinkje) #}
 
+{#- Boomhut: geen menu voor de bewoners; alles zit in de tekening. Op de boom zelf geen kop; op andere pagina's een
+    plankje met "Naar de boom" en je eigen blaadje. Alleen het beheer (voor ouders) houdt de kop en de onderbalk. -#}
+{% set hutstijl = ik and not ep.startswith('beheer.') %}
+{% if hutstijl %}
+{% if not op_start %}{% from "_hut.html" import hutkop with context %}{{ hutkop() }}{% endif %}
+{% else %}
 <header class="kop">
   <div class="kop__binnen">
     <a class="kop__titel" href="{{ url_for('main.start') }}"{% if op_start %} aria-current="page"{% endif %}>
@@ -94,8 +100,9 @@
     {% endif %}
   </div>
 </header>
+{% endif %}
 
-<main class="pagina {% block pagina_klasse %}{% endblock %}" id="inhoud" tabindex="-1">
+<main class="pagina{% if hutstijl %} pagina--hut{% endif %} {% block pagina_klasse %}{% endblock %}" id="inhoud" tabindex="-1">
   {% with berichten = get_flashed_messages(with_categories=true) %}
     {% for soort, bericht in berichten if soort == 'fout' %}<p class="melding melding--fout" role="alert">{{ bericht }}</p>{% endfor %}
     {% set toasts = berichten | selectattr(0, 'equalto', 'gelukt') | list %}
@@ -116,7 +123,7 @@
   {{ inhoud_html }}
 </main>
 
-{% if ik %}
+{% if ik and not hutstijl %}
 <nav class="onderbalk" aria-label="Menu">
   <a href="{{ url_for('main.start') }}"{% if op_start %} aria-current="page"{% endif %}>{{ icoon('huis') }}<span>Boom</span></a>
   <a href="{{ url_for('hut.bewoners') }}"{% if op_bewoners %} aria-current="page"{% endif %}>{{ icoon('mensen') }}<span>Wie woont er?</span></a>

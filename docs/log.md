@@ -11,7 +11,10 @@ Nieuwste bovenaan. De sessies van vóór de repo staan in het claude.ai-project 
 - Startscherm: de schets omgezet met `scripts/maak_boom.py` (158 klassen, 8 templates: breed/smal × 4 seizoenen).
   Seizoen volgt de kalender. Houten menu uit de schets weggelaten (de basis heeft al een menu).
 - Wie woont er? als dialoog (uil) en pagina; Mijn blaadje (gebruikersnaam + kleur).
+- Henk: geen menu, alles in de tekening (het is voor kinderen). Kop en onderbalk weg voor bewoners; eigen blaadje
+  rechtsboven in de boom als ingang naar Mijn blaadje, nieuws en uitloggen; houten plankje "Naar de boom" op de andere
+  pagina's; beheer houdt het gewone menu.
 - Beheerscript: `account-maken`. Opdrachten `op-bob-zetten.md` en `bijwerken.md`.
-- Tests: 250 groen (tests van het voorbeeldonderdeel, de prullenbak en versies vervangen of weg; er is nog niets om
+- Tests: 251 groen (tests van het voorbeeldonderdeel, de prullenbak en versies vervangen of weg; er is nog niets om
   te verwijderen of te versioneren). Schermafbeeldingen 390/1100, licht/donker, alle seizoenen en de dialoog: geen
   zijwaarts schuiven, geen scriptfouten.
