@@ -3,8 +3,8 @@
 Stand: 2026-12-11. Alleen open punten.
 
 ## Nu
-- Op bob zetten: Henk start Claude Code op bob met `docs/opdrachten/op-bob-zetten.md`. (hoog)
-- Gijs inloggen op zijn laptop met de link uit de opdracht (Henk typt het wachtwoord één keer). (hoog)
+- Henk en Gijs inloggen met de links (gemaakt 2026-12-12, 7 dagen geldig; daarna nieuwe met `app.beheer link`). (hoog)
+- Stap 2: Henk kiest de letters bij de schets "Inloggen met plaatjes" in het canvas. (hoog)
 
 ## Stap 2 — plaatjescode (eerst in de basis, dan overnemen) (hoog)
 - In henk-basis: inlogsoort per account (wachtwoord/plaatjescode), raster van 9–12 plaatjes, rem (5 fout = dicht tot
@@ -35,7 +35,8 @@ Stand: 2026-12-11. Alleen open punten.
 
 ## Overig
 - Vinkjes bevestigen: + Toevoegen (nu uit), versiegeschiedenis (uit), offline (uit). (middel)
-- Poort 8087 op bob in de poorttabel van de skill malusnas-thuisnetwerk. (laag)
+- Poort 8087 op bob in de poorttabel van de skill malusnas-thuisnetwerk (in `~/.claude/CLAUDE.md` en
+  `~/docker/CLAUDE.md` op bob zet Claude Code hem zelf). (laag)
 - Betekenis van het hunebed in de app bepalen. (laag)
 - Eigen bloesemfoto maken in april voor de lentekruin. (laag)
 - Op de mailbox staat "Boomhut" als naambordje in de schets; meenemen bij de definitieve naam. (laag)
