@@ -3,8 +3,6 @@
 Stand: 2026-12-13. Alleen open punten.
 
 ## Nu
-- Gijs omzetten: Beheer › Gebruikers › Gijs › Inloggen met: Plaatjescode, Wie keurt goed: Henk › Opslaan; dan "Nieuwe
-  link" en die op Gijs' laptop openen; Gijs kiest zijn plaatjes met Henk erbij. (hoog)
 - Daarna een paar dagen proberen: loopt Gijs ergens vast, is het goedkeuren elke dag te veel gedoe? (middel)
 
 ## Volgende stap: 3 — foto's en prikbord
