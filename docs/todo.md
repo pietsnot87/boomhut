@@ -5,6 +5,11 @@ Stand: 2026-12-13. Alleen open punten.
 ## Nu
 - Gijs omzetten: Beheer › Gebruikers › Gijs › Inloggen met: Plaatjescode, Wie keurt goed: Henk › Opslaan; dan "Nieuwe
   link" en die op Gijs' laptop openen; Gijs kiest zijn plaatjes met Henk erbij. (hoog)
+- Daarna een paar dagen proberen: loopt Gijs ergens vast, is het goedkeuren elke dag te veel gedoe? (middel)
+
+## Volgende stap: 3 — foto's en prikbord
+Zie hieronder. Eerst de basis-onderdelen (fotoblok, afgeschermde uitgifte, beoordelen), dan een schets van het
+prikbord.
 
 ## Stap 2 — plaatjescode: nog over (laag)
 - Uitleg met de uil bij een fout ("na 5 keer op slot") zoals in de schets; nu een gewone zin.
@@ -32,6 +37,8 @@ Stand: 2026-12-13. Alleen open punten.
 
 ## Overig
 - Vinkjes bevestigen: + Toevoegen (nu uit), versiegeschiedenis (uit), offline (uit). (middel)
+- Skill henk-apps bijwerken: besluit 29 (alles wat kan naar de basis; inloggen met plaatjes), vinkje `PLAATJESCODE`,
+  Boomhut in de lijst met apps (bob :8087). Via een voorstel in de chat. (laag)
 - Poort 8087 op bob in de poorttabel van de skill malusnas-thuisnetwerk (in `~/.claude/CLAUDE.md` en
   `~/docker/CLAUDE.md` op bob zet Claude Code hem zelf). (laag)
 - Betekenis van het hunebed in de app bepalen. (laag)

@@ -9,6 +9,7 @@ Nieuwste bovenaan. De sessies van vóór de repo staan in het claude.ai-project 
   goedkeurt (vernieuwt vanzelf).
 - Overgenomen in Boomhut (`BASIS_VERSIE` 0.39.0, `VERSIE` 0.2.0) met een eigen set plaatjes uit de boom, het plankje
   ook vóór het inloggen, en een rood stipje op je blaadje als een kind op je wacht. 277 tests groen.
+- Henk zet Gijs zelf om naar plaatjescode (stappen in todo, onder Nu).
 - Op bob bijgewerkt naar 0.2.0 (opnieuw gebouwd voor segno, healthy). `PLAATJESCODE` staat niet in `.env` op bob;
   hij staat standaard aan in Boomhut.
 
