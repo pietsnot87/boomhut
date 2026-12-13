@@ -1,0 +1,36 @@
+{#- Boomhut: eigen set plaatjes uit de boom (schets "Inloggen met plaatjes"). Vervangt de set van Henk Basis 0.39.0;
+    de macro's hieronder zijn die van de basis. NAMEN wordt ook in Python gelezen (routes_plaatjes.set_namen). -#}
+{% set PLAATJES = {
+  "uil": '<ellipse cx="32" cy="36" rx="20" ry="22" fill="#7a5530"/><ellipse cx="32" cy="42" rx="12" ry="13" fill="#c9a06a"/><circle cx="24" cy="28" r="8" fill="#fffdf7"/><circle cx="40" cy="28" r="8" fill="#fffdf7"/><circle cx="24" cy="29" r="4" fill="#3b2a1a"/><circle cx="40" cy="29" r="4" fill="#3b2a1a"/><path d="M29 35l3 5 3-5z" fill="#e0a82e"/><path d="M14 18l6 6M50 18l-6 6" stroke="#7a5530" stroke-width="4" stroke-linecap="round"/>',
+  "eikel": '<ellipse cx="32" cy="40" rx="14" ry="17" fill="#c98a4b"/><path d="M15 30c0-9 8-14 17-14s17 5 17 14z" fill="#6e4824"/><path d="M32 16v-7" stroke="#6e4824" stroke-width="4" stroke-linecap="round"/>',
+  "brievenbus": '<rect x="12" y="14" width="40" height="28" rx="5" fill="#ee7a1a"/><rect x="20" y="22" width="24" height="4" rx="2" fill="#3b2a1a"/><rect x="29" y="42" width="6" height="16" fill="#6e4824"/>',
+  "blad": '<path d="M32 6C50 18 52 38 32 58 12 38 14 18 32 6z" fill="#6f9c40"/><path d="M32 14v42" stroke="#3f6420" stroke-width="2.5"/>',
+  "appel": '<circle cx="32" cy="38" r="18" fill="#d6332a"/><path d="M32 20v-8" stroke="#6e4824" stroke-width="3.5" stroke-linecap="round"/><path d="M34 15c6-6 12-4 14-2-5 5-10 5-14 2z" fill="#6f9c40"/>',
+  "paddenstoel": '<path d="M10 32c0-13 10-20 22-20s22 7 22 20z" fill="#d6332a"/><circle cx="22" cy="24" r="3.5" fill="#fffdf7"/><circle cx="38" cy="20" r="3" fill="#fffdf7"/><circle cx="44" cy="28" r="2.5" fill="#fffdf7"/><path d="M25 32h14l2 22H23z" fill="#f1e6d2"/>',
+  "egel": '<path d="M8 46c2-16 14-26 28-26 12 0 18 8 20 14l-8 12z" fill="#6e4824"/><path d="M12 36l-6-4 8 0M18 26l-4-7 8 4M28 20l0-8 5 7M40 20l4-7 1 8" stroke="#6e4824" stroke-width="3" stroke-linecap="round"/><path d="M40 34c6 0 12 4 16 10H38z" fill="#c9a06a"/><circle cx="46" cy="38" r="2" fill="#3b2a1a"/><circle cx="56" cy="44" r="2.5" fill="#3b2a1a"/><path d="M8 46h48" stroke="#3b2a1a" stroke-width="2"/>',
+  "vogelhuisje": '<path d="M10 28L32 10l22 18z" fill="#b8462e"/><rect x="16" y="28" width="32" height="26" fill="#e9d3a3"/><circle cx="32" cy="38" r="6" fill="#3b2a1a"/><rect x="30" y="48" width="4" height="10" fill="#6e4824"/>',
+  "zon": '<circle cx="32" cy="32" r="12" fill="#f4c430"/><g stroke="#f4c430" stroke-width="4" stroke-linecap="round"><path d="M32 6v8M32 50v8M6 32h8M50 32h8M13 13l6 6M45 45l6 6M51 13l-6 6M13 51l6-6"/></g>',
+  "sneeuwvlok": '<g stroke="#4f8fc0" stroke-width="4" stroke-linecap="round"><path d="M32 8v48M11 20l42 24M53 20L11 44"/><path d="M26 12l6 6 6-6M26 52l6-6 6 6"/></g>',
+  "schommel": '<path d="M20 6v40M44 6v40" stroke="#b08a52" stroke-width="3"/><rect x="12" y="44" width="40" height="8" rx="2" fill="#8b5a2b"/><path d="M8 6h48" stroke="#6e4824" stroke-width="5" stroke-linecap="round"/>',
+  "vlieger": '<path d="M32 6l16 20-16 22-16-22z" fill="#4f8fc0"/><path d="M32 6v42M16 26h32" stroke="#fffdf7" stroke-width="2"/><path d="M32 48c-4 4 4 6 0 10" stroke="#3b2a1a" stroke-width="2" fill="none"/>',
+} %}
+{% set NAMEN = PLAATJES.keys() | list %}
+
+{% macro plaatje(naam, maat=56) -%}
+<svg class="plaatje" width="{{ maat }}" height="{{ maat }}" viewBox="0 0 64 64" aria-hidden="true">{{ PLAATJES[naam] | safe }}</svg>
+{%- endmacro %}
+
+{#- Vier vakjes die vollopen terwijl je tikt. -#}
+{% macro vakjes(gekozen, fout=False, aantal=4) -%}
+<div class="plaatjes__vakjes{% if fout %} plaatjes__vakjes--fout{% endif %}" role="status" aria-label="{{ gekozen | length }} van de {{ aantal }} plaatjes gekozen">
+  {% for i in range(aantal) %}<span class="plaatjes__vakje{% if i < gekozen | length %} plaatjes__vakje--vol{% endif %}">{% if i < gekozen | length %}{{ plaatje(gekozen[i], 40) }}{% endif %}</span>{% endfor %}
+</div>
+{%- endmacro %}
+
+{#- Het raster: elke tik is een gewone POST (werkt zonder script). Gekozen plaatjes worden lichter. -#}
+{% macro raster(volgorde, gekozen, actie) -%}
+<form class="plaatjes__raster" method="post" action="{{ actie }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for naam in volgorde %}<button class="plaatjes__knop{% if naam in gekozen %} plaatjes__knop--gekozen{% endif %}" type="submit" name="plaatje" value="{{ naam }}" aria-label="{{ naam }}">{{ plaatje(naam) }}</button>{% endfor %}
+</form>
+{%- endmacro %}

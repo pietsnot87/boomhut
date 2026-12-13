@@ -44,7 +44,8 @@ Stand: 2026-11-06, versie 0.2.0, 77 tests. Toegankelijkheid gecontroleerd volgen
 - Dagkopie van de database in `data/backups/` (30 dagen), manifest uit de config, `scripts/maak_iconen.py`
 - "Wat is er nieuw": berichten uit `app/nieuws.md` komen er bij het opstarten vanzelf bij; beheerders kunnen ook
   zelf schrijven. Iedereen ziet een stip bij ⓘ
-- Vinkjes in `.env`: `TOEVOEGEN`, `GEDEELDE_LOGIN`, `VERSIES`, `OFFLINE`
+- Vinkjes in `.env`: `TOEVOEGEN`, `GEDEELDE_LOGIN`, `VERSIES`, `OFFLINE`, `PLAATJESCODE` (inloggen met 4 plaatjes en
+  een ouder die goedkeurt; voor apps met jonge kinderen, zie `app/plaatjescode.py`)
 
 ## Een nieuwe app maken
 

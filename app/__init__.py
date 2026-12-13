@@ -13,7 +13,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import config, rechten, tijd
 from . import db as dbmod
-from . import backup, meldingen, nieuws, taken, uitleg, weergave
+from . import backup, meldingen, nieuws, plaatjescode, taken, uitleg, weergave
 from .gebruikers import ROL_NAAM, heeft_rol
 
 csrf = CSRFProtect()
@@ -103,6 +103,8 @@ def create_app(test_config: dict | None = None) -> Flask:
             "statisch": statisch, "nieuws_ongelezen": routes_main.ongelezen(),
             "url_met": url_met, "url_velden": url_velden, "bewerk_url": bewerk_url,
             "taken_rood": lambda: taken.rood(app) if heeft_rol(g.get("ik"), "beheerder") else [],
+            "inlogverzoeken": (lambda: plaatjescode.open_voor(g.get("ik"))) if app.config["VINKJES"]["plaatjescode"]
+            else (lambda: []),
         }
 
     def statisch(bestand: str) -> str:
@@ -122,12 +124,15 @@ def create_app(test_config: dict | None = None) -> Flask:
     from .routes_main import bp as main_bp
     from .routes_beheer import bp as beheer_bp
     from .routes_hut import bp as hut_bp
+    from .routes_plaatjes import bp as plaatjes_bp
     from .routes_systeem import bp as systeem_bp
     app.register_blueprint(systeem_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(main_bp)
     app.register_blueprint(beheer_bp)
     app.register_blueprint(hut_bp)
+    if app.config["VINKJES"]["plaatjescode"]:
+        app.register_blueprint(plaatjes_bp)
     return app
 
 

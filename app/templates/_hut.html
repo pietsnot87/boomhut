@@ -9,19 +9,25 @@
 
 {#- Je eigen blaadje: tik erop voor Mijn blaadje, Wat is er nieuw, Uitloggen (en voor ouders het beheer). -#}
 {% macro mijn_knop(klasse) -%}
-<a class="{{ klasse }}" href="{{ url_for('main.meer') }}" aria-label="Jij: {{ mijn.naam }}{% if nieuws_ongelezen %} (er is iets nieuws){% endif %}">
-  {{ blaadje(mijn.blaadje, mijn.letter) }}{% if nieuws_ongelezen %}<span class="hut__stip" aria-hidden="true"></span>{% endif %}
+{%- set wacht = inlogverzoeken() -%}
+<a class="{{ klasse }}" href="{{ url_for('main.meer') }}" aria-label="Jij: {{ mijn.naam }}{% if wacht %} (er wacht een kind op jou){% elif nieuws_ongelezen %} (er is iets nieuws){% endif %}">
+  {{ blaadje(mijn.blaadje, mijn.letter) }}{% if nieuws_ongelezen or wacht %}<span class="hut__stip" aria-hidden="true"></span>{% endif %}
 </a>
 {%- endmacro %}
 
 {#- Het plankje boven elke pagina behalve de boom zelf. -#}
 {% macro hutkop() -%}
+{% if not ik %}
+{#- Nog niet ingelogd (inloggen, plaatjes, welkom): alleen de naam op het plankje. -#}
+<header class="hutkop"><span class="hutkop__naam">{{ APP_NAAM }}</span></header>
+{% else %}
 <header class="hutkop">
   <a class="hutkop__terug" href="{{ url_for('main.start') }}">
     <svg class="hutkop__boom" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="9" rx="9" ry="7" fill="#88b44e"/><rect x="10.5" y="13" width="3" height="9" fill="#6e4824"/></svg>
     <span>Naar de boom</span></a>
   {{ mijn_knop('hutkop__ik') }}
 </header>
+{% endif %}
 {%- endmacro %}
 
 {% macro bewonersveld(bewoners) -%}

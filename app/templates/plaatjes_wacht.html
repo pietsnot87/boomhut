@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, melding with context %}
+{% block titel %}Even wachten{% endblock %}
+{% block pagina_klasse %}pagina--smal plaatjes{% endblock %}
+{% block inhoud %}
+{% if v and v.status == 'nee' %}
+<h1 class="plaatjes__titel">Niet goedgekeurd</h1>
+{{ melding('Papa of mama zei nee. Vraag het even.', 'let-op') }}
+<form method="post">{{ csrf() }}<button class="knop knop--hoofd" type="submit">Opnieuw vragen</button></form>
+{% elif not v or v.status == 'verlopen' %}
+<h1 class="plaatjes__titel">Te lang gewacht</h1>
+<p class="plaatjes__tekst">Niemand heeft op tijd ja gezegd.</p>
+<form method="post">{{ csrf() }}<button class="knop knop--hoofd" type="submit">Opnieuw vragen</button></form>
+{% else %}
+<h1 class="plaatjes__titel">Bijna klaar!</h1>
+<p class="plaatjes__tekst">{% if v.nieuwe_hash %}Papa of mama moet je nieuwe plaatjescode goedkeuren.{% else %}Papa of mama moet even ja zeggen.{% endif %}</p>
+<div class="kaart kaart__inhoud qr" data-wacht="{{ url_for('plaatjes.stand') }}">
+  {{ qr | safe }}
+  <p class="qr__tekst"><strong>Papa of mama:</strong> scan dit met je telefoon, of tik op Goedkeuren in {{ APP_NAAM }}.</p>
+</div>
+<p class="plaatjes__tekst gedempt">Dit scherm gaat vanzelf verder.</p>
+<noscript><p><a class="knop" href="{{ url_for('plaatjes.wacht') }}">Kijk of het mag</a></p></noscript>
+{% endif %}
+{% endblock %}
+{% block uitleg %}
+<p>Een ouder moet eerst goedkeuren dat je inlogt. Dat kan door de code te scannen met een telefoon, of in de app bij Goedkeuren.</p>
+{% endblock %}

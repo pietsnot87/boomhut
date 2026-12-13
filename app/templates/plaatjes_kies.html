@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf with context %}
+{% from "_plaatjes.html" import raster, vakjes with context %}
+{% block titel %}Kies je plaatjes{% endblock %}
+{% block pagina_klasse %}pagina--smal plaatjes{% endblock %}
+{% block inhoud %}
+{% if tweede %}
+<h1 class="plaatjes__titel">Nog één keer!</h1>
+<p class="plaatjes__tekst">Tik dezelfde 4 plaatjes nog een keer, in dezelfde volgorde.</p>
+{% else %}
+<h1 class="plaatjes__titel">{{ 'Welkom, ' ~ gb.naam.split()[0] ~ '!' if welkom else 'Kies je plaatjes!' }}</h1>
+<p class="plaatjes__tekst">{% if not welkom %}Het is tijd voor een nieuwe plaatjescode. {% endif %}Tik 4 plaatjes die jij goed kunt onthouden. Vertel ze aan niemand, ook niet aan je vrienden.</p>
+{% endif %}
+{{ vakjes(gekozen) }}
+{{ raster(volgorde, gekozen, url_for('plaatjes.kies')) }}
+{% if gekozen %}<div class="plaatjes__onder"><span></span><form method="post">{{ csrf() }}<button class="knop" type="submit" name="actie" value="opnieuw">Opnieuw</button></form></div>{% endif %}
+{% endblock %}
+{% block uitleg %}
+<p>Je kiest 4 plaatjes in een volgorde die jij onthoudt, en daarna tik je ze nog een keer. {% if not welkom %}Daarna keurt papa of mama het goed; zij zien je plaatjes niet.{% endif %}</p>
+{% endblock %}

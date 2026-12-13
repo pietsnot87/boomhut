@@ -12,6 +12,18 @@
 {% if fout %}{{ melding(fout, 'fout') }}{% endif %}
 <form class="formulier" method="post">
   {{ csrf() }}
+  {% if plaatjes and not stap_wachtwoord %}
+  {#- Met plaatjescode (0.39.0): eerst alleen je naam. -#}
+  <div class="veld">
+    <label class="veld__label" for="v-inlognaam">Je naam</label>
+    <input class="invoer" id="v-inlognaam" name="inlognaam" value="{{ inlognaam }}" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    <p class="veld__hint">Log je in met plaatjes, dan kies je hierna je plaatjes. Anders vul je hierna je wachtwoord in.</p>
+  </div>
+  <div class="formulier__acties"><button class="knop knop--hoofd knop--breed" type="submit">Verder</button></div>
+</form>
+{% else %}
+<form class="formulier" method="post">
+  {{ csrf() }}
   {% if gedeeld %}
   <input type="hidden" name="inlognaam" value="gedeeld" autocomplete="username">
   {% else %}
@@ -26,5 +38,6 @@
   </div>
   <div class="formulier__acties"><button class="knop knop--hoofd knop--breed" type="submit">Inloggen</button></div>
 </form>
+{% endif %}
 <p class="gedempt klein">{{ 'Wachtwoord vergeten? Maak een nieuwe link met het beheerscript.' if gedeeld else 'Wachtwoord vergeten? Vraag de beheerder om een nieuwe link.' }}</p>
 {% endblock %}

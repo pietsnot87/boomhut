@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop, leeg with context %}
+{% block titel %}Goedkeuren{% endblock %}
+{% block inhoud %}
+{{ paginakop('Goedkeuren', (verzoeken | length) ~ ' open') }}
+{% if verzoeken %}
+<ul class="kaart lijst">
+  {% for v in verzoeken %}
+  <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{{ v.kind_naam.split()[0] }} {{ 'wil een nieuwe plaatjescode' if v.nieuwe_hash else 'wil inloggen' }}</p>
+    <p class="regel__meta">{{ v.aangemaakt | moment }} · {{ v.apparaat_naam }}{% if not v.bekend %} · nieuw apparaat{% endif %}</p></div>
+    <form class="regel__acties" method="post" action="{{ url_for('plaatjes.beslis', vid=v.id) }}">{{ csrf() }}
+      <button class="knop knop--klein knop--hoofd" type="submit" name="besluit" value="ja">Goedkeuren</button>
+      <button class="knop knop--klein" type="submit" name="besluit" value="nee">Nee</button></form></li>
+  {% endfor %}
+</ul>
+{% else %}
+{{ leeg('Niemand wacht op jou', 'Als een kind met plaatjes wil inloggen, zie je dat hier. Je kunt ook de QR-code op het scherm van het kind scannen.') }}
+{% endif %}
+{% endblock %}
+{% block uitleg %}
+<p>Hier staan de kinderen die willen inloggen en op jou wachten. Een verzoek vervalt na een kwartier.</p>
+{% endblock %}

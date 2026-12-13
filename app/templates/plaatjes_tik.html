@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, melding with context %}
+{% from "_plaatjes.html" import raster, vakjes, plaatje with context %}
+{% block titel %}Inloggen{% endblock %}
+{% block pagina_klasse %}pagina--smal plaatjes{% endblock %}
+{% block inhoud %}
+{% set voornaam = gb.naam.split()[0] %}
+{% if op_slot %}
+<h1 class="plaatjes__titel">Op slot</h1>
+{{ melding('Je hebt ' ~ 5 ~ ' keer de verkeerde plaatjes getikt. Je plaatjescode is op slot. Vraag papa of mama om hem weer open te maken.', 'let-op') }}
+{% else %}
+<h1 class="plaatjes__titel">{{ 'Oeps!' if fout_poging else 'Hoi ' ~ voornaam ~ '!' }}</h1>
+<p class="plaatjes__tekst">{% if fout_poging %}Dat was niet de goede volgorde. De plaatjes staan nu op een andere plek. Je mag het nog {{ over }} keer proberen.{% else %}Tik je {{ 4 }} plaatjes in de goede volgorde.{% endif %}</p>
+{{ vakjes(fout_poging if fout_poging and not gekozen else gekozen, fout=fout_poging and not gekozen) }}
+{{ raster(volgorde, gekozen, url_for('plaatjes.tik')) }}
+<div class="plaatjes__onder">
+  <a class="plaatjes__link" href="{{ url_for('auth.inloggen', ander=1) }}">Ik ben {{ voornaam }} niet</a>
+  {% if gekozen %}<form method="post">{{ csrf() }}<button class="knop" type="submit" name="actie" value="opnieuw">Opnieuw</button></form>{% endif %}
+</div>
+{% endif %}
+{% endblock %}
+{% block uitleg %}
+<p>Je logt in met 4 plaatjes in de goede volgorde. Tik ze een voor een aan. Na 5 keer fout gaat je code op slot; dan maakt papa of mama hem weer open.</p>
+{% endblock %}

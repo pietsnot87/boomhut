@@ -20,6 +20,7 @@
   {% if heeft_rol(ik, 'beheerder') %}
   <section><h2 class="sectie__titel">Beheer</h2>
     <div class="kaart"><ul class="lijst">
+      {% if VINKJES.plaatjescode %}{% set wacht = inlogverzoeken() | length %}<li><a class="regel regel--link" href="{{ url_for('plaatjes.lijst') }}">{{ icoon('vink') }}<span class="regel__hoofd">Goedkeuren</span>{% if wacht %}<span class="teller">{{ wacht }}</span>{% endif %}{{ icoon('verder') }}</a></li>{% endif %}
       {% if not VINKJES.gedeelde_login %}<li><a class="regel regel--link" href="{{ url_for('beheer.gebruikers_lijst') }}">{{ icoon('persoon') }}<span class="regel__hoofd">Gebruikers</span>{{ icoon('verder') }}</a></li>{% endif %}
       <li><a class="regel regel--link" href="{{ url_for('beheer.activiteitenlog') }}">{{ icoon('lijst') }}<span class="regel__hoofd">Activiteitenlog</span>{{ icoon('verder') }}</a></li>
       <li><a class="regel regel--link" href="{{ url_for('beheer.prullenbak_lijst') }}">{{ icoon('weg') }}<span class="regel__hoofd">Prullenbak</span>{{ icoon('verder') }}</a></li>

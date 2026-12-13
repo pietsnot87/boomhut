@@ -110,6 +110,47 @@ MIGRATIES: list[tuple[str, str]] = [
         ALTER TABLE gebruikers ADD COLUMN blaadje TEXT;
         CREATE UNIQUE INDEX gebruikers_gebruikersnaam ON gebruikers (gebruikersnaam COLLATE NOCASE);
     """),
+    ("007_plaatjescode", """
+        -- Inloggen met plaatjes en ouderbevestiging (basis 0.39.0, vinkje PLAATJESCODE).
+        ALTER TABLE gebruikers ADD COLUMN inlogsoort TEXT NOT NULL DEFAULT 'wachtwoord';
+        ALTER TABLE gebruikers ADD COLUMN goedkeuren TEXT NOT NULL DEFAULT 'elke_dag';
+        ALTER TABLE gebruikers ADD COLUMN plaatjes_hash TEXT;
+        ALTER TABLE gebruikers ADD COLUMN plaatjes_sinds TEXT;
+        ALTER TABLE gebruikers ADD COLUMN plaatjes_fout INTEGER NOT NULL DEFAULT 0;
+        ALTER TABLE gebruikers ADD COLUMN plaatjes_slot TEXT;
+        -- Welke ouders keuren goed voor welk kind (leeg = elke beheerder).
+        CREATE TABLE toezicht (
+            kind_id INTEGER NOT NULL REFERENCES gebruikers(id),
+            ouder_id INTEGER NOT NULL REFERENCES gebruikers(id),
+            PRIMARY KEY (kind_id, ouder_id)
+        );
+        -- Apparaten waarop iemand met plaatjes inlogde: alleen een hash van het kenmerk in de cookie.
+        CREATE TABLE apparaten (
+            gebruiker_id INTEGER NOT NULL REFERENCES gebruikers(id),
+            kenmerk_hash TEXT NOT NULL,
+            naam TEXT NOT NULL DEFAULT '',
+            eerst TEXT NOT NULL,
+            laatst TEXT NOT NULL,
+            goedgekeurd_op TEXT,
+            onthouden INTEGER NOT NULL DEFAULT 1,       -- 0 na "Ik ben … niet"
+            PRIMARY KEY (gebruiker_id, kenmerk_hash)
+        );
+        CREATE TABLE inlogverzoeken (
+            id INTEGER PRIMARY KEY,
+            gebruiker_id INTEGER NOT NULL REFERENCES gebruikers(id),
+            token_hash TEXT NOT NULL UNIQUE,
+            kenmerk_hash TEXT NOT NULL,
+            apparaat_naam TEXT NOT NULL DEFAULT '',
+            adres TEXT NOT NULL DEFAULT '',
+            bekend INTEGER NOT NULL DEFAULT 0,
+            nieuwe_hash TEXT,
+            status TEXT NOT NULL,
+            aangemaakt TEXT NOT NULL,
+            beslist_op TEXT,
+            beslist_door INTEGER REFERENCES gebruikers(id)
+        );
+        CREATE INDEX inlogverzoeken_status ON inlogverzoeken (status, aangemaakt);
+    """),
 ]
 
 ZONDER_FK: set[str] = set()

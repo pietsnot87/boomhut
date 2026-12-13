@@ -15,8 +15,8 @@ ONDERTITEL = os.environ.get("ONDERTITEL", "")
 # live staat, en gaat bij elke oplevering omhoog (laatste cijfer: kleine fix, middelste: iets nieuws).
 # BASIS_VERSIE is de versie van Henk Basis waarop de app gebouwd is; alleen ophogen als je iets uit de basis overneemt
 # (zie CHANGELOG.md van henk-basis). In henk-basis zelf zijn ze gelijk.
-BASIS_VERSIE = "0.38.0"
-VERSIE = "0.1.0"
+BASIS_VERSIE = "0.39.0"
+VERSIE = "0.2.0"
 
 # --- Weergave ----------------------------------------------------------------
 STANDAARD_THEMA = os.environ.get("STANDAARD_THEMA", "auto")   # auto | licht | donker (K4)
@@ -34,6 +34,7 @@ VINKJES = {
     "gedeelde_login": _aan("GEDEELDE_LOGIN", False),  # G1: één gezamenlijk wachtwoord i.p.v. accounts
     "versies": _aan("VERSIES", False),                # D3: versiegeschiedenis van teksten
     "offline": _aan("OFFLINE", False),                # W1: service worker, laatst bekeken pagina's offline
+    "plaatjescode": _aan("PLAATJESCODE", True),        # inloggen met plaatjes + ouderbevestiging (0.39.0)
 }
 
 # --- Kleuren voor manifest en browserbalk ------------------------------------------------------------

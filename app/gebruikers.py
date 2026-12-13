@@ -215,6 +215,8 @@ def inloggen(inlognaam: str, wachtwoord: str, adres: str):
         raise Fout("Inlognaam of wachtwoord klopt niet.")
     if not gebruiker["actief"]:
         raise Fout("Dit account is geblokkeerd. Neem contact op met de beheerder.")
+    if gebruiker["inlogsoort"] == "plaatjes":
+        raise Fout("Jij logt in met je plaatjes. Typ alleen je naam en tik op Verder.")
     db().execute("DELETE FROM inlogpogingen WHERE inlognaam = ?", (inlognaam,))
     db().execute("UPDATE gebruikers SET laatst_ingelogd = ? WHERE id = ?", (tijd.nu_tekst(), gebruiker["id"]))
     return gebruiker

@@ -9,12 +9,14 @@ from functools import wraps
 
 from flask import abort, g, redirect, request, session, url_for
 
-from . import gebruikers
+from . import gebruikers, tijd
 from .gebruikers import heeft_rol
 
 # Endpoints die je zonder inloggen mag zien.
 OPEN = {"static", "auth.inloggen", "auth.welkom", "auth.uitloggen", "weergave.zet",
-        "systeem.gezond", "systeem.manifest", "systeem.service_worker", "systeem.offline"}
+        "systeem.gezond", "systeem.manifest", "systeem.service_worker", "systeem.offline",
+        # Inloggen met plaatjes (0.39.0): de stappen vóór je ingelogd bent.
+        "plaatjes.tik", "plaatjes.kies", "plaatjes.wacht", "plaatjes.stand"}
 
 
 def start_sessie(gebruiker) -> None:
@@ -35,6 +37,10 @@ def laad_gebruiker() -> None:
         return
     gb = gebruikers.op_id(gid)
     if gb is None or not gb["actief"] or gb["sessie_versie"] != session.get("versie"):
+        session.clear()
+        return
+    # Met een plaatjescode ben je één dag ingelogd (0.39.0): elke nieuwe dag opnieuw je plaatjes.
+    if gb["inlogsoort"] == "plaatjes" and session.get("dag") != tijd.vandaag():
         session.clear()
         return
     g.ik = gb

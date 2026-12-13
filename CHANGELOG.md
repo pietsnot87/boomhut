@@ -5,6 +5,19 @@ Wat er per versie bij is gekomen. Een app die op een oudere versie is gebouwd, k
 
 Elke regel zegt wat er is en waar het staat, zodat je het in een app kunt terugvinden en overnemen.
 
+## 0.39.0 — 2026-12-13
+
+- **Inloggen met plaatjes** (vinkje `PLAATJESCODE`, standaard uit; `app/plaatjescode.py`, `app/routes_plaatjes.py`,
+  templates `plaatjes_*.html` en `_plaatjes.html`, migratie `007_plaatjescode`, `tests/test_plaatjescode.py`, stijlgids
+  `#plaatjes`, CSS `.plaatjes__*`, `.qr`, `.gegevens`, `.vinkjes`; nieuw pakket `segno` voor de QR-code). Per account
+  een inlogsoort: wachtwoord of plaatjescode (4 plaatjes in volgorde uit 12, elke keer gehusseld). 5 keer fout = op
+  slot tot een ouder (beheerder) hem openmaakt. Elk half jaar een nieuwe code. Een ouder keurt goed (QR scannen of
+  Goedkeuren in de app, `/goedkeuren`): elke dag, alleen op een nieuw apparaat, of uit; wie goedkeurt staat per kind
+  in `toezicht` (leeg = elke beheerder). Een sessie met plaatjes geldt één dag (`rechten.laad_gebruiker`). Met het
+  vinkje aan is inloggen twee stappen: eerst je naam, dan plaatjes of wachtwoord; het apparaat onthoudt wie er met
+  plaatjes inlogde. Beheer, gebruiker: blok "Inloggen met"; nieuw account: keuze inlogsoort. `taken_melding()` meldt
+  ook kinderen die op je wachten; Meer heeft Goedkeuren. Overnemen: ook `_plaatjes.html` vervangen door een eigen set.
+
 ## 0.38.0 — 2026-12-01
 
 - **Weergavebalk** (besluit 28 stap 3; `_onderdelen.html` `weergavebalk(keuzes, gekozen)`, CSS `.weergavebalk`,

@@ -36,7 +36,7 @@
 
 {#- Boomhut: geen menu voor de bewoners; alles zit in de tekening. Op de boom zelf geen kop; op andere pagina's een
     plankje met "Naar de boom" en je eigen blaadje. Alleen het beheer (voor ouders) houdt de kop en de onderbalk. -#}
-{% set hutstijl = ik and not ep.startswith('beheer.') %}
+{% set hutstijl = not ep.startswith('beheer.') %}
 {% if hutstijl %}
 {% if not op_start %}{% from "_hut.html" import hutkop with context %}{{ hutkop() }}{% endif %}
 {% else %}

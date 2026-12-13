@@ -2,6 +2,14 @@
 
 Nieuwste bovenaan. De sessies van vóór de repo staan in het claude.ai-project Boomhut (archief).
 
+## 2026-12-13 — stap 2: inloggen met plaatjes (0.2.0)
+- Schets "Inloggen met plaatjes" (7 schermen) in het canvas; scriptfout daarin hersteld. Henk koos 1A 2A 3A.
+- Eerst in henk-basis gebouwd: **0.39.0**, vinkje `PLAATJESCODE` (besluit 29: alles wat kan naar de basis; de keuzes
+  voor inloggen met plaatjes). 24 tests, schermafbeeldingen 390/1100 licht/donker, ook het wachten tot een ouder
+  goedkeurt (vernieuwt vanzelf).
+- Overgenomen in Boomhut (`BASIS_VERSIE` 0.39.0, `VERSIE` 0.2.0) met een eigen set plaatjes uit de boom, het plankje
+  ook vóór het inloggen, en een rood stipje op je blaadje als een kind op je wacht. 277 tests groen.
+
 ## 2026-12-12 — op bob gezet
 - Claude Code op bob heeft `op-bob-zetten.md` uitgevoerd: Boomhut 0.1.0 draait op http://192.168.2.8:8087 (healthy,
   `/gezond` ok). Eigen alleen-lezen token in `~/.config/git/boomhut-token`, zoals bij heerd; nieuwe `SECRET_KEY`.

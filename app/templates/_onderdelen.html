@@ -95,6 +95,11 @@
 {%- if rood %}
 <p class="melding melding--let-op" role="status">{{ rood | map(attribute='naam') | join(', ') }}: {{ 'loopt niet zoals verwacht' if rood | length == 1 else 'lopen niet zoals verwacht' }}. <a href="{{ url_for('beheer.overzicht') }}#taken">Bekijk in Beheer</a></p>
 {%- endif %}
+{#- Inloggen met plaatjes (0.39.0): een kind wacht op jou. -#}
+{%- set wacht = inlogverzoeken() -%}
+{%- if wacht %}
+<p class="melding melding--let-op" role="status">{{ wacht | map(attribute='kind_naam') | map('truncate', 40) | join(', ') }} {{ 'wacht' if wacht | length == 1 else 'wachten' }} op jou om in te loggen. <a href="{{ url_for('plaatjes.lijst') }}">Goedkeuren</a></p>
+{%- endif %}
 {%- endmacro %}
 
 {#- Eén taak als regel in een lijst: naam, uitleg en stand, met een chip als hij aandacht nodig heeft. -#}

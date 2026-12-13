@@ -1,16 +1,16 @@
 # Boomhut — todo
 
-Stand: 2026-12-11. Alleen open punten.
+Stand: 2026-12-13. Alleen open punten.
 
 ## Nu
-- Stap 2: Henk kiest de letters bij de schets "Inloggen met plaatjes" in het canvas. (hoog)
+- Bob bijwerken naar 0.2.0: Claude Code op bob met `docs/opdrachten/bijwerken.md` (nieuw pakket, dus opnieuw
+  bouwen). (hoog)
+- Gijs omzetten: Beheer › Gebruikers › Gijs › Inloggen met: Plaatjescode, Wie keurt goed: Henk › Opslaan; dan "Nieuwe
+  link" en die op Gijs' laptop openen; Gijs kiest zijn plaatjes met Henk erbij. (hoog)
 
-## Stap 2 — plaatjescode (eerst in de basis, dan overnemen) (hoog)
-- In henk-basis: inlogsoort per account (wachtwoord/plaatjescode), raster van 9–12 plaatjes, rem (5 fout = dicht tot
-  een ouder opent), code elk half jaar vernieuwen, ouderbevestiging (QR + knop op afstand) met drie standen,
-  sessieduur per inlogsoort. Zie project.md, Inloggen.
-- Open vragen: wie mag goedkeuren (ook opa/oma?); kiest de beheerder de stand voor iedereen of een ouder per kind?
-- Inlogscherm eerst schetsen.
+## Stap 2 — plaatjescode: nog over (laag)
+- Uitleg met de uil bij een fout ("na 5 keer op slot") zoals in de schets; nu een gewone zin.
+- Later, bij andere gezinnen: elk gezin keurt alleen eigen kinderen goed (staat er al via "Wie keurt goed").
 
 ## Stap 3 — foto's en prikbord (eerst in de basis, dan overnemen) (hoog)
 - In henk-basis: `foto.py` zonder app-imports (draaien, EXIF eruit, verkleinen, miniatuur, willekeurige naam in

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_onderdelen.html" import csrf, paginakop with context %}
+{% block titel %}{{ v.kind_naam.split()[0] }} wil inloggen{% endblock %}
+{% block pagina_klasse %}pagina--smal{% endblock %}
+{% block inhoud %}
+{% set voornaam = v.kind_naam.split()[0] %}
+{{ paginakop(voornaam ~ (' wil een nieuwe plaatjescode' if v.nieuwe_hash else ' wil inloggen')) }}
+{% if v.status != 'wacht' %}
+<p>Dit verzoek is al {{ {'goed': 'goedgekeurd', 'nee': 'afgewezen', 'verlopen': 'verlopen'}[v.status] }}.</p>
+<p><a href="{{ url_for('plaatjes.lijst') }}">Naar Goedkeuren</a></p>
+{% else %}
+<div class="kaart kaart__inhoud">
+  <dl class="gegevens">
+    <dt>Wanneer</dt><dd>{{ v.aangemaakt | moment }}</dd>
+    <dt>Apparaat</dt><dd>{{ v.apparaat_naam }}{% if v.bekend %} · bekend apparaat{% else %} · <strong>nieuw apparaat</strong>{% endif %}</dd>
+    <dt>Adres</dt><dd>{{ v.adres }}</dd>
+  </dl>
+</div>
+<form class="stapel" method="post" action="{{ url_for('plaatjes.beslis', vid=v.id) }}">
+  {{ csrf() }}
+  <button class="knop knop--hoofd knop--breed" type="submit" name="besluit" value="ja">Goedkeuren</button>
+  <button class="knop knop--breed" type="submit" name="besluit" value="nee">Niet goedkeuren</button>
+</form>
+<p class="gedempt klein">Je ziet {{ voornaam }}s plaatjescode niet. Zeg je nee, dan ziet {{ voornaam }}: "Papa of mama zei nee. Vraag het even."</p>
+{% endif %}
+{% endblock %}
+{% block uitleg %}
+<p>Een kind dat met plaatjes inlogt, heeft een ouder nodig die goedkeurt: elke dag, alleen op een nieuw apparaat, of nooit. Dat stel je in bij Beheer, Gebruikers.</p>
+{% endblock %}

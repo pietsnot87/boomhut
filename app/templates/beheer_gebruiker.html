@@ -13,10 +13,39 @@
     <div class="formulier__acties"><button class="knop knop--hoofd" type="submit" name="actie" value="opslaan">Opslaan</button></div>
   </form>
 
+  {% if VINKJES.plaatjescode %}
+  {#- Inloggen met plaatjes (0.39.0): per persoon inlogsoort, hoe vaak een ouder goedkeurt, en wie dat doet. -#}
+  <section class="sectie">
+    <h2 class="sectie__titel">Inloggen met</h2>
+    <form class="formulier kaart kaart__inhoud" method="post">
+      {{ csrf() }}
+      {{ keuze('inlogsoort', 'Inlogsoort', pc.INLOGSOORTEN, gb.inlogsoort, hint='Een plaatjescode is 4 plaatjes in de goede volgorde; voor kinderen die nog geen wachtwoord kunnen onthouden.') }}
+      {{ keuze('goedkeuren', 'Ouder keurt goed', pc.GOEDKEUREN, gb.goedkeuren, hint='Alleen bij een plaatjescode. Elke dag: elke nieuwe dag eerst een ja van een ouder. Nieuw apparaat: alleen de eerste keer op een apparaat.') }}
+      {% if beheerders %}
+      <fieldset class="veld vinkjes" aria-label="Wie keurt goed">
+        <p class="veld__label" aria-hidden="true">Wie keurt goed</p>
+        {% for b in beheerders %}<label class="vinkje"><input type="checkbox" name="ouders" value="{{ b.id }}"{% if b.id in ouders %} checked{% endif %}> {{ b.naam }}</label>{% endfor %}
+        <p class="veld__hint">Niemand aangevinkt: elke {{ ROL_NAAM['beheerder'] | lower }} mag goedkeuren.</p>
+      </fieldset>
+      {% endif %}
+      <div class="formulier__acties"><button class="knop knop--hoofd" type="submit" name="actie" value="inloggen_opslaan">Opslaan</button></div>
+    </form>
+    {% if gb.inlogsoort == 'plaatjes' %}
+    {% if gb.plaatjes_slot %}{{ melding(gb.naam.split()[0] ~ ' heeft ' ~ pc.MAX_FOUT ~ ' keer verkeerde plaatjes getikt (' ~ (gb.plaatjes_slot | moment) ~ '). De plaatjescode is op slot.', 'let-op') }}{% endif %}
+    <div class="kaart"><ul class="lijst">
+      <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{% if gb.plaatjes_hash %}Plaatjescode gekozen <span class="datum">{{ gb.plaatjes_sinds }}</span>{% else %}Nog geen plaatjescode{% endif %}</p>
+        <p class="regel__meta">{% if gb.plaatjes_hash %}Nieuwe nodig vanaf <span class="datum">{{ pc.vernieuwen_vanaf(gb) }}</span> · fout sinds de laatste keer goed: {{ gb.plaatjes_fout }} van {{ pc.MAX_FOUT }}{% else %}Maak een link (hieronder); daarmee kiest {{ gb.naam.split()[0] }} de plaatjes, met jou erbij{% endif %}</p></div>
+        {% if gb.plaatjes_slot %}<form class="regel__acties" method="post">{{ csrf() }}<button class="knop knop--klein knop--hoofd" type="submit" name="actie" value="plaatjes_open">Weer openmaken</button></form>
+        {% elif gb.plaatjes_hash %}<form class="regel__acties" method="post">{{ csrf() }}<button class="knop knop--klein" type="submit" name="actie" value="plaatjes_vernieuwen">Nieuwe code laten kiezen</button></form>{% endif %}</li>
+    </ul></div>
+    {% endif %}
+  </section>
+  {% endif %}
+
   <section class="sectie">
     <h2 class="sectie__titel">Inloggen</h2>
     <div class="kaart"><ul class="lijst">
-      <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{{ 'Wachtwoord ingesteld' if gb.wachtwoord_hash else 'Nog geen wachtwoord' }}</p>
+      <li class="regel"><div class="regel__hoofd"><p class="regel__titel">{% if VINKJES.plaatjescode and gb.inlogsoort == 'plaatjes' %}{{ 'Link om nieuwe plaatjes te kiezen' if gb.plaatjes_hash else 'Link om plaatjes te kiezen' }}{% else %}{{ 'Wachtwoord ingesteld' if gb.wachtwoord_hash else 'Nog geen wachtwoord' }}{% endif %}</p>
         <p class="regel__meta">{% if link_tot %}Er staat een link open tot {{ link_tot | mooi(True) }}{% elif gb.laatst_ingelogd %}Laatst ingelogd {{ gb.laatst_ingelogd | mooi(True) }}{% else %}Nog nooit ingelogd{% endif %}</p></div>
         {% if gb.actief %}<form class="regel__acties" method="post">{{ csrf() }}<button class="knop knop--klein" type="submit" name="actie" value="link">{{ 'Herstellink maken' if gb.wachtwoord_hash else 'Nieuwe link' }}</button></form>{% endif %}</li>
       <li class="regel"><div class="regel__hoofd"><p class="regel__titel">Overal uitloggen</p><p class="regel__meta">Bijvoorbeeld als een telefoon kwijt is</p></div>

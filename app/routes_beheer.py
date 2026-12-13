@@ -4,7 +4,7 @@ from markupsafe import Markup
 
 from datetime import datetime, timedelta
 
-from . import activiteit, gebruikers, grafiek, kalender, prullenbak, taken, tijd, vers
+from . import activiteit, gebruikers, grafiek, kalender, plaatjescode, prullenbak, taken, tijd, vers
 from .activiteit import log
 from .bewerken import bewerkt, macro_html
 from .gebruikers import heeft_rol
@@ -56,11 +56,14 @@ def gebruiker_nieuw():
     if request.method == "POST":
         gid, token = gebruikers.maak(request.form.get("naam", ""), request.form.get("inlognaam", ""),
                                      request.form.get("rol", "lid"))
+        if current_app.config["VINKJES"]["plaatjescode"] and request.form.get("inlogsoort") == "plaatjes":
+            plaatjescode.zet_instellingen(gid, "plaatjes", "elke_dag",
+                                          [g.ik["id"]] if heeft_rol(g.ik, "beheerder") else [])
         gb = gebruikers.op_id(gid)
         log("account aangemaakt", "gebruiker", gid, naam=gb["naam"], rol=gb["rol"])
         session["nieuwe_link"] = {"naam": gb["naam"], "url": link_url(token), "herstel": False}
         return redirect(url_for("beheer.gebruikers_lijst"))
-    return render_template("beheer_gebruiker_nieuw.html", rolkeuzes=_rolkeuzes())
+    return render_template("beheer_gebruiker_nieuw.html", rolkeuzes=_rolkeuzes(), inlogsoorten=plaatjescode.INLOGSOORTEN)
 
 
 @bp.get("/gebruikers/voorstel")
@@ -93,13 +96,29 @@ def gebruiker(gid):
             gebruikers.zet_actief(gid, actie == "toelaten")
             log("geblokkeerd" if actie == "blokkeer" else "weer toegelaten", "gebruiker", gid)
             gelukt(f"{gb['naam']} is {'geblokkeerd' if actie == 'blokkeer' else 'weer toegelaten'}.")
+        elif actie == "inloggen_opslaan":
+            ouders = [int(x) for x in request.form.getlist("ouders") if x.isdigit()]
+            plaatjescode.zet_instellingen(gid, request.form.get("inlogsoort", ""), request.form.get("goedkeuren", ""), ouders)
+            log("inloginstellingen gewijzigd", "gebruiker", gid, inlogsoort=request.form.get("inlogsoort"),
+                goedkeuren=request.form.get("goedkeuren"))
+            gelukt("Opgeslagen.")
+        elif actie == "plaatjes_open":
+            plaatjescode.openmaken(gid)
+            log("plaatjescode weer opengemaakt", "gebruiker", gid)
+            gelukt(f"De plaatjescode van {gb['naam'].split()[0]} is weer open.")
+        elif actie == "plaatjes_vernieuwen":
+            plaatjescode.laat_vernieuwen(gid)
+            log("nieuwe plaatjescode gevraagd", "gebruiker", gid)
+            gelukt(f"{gb['naam'].split()[0]} kiest bij de volgende keer inloggen een nieuwe plaatjescode.")
         elif actie == "overal_uit":
             gebruikers.overal_uitloggen(gid)
             log("overal uitgelogd door beheerder", "gebruiker", gid)
             gelukt(f"{gb['naam']} is overal uitgelogd.")
         return redirect(url_for("beheer.gebruiker", gid=gid))
     return render_template("beheer_gebruiker.html", gb=gb, rolkeuzes=_rolkeuzes(),
-                           link_tot=gebruikers.link_geldig_tot(gid))
+                           link_tot=gebruikers.link_geldig_tot(gid), pc=plaatjescode,
+                           ouders=plaatjescode.ouders_van(gid),
+                           beheerders=[b for b in gebruikers.alle() if b["rol"] == "beheerder" and b["actief"] and b["id"] != gid])
 
 
 # --- Activiteitenlog en prullenbak ------------------------------------------------------

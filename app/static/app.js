@@ -1328,3 +1328,18 @@ document.addEventListener("keydown", function (e) {
     if (e.target.closest("[data-bewoners-hussel]")) hussel(d.querySelector("[data-bewoners-veld]"));
   });
 })();
+
+/* Inloggen met plaatjes (0.39.0): wachten op een ouder. Elke 3 seconden kijken; zodra de ouder iets besliste,
+   laadt de pagina opnieuw (de server logt dan in of laat zien dat het nee was). */
+(function () {
+  var el = document.querySelector("[data-wacht]");
+  if (!el || !window.fetch) return;
+  var url = el.getAttribute("data-wacht");
+  function kijk() {
+    fetch(url, { credentials: "same-origin", headers: { "Accept": "application/json" } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d.status !== "wacht") location.reload(); else setTimeout(kijk, 3000); })
+      .catch(function () { setTimeout(kijk, 6000); });
+  }
+  setTimeout(kijk, 3000);
+})();

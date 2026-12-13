@@ -1,7 +1,7 @@
 # Boomhut — project
 
-Stand: 2026-12-11. Werknaam; definitieve naam en icoon volgen zodra de app staat (N1a, N2a).
-Gestart vanaf **Henk Basis 0.38.0** (commit 7ff0e8a). Wat er sindsdien in de basis bij kwam: `CHANGELOG.md` van henk-basis.
+Stand: 2026-12-13. Werknaam; definitieve naam en icoon volgen zodra de app staat (N1a, N2a).
+Gestart vanaf **Henk Basis 0.38.0** (commit 7ff0e8a); bijgewerkt naar **0.39.0** (inloggen met plaatjes, commit 96674e9). Wat er sindsdien in de basis bij kwam: `CHANGELOG.md` van henk-basis.
 
 ## Doel
 Een klein, besloten sociaal netwerk waarin Gijs (8) en andere kinderen uit een vaste kring oefenen met de digitale
@@ -38,9 +38,16 @@ Komt nog (eerste versie):
   hebben er al een plek voor (`nieuw.<plek>` in de template). Geen begroetingsbanner.
 
 ## Inloggen
-- **Nu**: een wachtwoord voor iedereen. Gijs krijgt een tijdelijk wachtwoord dat Henk één keer op zijn laptop intypt;
-  daarna blijft hij ingelogd (besloten 2026-12-11, keuze 1A).
-- **Straks (stap 2, eerst in de basis)**: inlogsoort per account, wachtwoord of plaatjescode. Kinderen beginnen met
+- **Sinds 0.2.0 (2026-12-13)**: inloggen met plaatjes uit Henk Basis 0.39.0 staat aan (vinkje `PLAATJESCODE`,
+  standaard aan in Boomhut). Eigen set van 12 plaatjes in `app/templates/_plaatjes.html` (uil, eikel, brievenbus,
+  blad, appel, paddenstoel, egel, vogelhuisje, zon, sneeuwvlok, schommel, vlieger). Inlogschermen in de stijl van de
+  boom (plankje met de naam, Gochi Hand). Schets: canvas, rij "Inloggen met plaatjes".
+- Henk 2026-12-13, 1A 2A 3A: de **ouders van het kind** keuren goed (per kind in Beheer, "Wie keurt goed"); het kind
+  typt **één keer zijn naam** en het apparaat onthoudt hem (geen rij met alle kinderen); standaard **elke dag**
+  goedkeuren.
+- Een ouder ziet een wachtend kind aan het rode stipje op zijn blaadje, een melding boven de boom en Goedkeuren op
+  zijn plekje (`/goedkeuren`); of scant de QR-code op het scherm van het kind.
+- Ontwerp (besloten 2026-11-20): inlogsoort per account, wachtwoord of plaatjescode. Kinderen beginnen met
   een plaatjescode; een ouder zet de inlogsoort om naar wachtwoord als het kind eraan toe is (richting 10–11 jaar).
   Geen leeftijd of geboortedatum opslaan.
   - Plaatjescode: 4 plaatjes in de goede volgorde uit een raster van 9–12, elke keer op een andere plek. Set plaatjes
@@ -83,7 +90,8 @@ Zie `todo.md`, Basis-onderdelen.
 ## Techniek
 - Standaard volgens skill henk-apps: Flask, Jinja, SQLite (WAL), blueprint per onderdeel, alles in het Nederlands.
   Eigen onderdelen: `app/boom.py`, `app/routes_hut.py`, templates `hut_*.html` en `_hut.html`, migratie 007.
-- Vinkjes: + Toevoegen uit, gedeelde login uit, versiegeschiedenis uit, offline uit (nog te bevestigen, zie todo).
+- Vinkjes: + Toevoegen uit, gedeelde login uit, versiegeschiedenis uit, offline uit (nog te bevestigen, zie todo),
+  plaatjescode aan.
 - Hosting (besloten 2026-12-11): **direct op server-bob**, niet eerst op de NAS. Poort **8087**,
   map `~/docker/boomhut`. Voorlopig **alleen thuis** via http://192.168.2.8:8087 (`COOKIE_SECURE=0`); extern pas als er
   andere gezinnen bij komen (dan subdomein + DSM-proxy + `COOKIE_SECURE=1`).

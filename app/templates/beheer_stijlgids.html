@@ -470,6 +470,17 @@
     staan. Eigen manier van aanvullen: <code>HenkVers.modus("naam", fn)</code>.</p>
 </section>
 
+<section class="sectie" id="plaatjes">
+  <h2 class="sectie__titel">Inloggen met plaatjes</h2>
+  {% from "_plaatjes.html" import plaatje, vakjes, NAMEN with context %}
+  <p>Vinkje <code>PLAATJESCODE</code> (0.39.0). Vier vakjes die vollopen en een raster van 12 plaatjes; elke tik is een
+    gewone POST. De set staat in <code>_plaatjes.html</code>; een app vervangt die door een eigen set.</p>
+  {{ vakjes(NAMEN[:2]) }}
+  {{ vakjes(NAMEN[:4], fout=True) }}
+  <div class="plaatjes__raster">{% for n in NAMEN %}<button class="plaatjes__knop{% if loop.index < 3 %} plaatjes__knop--gekozen{% endif %}" type="button" aria-label="{{ n }}">{{ plaatje(n) }}</button>{% endfor %}</div>
+  <dl class="gegevens"><dt>Wanneer</dt><dd>vandaag 15:42</dd><dt>Apparaat</dt><dd>Linux, Firefox · nieuw apparaat</dd></dl>
+</section>
+
 <section class="sectie" id="tabel">
   <h2 class="sectie__titel">Tabel</h2>
   <div class="kaart tabel-wrap"><table class="tabel">

@@ -13,6 +13,7 @@
     <input class="invoer" id="v-inlognaam" name="inlognaam" value="{{ inv.get('inlognaam', '') }}" autocapitalize="none" spellcheck="false" required>
     <p class="veld__hint">Kleine letters, bijvoorbeeld voornaam.achternaam. Wordt voorgesteld als je de naam invult.</p></div>
   {{ keuze('rol', 'Rol', rolkeuzes, inv.get('rol', 'lid'), hint='Een ouder kan accounts maken en ziet het beheer. Een kind kan niet in het beheer.') }}
+  {% if VINKJES.plaatjescode %}{{ keuze('inlogsoort', 'Inloggen met', inlogsoorten, inv.get('inlogsoort', 'wachtwoord'), hint='Met een plaatjescode kiest diegene via de link 4 plaatjes, met jou erbij. Jij keurt daarna elke dag goed; dat kun je later aanpassen.') }}{% endif %}
   <div class="formulier__acties"><button class="knop knop--hoofd" type="submit">Account maken</button>
     <a class="knop knop--stil" href="{{ url_for('beheer.gebruikers_lijst') }}">Annuleren</a></div>
 </form>

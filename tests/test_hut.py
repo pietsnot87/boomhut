@@ -128,3 +128,33 @@ def test_geen_menu_in_de_boom(kind, client):
     h = client.get("/beheer/").get_data(as_text=True)                                    # ouders: beheer zoals altijd
     assert 'class="kop"' in h and 'class="onderbalk"' in h and 'class="hutkop"' not in h
     assert ">Activiteitenlog<" in client.get("/meer").get_data(as_text=True)
+
+
+def test_inloggen_in_boomstijl(anoniem):
+    """Boomhut 0.2.0: inloggen met plaatjes staat aan; vóór het inloggen een plankje met alleen de naam."""
+    h = anoniem.get("/inloggen").get_data(as_text=True)
+    assert 'class="hutkop"' in h and 'class="hutkop__naam"' in h and "Naar de boom" not in h
+    assert 'name="wachtwoord"' not in h                                   # eerst alleen je naam
+    from app.routes_plaatjes import set_namen
+    with anoniem.application.test_request_context():
+        assert sorted(set_namen()) == sorted(["uil", "eikel", "brievenbus", "blad", "appel", "paddenstoel", "egel",
+                                              "vogelhuisje", "zon", "sneeuwvlok", "schommel", "vlieger"])
+
+
+def test_stip_op_blaadje_als_kind_wacht(app, client):
+    from app import plaatjescode as pc
+    from app.db import db
+    from app import gebruikers
+    with app.test_request_context():
+        gid, _ = gebruikers.maak("Gijs Haan", "gijs", "kind")
+        pc.zet_instellingen(gid, "plaatjes", "elke_dag", [])
+        pc.zet_code(gid, ["uil", "appel", "zon", "eikel"])
+        db().commit()
+    assert "hut__stip" not in client.get("/").get_data(as_text=True)
+    kind = app.test_client()
+    kind.post("/inloggen", data={"inlognaam": "gijs"})
+    for n in ["uil", "appel", "zon", "eikel"]:
+        kind.post("/inloggen/plaatjes", data={"plaatje": n})
+    h = client.get("/").get_data(as_text=True)
+    assert "hut__stip" in h and "er wacht een kind op jou" in h and "wacht op jou om in te loggen" in h
+    assert ">Goedkeuren<" in client.get("/meer").get_data(as_text=True)
