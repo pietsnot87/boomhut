@@ -5,7 +5,7 @@ Nieuwste bovenaan. De sessies van vóór de repo staan in het claude.ai-project 
 ## 2026-12-12 — op bob gezet
 - Claude Code op bob heeft `op-bob-zetten.md` uitgevoerd: Boomhut 0.1.0 draait op http://192.168.2.8:8087 (healthy,
   `/gezond` ok). Eigen alleen-lezen token in `~/.config/git/boomhut-token`, zoals bij heerd; nieuwe `SECRET_KEY`.
-- Accounts Henk (ouder) en Gijs (kind) gemaakt, links aan Henk gegeven.
+- Accounts Henk (ouder) en Gijs (kind) gemaakt, links aan Henk gegeven. Op 2026-12-13 hebben ze allebei ingelogd.
 - Backup: `/usr/local/bin/backup-server-bob.sh` rsynct heel `/home/henk/docker/` naar de NAS (slaat alleen `*/db/`
   over), dus `boomhut/data/` gaat mee.
 - Schets "Inloggen met plaatjes" (7 schermen) in het canvas gezet; wacht op Henks keuzes.

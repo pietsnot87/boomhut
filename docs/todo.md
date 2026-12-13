@@ -3,7 +3,6 @@
 Stand: 2026-12-11. Alleen open punten.
 
 ## Nu
-- Henk en Gijs inloggen met de links (gemaakt 2026-12-12, 7 dagen geldig; daarna nieuwe met `app.beheer link`). (hoog)
 - Stap 2: Henk kiest de letters bij de schets "Inloggen met plaatjes" in het canvas. (hoog)
 
 ## Stap 2 — plaatjescode (eerst in de basis, dan overnemen) (hoog)
