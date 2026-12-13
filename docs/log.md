@@ -9,6 +9,8 @@ Nieuwste bovenaan. De sessies van vóór de repo staan in het claude.ai-project 
   goedkeurt (vernieuwt vanzelf).
 - Overgenomen in Boomhut (`BASIS_VERSIE` 0.39.0, `VERSIE` 0.2.0) met een eigen set plaatjes uit de boom, het plankje
   ook vóór het inloggen, en een rood stipje op je blaadje als een kind op je wacht. 277 tests groen.
+- Op bob bijgewerkt naar 0.2.0 (opnieuw gebouwd voor segno, healthy). `PLAATJESCODE` staat niet in `.env` op bob;
+  hij staat standaard aan in Boomhut.
 
 ## 2026-12-12 — op bob gezet
 - Claude Code op bob heeft `op-bob-zetten.md` uitgevoerd: Boomhut 0.1.0 draait op http://192.168.2.8:8087 (healthy,

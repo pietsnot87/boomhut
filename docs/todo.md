@@ -3,8 +3,6 @@
 Stand: 2026-12-13. Alleen open punten.
 
 ## Nu
-- Bob bijwerken naar 0.2.0: Claude Code op bob met `docs/opdrachten/bijwerken.md` (nieuw pakket, dus opnieuw
-  bouwen). (hoog)
 - Gijs omzetten: Beheer › Gebruikers › Gijs › Inloggen met: Plaatjescode, Wie keurt goed: Henk › Opslaan; dan "Nieuwe
   link" en die op Gijs' laptop openen; Gijs kiest zijn plaatjes met Henk erbij. (hoog)
 
